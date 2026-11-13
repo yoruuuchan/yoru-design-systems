@@ -1,33 +1,57 @@
+[中文](README.zh-CN.md)
+
 # yoru-design-systems
 
-Nine self-contained design systems. Each directory is an installable skill: it carries its own `SKILL.md` (entry point for agents), design guide, CSS tokens, specimen cards, and components. Pick by mood and medium below, then read that system's `SKILL.md` first.
+Nine design systems for web pages, apps, videos, slides and social posts. Each one lives in its own folder and works as an installable Agent Skill. Hand the folder to an AI agent and it gets everything it needs to stay on style: a design guide, CSS tokens, specimen cards and components.
+
+Every screenshot below is a real page from that system's folder, rendered as is. Click one to open its `SKILL.md`.
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="Aozora%20青空%20Design%20System/SKILL.md"><img src="docs/readme/aozora.png" width="270" alt="Aozora: a mobile app in bright liquid glass"></a><br><b>Aozora 青空</b><br>Summer-bright liquid glass</td>
+<td align="center" width="33%"><a href="KIHON%20基本%20Design%20System/SKILL.md"><img src="docs/readme/kihon.png" width="270" alt="KIHON: a calm video frame on brushed metal"></a><br><b>KIHON 基本</b><br>Machined metal, made for video</td>
+<td align="center" width="33%"><a href="KUNLUN%20Design%20System/SKILL.md"><img src="docs/readme/kunlun.png" width="270" alt="KUNLUN: a dark sci-fi operations landing page"></a><br><b>KUNLUN 昆仑</b><br>Industrial sci-fi terminal</td>
+</tr>
+<tr>
+<td align="center"><a href="Mayonaka%20Design%20System/SKILL.md"><img src="docs/readme/mayonaka.png" width="270" alt="Mayonaka: a neon city pop music web app"></a><br><b>Mayonaka 真夜中</b><br>Vaporwave, city pop, pixels</td>
+<td align="center"><a href="PAPER%20Design%20System/SKILL.md"><img src="docs/readme/paper.png" width="270" alt="PAPER: an editorial photo essay page"></a><br><b>PAPER</b><br>Editorial print, photography first</td>
+<td align="center"><a href="RIFT%20Design%20System/SKILL.md"><img src="docs/readme/rift.png" width="270" alt="RIFT: a blue operations console with a live signal feed"></a><br><b>RIFT 裂隙</b><br>Blue cyber-glitch console</td>
+</tr>
+<tr>
+<td align="center"><a href="core%20Design%20System/SKILL.md"><img src="docs/readme/core.png" width="270" alt="core: a poolcore archive page with tiled windows"></a><br><b>core</b><br>Weirdcore, poolcore, Y2K</td>
+<td align="center"><a href="yoru-and-akari%20Console%20Design%20System/SKILL.md"><img src="docs/readme/console.png" width="270" alt="Console: a soft neumorphic chat console"></a><br><b>yoru-and-akari Console</b><br>Soft neumorphic companion console</td>
+<td align="center"><a href="YORU%20Content%20Design%20System/SKILL.md"><img src="docs/readme/yoru-content.png" width="270" alt="YORU Content: a set of Xiaohongshu cards"></a><br><b>YORU Content</b><br>Xiaohongshu and WeChat publishing</td>
+</tr>
+</table>
 
 ## Picking a system
 
-| System | Aesthetic | Theme | Reach for it when |
+| System | Look | Themes | Use it for |
 |---|---|---|---|
-| [Aozora 青空](<Aozora 青空 Design System/SKILL.md>) | Summer-bright iOS 26 liquid glass, Japanese clear-poster advertising | daylight / yozora 夜空 (dark) | Mobile app UI, fresh/airy product surfaces, anything that should feel like a Pocari Sweat ad |
-| [KIHON 基本](<KIHON 基本 Design System/SKILL.md>) | Machined anodized metal, camera-body restraint, knurl motif | 银 gin (light) / 玄 kuro (dark) | Remotion programmatic video — product explainers, data cards, walkthroughs; the general-purpose default when no style is wanted |
-| [KUNLUN 昆仑](<KUNLUN Design System/SKILL.md>) | Industrial sci-fi terminal, HUD ornaments | void (dark) / snowline 雪线 (light) | Dashboards, ops/monitoring panels, AI chat consoles, dev tools |
-| [Mayonaka 真夜中](<Mayonaka Design System/SKILL.md>) | Vaporwave / citypop / pixel / glitch | Dark only | Portfolios, music/creative pages, anything retro-futurist |
-| [PAPER](<PAPER Design System/SKILL.md>) | Editorial × analog print, photography-first | editorial / analog × light / midnight 午夜蓝 (dark) | Art books, photo essays, interviews, personal creative sites, slide decks |
-| [RIFT 裂隙](<RIFT Design System/SKILL.md>) | Blue-spectrum cyber-glitch operating console | Dark + light | Technical product sites, control-room aesthetics, auth/console templates |
-| [core](<core Design System/SKILL.md>) | Weirdcore / poolcore / dreamcore / Y2K | frost (light) / nightpool (dark) | Experimental pages, archives, blogs, slide decks with an uncanny mood |
-| [yoru-and-akari Console](<yoru-and-akari Console Design System/SKILL.md>) | Soft neumorphism + liquid glass companion console | akari (light) / yoru (dark) | The yoru-and-akari companion console and anything in its product family |
-| [YORU Content](<YORU Content Design System/SKILL.md>) | Publication pipeline, not a UI kit | — | Xiaohongshu card sets and WeChat articles. Has a mandatory headless render + selftest loop — read its `README.md` before touching it |
+| [Aozora 青空](<Aozora 青空 Design System/SKILL.md>) | Summer-bright iOS 26 liquid glass, like a Japanese clear-sky poster | daylight / yozora 夜空 (dark) | Mobile app UI and fresh, airy product pages. Anything that should feel like a Pocari Sweat ad |
+| [KIHON 基本](<KIHON 基本 Design System/SKILL.md>) | Machined anodized metal, the restraint of a camera body, a knurl motif | 银 gin (light) / 玄 kuro (dark) | Remotion videos: product explainers, data cards, walkthroughs. Also the default when no particular style is wanted |
+| [KUNLUN 昆仑](<KUNLUN Design System/SKILL.md>) | Industrial sci-fi terminal with HUD ornaments | void (dark) / snowline 雪线 (light) | Dashboards, ops and monitoring panels, AI chat consoles, dev tools |
+| [Mayonaka 真夜中](<Mayonaka Design System/SKILL.md>) | Vaporwave, city pop, pixel art, glitch | Dark only | Portfolios, music and creative pages, anything retro-futurist |
+| [PAPER](<PAPER Design System/SKILL.md>) | Editorial layout meets analog print, photography first | editorial / analog × light / midnight 午夜蓝 (dark) | Art books, photo essays, interviews, personal creative sites, slide decks |
+| [RIFT 裂隙](<RIFT Design System/SKILL.md>) | A blue cyber-glitch operating console | Dark + light | Technical product sites, control-room looks, sign-in and console templates |
+| [core](<core Design System/SKILL.md>) | Weirdcore, poolcore, dreamcore, Y2K | frost (light) / nightpool (dark) | Experimental pages, archives, blogs, slide decks with an uncanny mood |
+| [yoru-and-akari Console](<yoru-and-akari Console Design System/SKILL.md>) | Soft neumorphism and liquid glass for a companion console | akari (light) / yoru (dark) | The yoru-and-akari companion console and anything in its product family |
+| [YORU Content](<YORU Content Design System/SKILL.md>) | A publishing pipeline rather than a UI kit | — | Xiaohongshu card sets and WeChat articles. It has a required headless render and self-test loop, so read its `README.md` before changing anything |
 
-## Conventions shared across systems
+## How to use one
 
-- `SKILL.md` — agent entry point; always read it first.
-- `styles.css` — single CSS entry; `@import`s everything under `tokens/`.
-- `tokens/` — CSS custom properties (Console keeps them in `colors_and_type.css` instead).
-- Themes — dual-theme systems scope the second theme to `[data-theme="..."]` on `<html>` (Aozora `yozora`, PAPER `midnight`, KUNLUN `snowline`, core `nightpool`); default themes never change. Kits/slides/templates carry a floating toggle; `?theme=<name>` + `localStorage` drive it. Each theme's approved proposal is archived in that system's `proposals/`.
-- Specimen cards (`foundations/`, `guidelines/`, `cards/`, or `preview/`) — one small HTML per visual primitive.
-- `components/` — React primitives with `<Name>.jsx` + `<Name>.prompt.md` + `.d.ts` where present.
-- `_ds_manifest.json` / `_ds_bundle.js` / `_adherence.oxlintrc.json` — Claude Design platform tooling; ignore outside that platform.
+Give the folder to your agent as a skill, or point the agent at its `SKILL.md`. Either way, the agent should read `SKILL.md` first: it is the entry point and tells the agent what to read next.
 
-## Repo notes
+## What's in each folder
 
-- `*.zip` files are local snapshots for uploading to Claude.ai; gitignored, may lag the directories.
-- `_archive/` — resolved working files kept for reference; gitignored.
-- Backup remote: https://github.com/yoruuuchan/yoru-design-systems
+- `SKILL.md`: the entry point for agents. Always read it first.
+- `styles.css`: the single CSS entry. It `@import`s everything under `tokens/`.
+- `tokens/`: CSS custom properties. Console keeps them in `colors_and_type.css` instead.
+- Themes: systems with two themes scope the second one to `[data-theme="..."]` on `<html>` (Aozora `yozora`, PAPER `midnight`, KUNLUN `snowline`, core `nightpool`). The default theme never changes. Kits, slides and templates have a floating toggle driven by `?theme=<name>` and `localStorage`. Each theme's approved proposal is kept in that system's `proposals/`.
+- Specimen cards (`foundations/`, `guidelines/`, `cards/` or `preview/`): one small HTML page per visual building block.
+- `components/`: React primitives, each with `<Name>.jsx` and `<Name>.prompt.md`, plus `.d.ts` where present.
+- `_ds_manifest.json`, `_ds_bundle.js`, `_adherence.oxlintrc.json`: tooling for the Claude Design platform. You can ignore them anywhere else.
+
+## License
+
+[MIT](LICENSE).
