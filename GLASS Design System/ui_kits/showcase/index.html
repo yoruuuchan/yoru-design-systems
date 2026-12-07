@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="nocturne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLASS Design System · Optical Showcase</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: var(--font-ui);
+        background: var(--bg-canvas);
+        color: var(--ink-1);
+        -webkit-font-smoothing: antialiased;
+        user-select: none;
+      }
+
+      /* Optical stage rendered behind all glass lenses */
+      #optical-stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+        background:
+          radial-gradient(68% 72% at 22% 24%, rgba(30, 64, 175, 0.56) 0%, rgba(15, 23, 42, 0) 70%),
+          radial-gradient(58% 64% at 78% 74%, rgba(190, 24, 93, 0.34) 0%, rgba(15, 23, 42, 0) 68%),
+          radial-gradient(46% 52% at 62% 22%, rgba(6, 182, 212, 0.34) 0%, rgba(15, 23, 42, 0) 64%),
+          linear-gradient(140deg, #040711 0%, #091228 48%, #070b18 100%);
+      }
+
+      [data-theme="daylight"] #optical-stage {
+        background:
+          radial-gradient(65% 68% at 18% 18%, rgba(56, 189, 248, 0.42) 0%, rgba(255, 255, 255, 0) 68%),
+          radial-gradient(52% 58% at 84% 26%, rgba(251, 191, 36, 0.34) 0%, rgba(255, 255, 255, 0) 65%),
+          radial-gradient(60% 62% at 68% 82%, rgba(99, 102, 241, 0.22) 0%, rgba(255, 255, 255, 0) 68%),
+          linear-gradient(160deg, #d7ecff 0%, #eaf4ff 48%, #f4efe6 100%);
+      }
+
+      .nocturne-only { display: block; }
+      .daylight-only { display: none; }
+      [data-theme="daylight"] .nocturne-only { display: none; }
+      [data-theme="daylight"] .daylight-only { display: block; }
+
+      /* Sculptural luminous glass caustics & sweeping ribbons (Nocturne) */
+      .ribbon-a {
+        position: absolute;
+        left: -10%;
+        top: 26%;
+        width: 122%;
+        height: 126px;
+        transform: rotate(-11deg);
+        background: linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0) 0%,
+          rgba(56, 189, 248, 0.88) 24%,
+          rgba(129, 140, 248, 0.92) 52%,
+          rgba(244, 114, 182, 0.86) 78%,
+          rgba(251, 191, 36, 0) 100%
+        );
+        border-radius: 999px;
+      }
+      .ribbon-b {
+        position: absolute;
+        left: 8%;
+        top: 56%;
+        width: 105%;
+        height: 58px;
+        transform: rotate(9deg);
+        background: linear-gradient(
+          90deg,
+          rgba(45, 212, 191, 0) 0%,
+          rgba(52, 211, 153, 0.78) 26%,
+          rgba(56, 189, 248, 0.85) 60%,
+          rgba(251, 146, 60, 0.82) 86%,
+          rgba(251, 146, 60, 0) 100%
+        );
+        border-radius: 999px;
+      }
+      .orb-cool {
+        position: absolute;
+        left: 29%;
+        top: 12%;
+        width: 240px;
+        height: 240px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 34% 32%, #e0f7ff 0%, #38bdf8 34%, #1d4ed8 72%, rgba(15, 23, 42, 0) 100%);
+        opacity: 0.9;
+      }
+      .orb-warm {
+        position: absolute;
+        right: 12%;
+        bottom: 14%;
+        width: 210px;
+        height: 210px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 36% 32%, #fff1e6 0%, #fb923c 36%, #e11d48 74%, rgba(15, 23, 42, 0) 100%);
+        opacity: 0.88;
+      }
+
+      /* Sculptural luminous daylight caustics (Daylight — calm, airy, dark-ink safe) */
+      .day-ribbon-a {
+        position: absolute;
+        left: -8%;
+        top: 30%;
+        width: 118%;
+        height: 118px;
+        transform: rotate(-10deg);
+        background: linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0) 0%,
+          rgba(56, 189, 248, 0.56) 24%,
+          rgba(96, 165, 250, 0.62) 54%,
+          rgba(251, 191, 36, 0.50) 82%,
+          rgba(251, 191, 36, 0) 100%
+        );
+        border-radius: 999px;
+      }
+      .day-ribbon-b {
+        position: absolute;
+        left: 12%;
+        top: 60%;
+        width: 96%;
+        height: 46px;
+        transform: rotate(8deg);
+        background: linear-gradient(
+          90deg,
+          rgba(14, 165, 233, 0) 0%,
+          rgba(45, 212, 191, 0.45) 30%,
+          rgba(99, 102, 241, 0.36) 68%,
+          rgba(244, 114, 182, 0) 100%
+        );
+        border-radius: 999px;
+      }
+      .day-orb-cool {
+        position: absolute;
+        left: 31%;
+        top: 12%;
+        width: 216px;
+        height: 216px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 32%, #ffffff 0%, #7dd3fc 42%, #3b82f6 82%, rgba(59, 130, 246, 0) 100%);
+        opacity: 0.78;
+      }
+      .day-orb-warm {
+        position: absolute;
+        right: 11%;
+        bottom: 16%;
+        width: 196px;
+        height: 196px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 35% 32%, #fffbeb 0%, #fcd34d 46%, #fb7185 88%, rgba(251, 113, 133, 0) 100%);
+        opacity: 0.76;
+      }
+
+      /* Crisp optical geometry rings & architectural hairlines to showcase zero-blur bevel bending */
+      .opt-ring-lg {
+        position: absolute;
+        left: 24%;
+        top: -8%;
+        width: 560px;
+        height: 560px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.34);
+      }
+      .opt-ring-sm {
+        position: absolute;
+        left: 34%;
+        top: 8%;
+        width: 368px;
+        height: 368px;
+        border-radius: 999px;
+        border: 1px solid rgba(125, 211, 252, 0.34);
+      }
+      [data-theme="daylight"] .opt-ring-lg {
+        border-color: rgba(15, 23, 42, 0.22);
+      }
+      [data-theme="daylight"] .opt-ring-sm {
+        border-color: rgba(29, 78, 216, 0.26);
+      }
+
+      .hair-h {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .hair-v {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      [data-theme="daylight"] .hair-h,
+      [data-theme="daylight"] .hair-v {
+        background: rgba(15, 23, 42, 0.11);
+      }
+
+      /* Bold display typography tucked partly behind the lower edge of the prism card */
+      .bg-headline {
+        position: absolute;
+        left: 40px;
+        bottom: 102px;
+        font-size: 86px;
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 0.92;
+        color: rgba(248, 250, 252, 0.92);
+      }
+      [data-theme="daylight"] .bg-headline {
+        color: rgba(15, 23, 42, 0.82);
+      }
+
+      /* Floating optical glass surfaces */
+      .glass-piece {
+        position: fixed;
+        z-index: 20;
+        color: var(--ink-1);
+        text-shadow: var(--ink-shadow);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.56),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+          0 24px 48px -18px rgba(0, 0, 0, 0.52);
+      }
+      .glass-piece.lg-prism {
+        border-color: rgba(255, 255, 255, 0.34);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.68),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+          inset 1.5px 0 0 rgba(56, 189, 248, 0.36),
+          inset -1.5px 0 0 rgba(251, 113, 133, 0.32),
+          0 28px 56px -18px rgba(0, 0, 0, 0.58);
+      }
+      [data-theme="daylight"] .glass-piece {
+        border-color: rgba(255, 255, 255, 0.84);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+          inset 0 -1px 0 rgba(15, 23, 42, 0.08),
+          0 18px 42px -16px rgba(15, 23, 42, 0.18);
+      }
+      [data-theme="daylight"] .glass-piece.lg-prism {
+        border-color: rgba(255, 255, 255, 0.92);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+          inset 0 -1px 0 rgba(15, 23, 42, 0.10),
+          inset 1.5px 0 0 rgba(14, 165, 233, 0.34),
+          inset -1.5px 0 0 rgba(244, 63, 94, 0.24),
+          0 22px 48px -16px rgba(15, 23, 42, 0.20);
+      }
+
+      .glass-inner {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Top bar (capsule tier) */
+      .top-capsule {
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(872px, calc(100vw - 48px));
+        height: 52px;
+        border-radius: 999px;
+      }
+      .top-bar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 22px;
+      }
+      .brand {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
+      .nav-links .active {
+        color: var(--ink-1);
+        font-weight: 600;
+      }
+      .theme-switch {
+        cursor: pointer;
+        border: 1px solid var(--rim-soft);
+        background: rgba(var(--glass-tint-rgb), 0.18);
+        color: var(--ink-1);
+        border-radius: 999px;
+        padding: 5px 14px;
+        font-family: var(--font-ui);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Hero focal crystal lens (prism tier, 0% tint, 100% refraction, 100% dispersion) */
+      .hero-prism {
+        top: 108px;
+        left: 44px;
+        width: min(472px, 51vw);
+        height: 300px;
+        border-radius: 34px;
+        cursor: grab;
+      }
+      .hero-prism:active { cursor: grabbing; }
+      .hero-inner {
+        padding: 30px 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .hero-title {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+      .hero-copy {
+        margin-top: 12px;
+        font-size: 14px;
+        line-height: 1.62;
+        color: var(--ink-2);
+        max-width: 348px;
+      }
+      .hud-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 14px;
+        border-top: 1px solid var(--rim-soft);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Right side companion cards (dew tier, 5% tint) */
+      .music-dew {
+        top: 108px;
+        right: 44px;
+        width: min(368px, 38.5vw);
+        height: 168px;
+        border-radius: 28px;
+        cursor: grab;
+      }
+      .music-inner {
+        padding: 22px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .music-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .track-name {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+      .track-sub {
+        font-size: 12px;
+        color: var(--ink-2);
+        margin-top: 4px;
+      }
+      .live-tag {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--rim-soft);
+      }
+      .progress-track {
+        width: 100%;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        overflow: hidden;
+      }
+      [data-theme="daylight"] .progress-track {
+        background: rgba(15, 23, 42, 0.16);
+      }
+      .progress-fill {
+        width: 66%;
+        height: 100%;
+        border-radius: 999px;
+        background: var(--ink-1);
+      }
+      .music-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-2);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .metric-dew {
+        top: 294px;
+        right: 44px;
+        width: min(368px, 38.5vw);
+        height: 114px;
+        border-radius: 26px;
+        cursor: grab;
+      }
+      .metric-inner {
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .metric-block .k {
+        font-size: 11px;
+        color: var(--ink-2);
+      }
+      .metric-block .v {
+        margin-top: 5px;
+        font-family: var(--font-mono);
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .divider-v {
+        width: 1px;
+        height: 40px;
+        background: var(--rim-soft);
+      }
+
+      /* Bottom floating capsule dock */
+      .bottom-dock {
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 416px;
+        height: 58px;
+        border-radius: 999px;
+      }
+      .dock-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 12px;
+      }
+      .dock-item {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-2);
+        cursor: pointer;
+      }
+      .dock-item.active {
+        background: rgba(255, 255, 255, 0.22);
+        color: var(--ink-1);
+      }
+      [data-theme="daylight"] .dock-item.active {
+        background: rgba(255, 255, 255, 0.64);
+      }
+      .dock-item svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="optical-stage">
+      <!-- Nocturne optical sculpture -->
+      <div class="nocturne-only">
+        <div class="orb-cool"></div>
+        <div class="orb-warm"></div>
+        <div class="ribbon-a"></div>
+        <div class="ribbon-b"></div>
+      </div>
+
+      <!-- Daylight optical sculpture -->
+      <div class="daylight-only">
+        <div class="day-orb-cool"></div>
+        <div class="day-orb-warm"></div>
+        <div class="day-ribbon-a"></div>
+        <div class="day-ribbon-b"></div>
+      </div>
+
+      <div class="opt-ring-lg"></div>
+      <div class="opt-ring-sm"></div>
+      <div class="hair-h"></div>
+      <div class="hair-v"></div>
+
+      <div class="bg-headline">GLASS · 1.52</div>
+    </div>
+
+    <!-- Top floating clear bar -->
+    <div class="glass-piece top-capsule lg-capsule">
+      <div class="glass-inner top-bar-inner">
+        <span class="brand">GLASS</span>
+        <nav class="nav-links">
+          <span class="active">光学</span>
+          <span>取景</span>
+          <span>律动</span>
+          <span>手势</span>
+        </nav>
+        <button id="theme-btn" class="theme-switch" type="button">日间 / 暗夜</button>
+      </div>
+    </div>
+
+    <!-- Hero pure crystal lens (prism) -->
+    <div class="glass-piece hero-prism lg-prism">
+      <div class="glass-inner hero-inner">
+        <div>
+          <div class="hero-title">零模糊光学玻璃</div>
+          <p class="hero-copy">
+            中心保持水晶般通透，只借厚倒角折射、棱镜色散与清脆弹簧建立秩序。
+          </p>
+        </div>
+        <div class="hud-strip">
+          <span>28mm</span>
+          <span>f/1.8</span>
+          <span>1/125s</span>
+          <span>ISO 400</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right top companion card (dew) -->
+    <div class="glass-piece music-dew lg-dew">
+      <div class="glass-inner music-inner">
+        <div class="music-head">
+          <div>
+            <div class="track-name">After Rain</div>
+            <div class="track-sub">Aimer · 实时歌词同步</div>
+          </div>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+        <div class="music-foot">
+          <span>02:18</span>
+          <span>04:32</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right bottom tabular metrics card (dew) -->
+    <div class="glass-piece metric-dew lg-dew">
+      <div class="glass-inner metric-inner">
+        <div class="metric-block">
+          <div class="k">折射率 IOR</div>
+          <div class="v">1.52</div>
+        </div>
+        <div class="divider-v"></div>
+        <div class="metric-block">
+          <div class="k">弹簧刚度</div>
+          <div class="v">380</div>
+        </div>
+        <div class="divider-v"></div>
+        <div class="metric-block">
+          <div class="k">模糊度</div>
+          <div class="v">0px</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom floating capsule dock -->
+    <div class="glass-piece bottom-dock lg-capsule">
+      <div class="glass-inner dock-inner">
+        <div class="dock-item active">
+          <svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          <span>取景</span>
+        </div>
+        <div class="dock-item">
+          <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>听歌</span>
+        </div>
+        <div class="dock-item">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>体能</span>
+        </div>
+        <div class="dock-item">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9 2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9 2.12-2.12"/></svg>
+          <span>光学</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="../../assets/vendor/liquidGL.js"></script>
+    <script>
+      const root = document.documentElement;
+      const queryTheme = new URLSearchParams(location.search).get('theme');
+      const initialTheme = queryTheme || localStorage.getItem('glass-ds-theme') || 'nocturne';
+      root.setAttribute('data-theme', initialTheme);
+
+      let activeLenses = [];
+      function initOpticalGlass() {
+        activeLenses.forEach((inst) => { try { inst && inst.destroy && inst.destroy(); } catch {} });
+        activeLenses = [];
+        document.querySelectorAll('canvas[data-liquidgl], .liquidgl-shadow').forEach((el) => el.remove());
+        if (!window.liquidGL) return;
+
+        const isLight = root.getAttribute('data-theme') === 'daylight';
+        const dewTint = isLight ? 'rgba(255,255,255,0.06)' : 'rgba(8,13,28,0.08)';
+        const capsuleTint = isLight ? 'rgba(255,255,255,0.05)' : 'rgba(8,13,28,0.06)';
+
+        const capsule = window.liquidGL({
+          engine: 'auto',
+          snapshot: '#optical-stage',
+          target: '.lg-capsule',
+          zIndex: 20,
+          resolution: 2.0,
+          frost: 0,
+          refraction: 0.010,
+          aberration: 0.16,
+          bevelDepth: 0.018,
+          bevelWidth: 0.12,
+          specular: true,
+          shadow: false,
+          draggable: false,
+          magnify: 1.02,
+          tint: capsuleTint,
+        });
+
+        const dew = window.liquidGL({
+          engine: 'auto',
+          snapshot: '#optical-stage',
+          target: '.lg-dew',
+          zIndex: 20,
+          resolution: 2.0,
+          frost: 0,
+          refraction: 0.014,
+          aberration: 0.18,
+          bevelDepth: 0.022,
+          bevelWidth: 0.145,
+          specular: true,
+          shadow: false,
+          draggable: true,
+          magnify: 1.04,
+          tint: dewTint,
+        });
+
+        const prism = window.liquidGL({
+          engine: 'auto',
+          snapshot: '#optical-stage',
+          target: '.lg-prism',
+          zIndex: 20,
+          resolution: 2.0,
+          frost: 0,
+          refraction: 0.016,
+          aberration: 0.28,
+          bevelDepth: 0.028,
+          bevelWidth: 0.163,
+          specular: true,
+          shadow: false,
+          draggable: true,
+          magnify: 1.05,
+          tint: null,
+        });
+
+        activeLenses = [capsule, dew, prism].flat().filter(Boolean);
+      }
+
+      document.getElementById('theme-btn').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'daylight' ? 'nocturne' : 'daylight';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('glass-ds-theme', next);
+        setTimeout(initOpticalGlass, 60);
+      });
+
+      window.addEventListener('load', () => setTimeout(initOpticalGlass, 100));
+    </script>
+  </body>
+</html>

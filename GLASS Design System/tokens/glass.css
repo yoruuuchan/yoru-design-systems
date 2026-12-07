@@ -1,0 +1,59 @@
+/* ============================================================================
+   GLASS — Optical Surface Variables & Graceful CSS Fallback
+   Note: For true curved edge refraction & chromatic dispersion, render via
+   bilalgursen/liquid-glass (React), liquidGL (vanilla HTML), or Kyant0 Backdrop
+   (Android Compose). These CSS classes provide faithful zero-blur fallback when
+   WebGL/WebGPU is unavailable or disabled.
+   ============================================================================ */
+
+:root {
+  /* Tier 1: DEW — Everyday clear optical glass (0px blur, 85% refraction, 65% dispersion, 5% tint, 72% bevel) */
+  --glass-dew-blur: 0px;
+  --glass-dew-tint-alpha: 0.05;
+  --glass-dew-refraction: 0.85;
+  --glass-dew-dispersion: 0.65;
+  --glass-dew-bevel: 0.72;
+
+  /* Tier 2: PRISM — Pure crystal lens (0px blur, 100% refraction, 100% dispersion, 0% tint, 92% bevel) */
+  --glass-prism-blur: 0px;
+  --glass-prism-tint-alpha: 0;
+  --glass-prism-refraction: 1;
+  --glass-prism-dispersion: 1;
+  --glass-prism-bevel: 0.92;
+
+  /* Tier 3: VEIL — Dense-text legibility guardrail (4px light veil, 18% tint) */
+  --glass-veil-blur: 4px;
+  --glass-veil-tint-alpha: 0.18;
+  --glass-veil-refraction: 0.55;
+  --glass-veil-dispersion: 0.2;
+  --glass-veil-bevel: 0.42;
+}
+
+.glass-dew,
+.glass-prism,
+.glass-veil {
+  color: var(--ink-1);
+  text-shadow: var(--ink-shadow);
+  border: 1px solid var(--rim-soft);
+}
+
+.glass-dew {
+  background: rgba(var(--glass-tint-rgb), var(--glass-dew-tint-alpha));
+  -webkit-backdrop-filter: blur(var(--glass-dew-blur)) saturate(118%) contrast(1.06);
+          backdrop-filter: blur(var(--glass-dew-blur)) saturate(118%) contrast(1.06);
+  box-shadow: var(--rim-dew), var(--shadow-glass-md);
+}
+
+.glass-prism {
+  background: rgba(var(--glass-tint-rgb), var(--glass-prism-tint-alpha));
+  -webkit-backdrop-filter: blur(var(--glass-prism-blur)) saturate(124%) contrast(1.09);
+          backdrop-filter: blur(var(--glass-prism-blur)) saturate(124%) contrast(1.09);
+  box-shadow: var(--rim-prism), var(--shadow-glass-lg);
+}
+
+.glass-veil {
+  background: rgba(var(--glass-tint-rgb), var(--glass-veil-tint-alpha));
+  -webkit-backdrop-filter: blur(var(--glass-veil-blur)) saturate(112%);
+          backdrop-filter: blur(var(--glass-veil-blur)) saturate(112%);
+  box-shadow: var(--rim-veil), var(--shadow-glass-md);
+}

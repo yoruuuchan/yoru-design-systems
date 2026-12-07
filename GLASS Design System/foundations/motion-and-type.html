@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="nocturne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLASS · Typography & Motion Specimen</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: var(--font-ui);
+        background: var(--bg-canvas);
+        color: var(--ink-1);
+        padding: 40px 28px 64px;
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        display: grid;
+        gap: 28px;
+      }
+      .card {
+        border-radius: 24px;
+        border: 1px solid var(--hairline);
+        background: var(--bg-elevated);
+        padding: 28px;
+      }
+      h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; }
+      h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; color: var(--ink-2); }
+      .type-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .type-row:last-child { border-bottom: 0; }
+      .meta {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+      .spring-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @media (max-width: 720px) {
+        .spring-grid { grid-template-columns: 1fr; }
+      }
+      .spec-box {
+        border-radius: 18px;
+        border: 1px solid var(--hairline);
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .spec-title { font-size: 15px; font-weight: 600; }
+      .spec-val {
+        margin-top: 8px;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        color: var(--accent-primary);
+        line-height: 1.7;
+      }
+      .spec-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--ink-3);
+        line-height: 1.55;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <h1>GLASS · 字体与弹簧物理标尺</h1>
+        <p style="margin-top:8px;font-size:14px;color:var(--ink-2);">
+          自托管 Geist + Geist Mono + Noto Sans SC，搭配苹果清脆弹簧（380 / 28 / 0.85）
+        </p>
+      </div>
+
+      <section class="card">
+        <h2>字阶与等宽数字（NumberFlow 对齐）</h2>
+        <div class="type-row">
+          <span style="font-size:44px;font-weight:700;letter-spacing:-0.03em;">清透光学 1.52</span>
+          <span class="meta">Display · 44px · 700</span>
+        </div>
+        <div class="type-row">
+          <span style="font-size:26px;font-weight:700;letter-spacing:-0.02em;">零模糊高折射透明玻璃</span>
+          <span class="meta">Heading · 26px · 700</span>
+        </div>
+        <div class="type-row">
+          <span style="font-size:15px;color:var(--ink-2);">当中心模糊降为 0 时，文字需要依靠清晰的字重、适当留白与柔和底影稳住可读性。</span>
+          <span class="meta">Body · 15px · 400</span>
+        </div>
+        <div class="type-row">
+          <span class="glass-num" style="font-size:24px;font-weight:700;">28mm  f/1.8  1/125s  ISO 400  72 BPM</span>
+          <span class="meta">Tabular Mono · 24px</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>双端统一物理弹簧规范</h2>
+        <div class="spring-grid">
+          <div class="spec-box">
+            <div class="spec-title">苹果清脆弹簧（主力）</div>
+            <div class="spec-val">
+              Web: stiffness 380 · damping 28 · mass 0.85<br />
+              Android: dampingRatio 0.72 · stiffness 380
+            </div>
+            <p class="spec-note">用于标签切换、灵动胶囊、共享元素展开与松手归位，全程可中途打断。</p>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">磁吸与果冻按压</div>
+            <div class="spec-val">
+              tap squash: scaleX 1.07 · scaleY 0.91<br />
+              magnetic: intensity 0.42 · range 120px
+            </div>
+            <p class="spec-note">桌面端靠近磁吸，按压瞬时横向压扁回弹，让透明按钮拥有实体触感。</p>
+          </div>
+          <div class="spec-box">
+            <div class="spec-title">自由拖拽与陀螺仪高光</div>
+            <div class="spec-val">
+              rubberBand: 0.32 · cornerSnap: false<br />
+              Android Gyro: HighlightStyle.Default(angle)
+            </div>
+            <p class="spec-note">拖出边界带软阻力回弹但不强行吸角；手机端随重力倾斜实时扫过边缘高光。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

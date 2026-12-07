@@ -1,0 +1,81 @@
+/* ============================================================================
+   GLASS — Color Tokens
+   Default theme: nocturne (dark optical stage)
+   Alternate theme: [data-theme="daylight"] (high-key clear sky stage)
+   ============================================================================ */
+
+:root,
+[data-theme="nocturne"] {
+  color-scheme: dark;
+
+  /* Stage canvas */
+  --bg-canvas: #070a14;
+  --bg-elevated: #101524;
+  --bg-scrim: rgba(7, 10, 20, 0.42);
+
+  /* Ink */
+  --ink-1: #f8fafc;
+  --ink-2: rgba(241, 245, 249, 0.84);
+  --ink-3: rgba(203, 213, 225, 0.68);
+  --ink-inverse: #0b1220;
+
+  /* Text legibility shadow over zero-blur clear glass */
+  --ink-shadow: 0 1px 10px rgba(0, 0, 0, 0.58);
+
+  /* Optical accents (refractive light sources, used on backdrops & active indicators) */
+  --accent-cyan: #00d4ff;
+  --accent-cobalt: #4f6ce8;
+  --accent-rose: #ff4d8d;
+  --accent-amber: #ff9b26;
+  --accent-mint: #2ef2a5;
+  --accent-primary: #38bdf8;
+
+  /* Semantic */
+  --state-ok: #2ef2a5;
+  --state-warn: #ff9b26;
+  --state-danger: #fb7185;
+
+  /* Hairlines & rims */
+  --rim-bright: rgba(255, 255, 255, 0.78);
+  --rim-soft: rgba(255, 255, 255, 0.24);
+  --rim-prism-cool: rgba(56, 189, 248, 0.55);
+  --rim-prism-warm: rgba(251, 113, 133, 0.45);
+  --hairline: rgba(255, 255, 255, 0.14);
+
+  /* Surface tint bases (multiplied by tier alpha) */
+  --glass-tint-rgb: 10, 15, 30;
+}
+
+[data-theme="daylight"] {
+  color-scheme: light;
+
+  --bg-canvas: #e8f3ff;
+  --bg-elevated: #f7fbff;
+  --bg-scrim: rgba(15, 23, 42, 0.22);
+
+  --ink-1: #0b1220;
+  --ink-2: rgba(15, 23, 42, 0.80);
+  --ink-3: rgba(51, 65, 85, 0.72);
+  --ink-inverse: #f8fafc;
+
+  --ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+
+  --accent-cyan: #0284c7;
+  --accent-cobalt: #1d4ed8;
+  --accent-rose: #e11d48;
+  --accent-amber: #ea580c;
+  --accent-mint: #059669;
+  --accent-primary: #0a84ff;
+
+  --state-ok: #059669;
+  --state-warn: #d97706;
+  --state-danger: #e11d48;
+
+  --rim-bright: rgba(255, 255, 255, 0.94);
+  --rim-soft: rgba(255, 255, 255, 0.56);
+  --rim-prism-cool: rgba(14, 165, 233, 0.42);
+  --rim-prism-warm: rgba(244, 63, 94, 0.34);
+  --hairline: rgba(15, 23, 42, 0.12);
+
+  --glass-tint-rgb: 255, 255, 255;
+}

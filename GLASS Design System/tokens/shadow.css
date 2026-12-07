@@ -1,0 +1,22 @@
+:root {
+  --shadow-glass-sm: 0 8px 22px -6px rgba(0, 0, 0, 0.34);
+  --shadow-glass-md: 0 16px 38px -10px rgba(0, 0, 0, 0.42);
+  --shadow-glass-lg: 0 28px 64px -14px rgba(0, 0, 0, 0.54);
+
+  /* Specular edge recipes for CSS fallback and optical framing */
+  --rim-dew:
+    inset 0 1px 0 var(--rim-bright),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    inset 1.5px 0 0 var(--rim-prism-cool),
+    inset -1.5px 0 0 var(--rim-prism-warm);
+
+  --rim-prism:
+    inset 0 1.5px 0 var(--rim-bright),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.22),
+    inset 2.5px 0 0 var(--rim-prism-cool),
+    inset -2.5px 0 0 var(--rim-prism-warm);
+
+  --rim-veil:
+    inset 0 1px 0 var(--rim-bright),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+}

@@ -1,0 +1,25 @@
+/* ============================================================================
+   GLASS — Motion Tokens (Apple-Crisp Interruptible Spring)
+   Authoritative spring physics live in tokens/optics.json:
+     crispSpring: stiffness 380, damping 28, mass 0.85
+     pressSquash: scaleX 1.07, scaleY 0.91
+   ============================================================================ */
+
+:root {
+  --spring-crisp-stiffness: 380;
+  --spring-crisp-damping: 28;
+  --spring-crisp-mass: 0.85;
+
+  --ease-crisp: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.32, 1.25, 0.38, 1);
+  --dur-tap: 120ms;
+  --dur-base: 240ms;
+  --dur-morph: 360ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

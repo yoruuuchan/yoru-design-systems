@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="nocturne">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GLASS · Optical Tiers Specimen</title>
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        min-height: 100vh;
+        font-family: var(--font-ui);
+        background: var(--bg-canvas);
+        color: var(--ink-1);
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        z-index: 0;
+        background:
+          radial-gradient(64% 70% at 20% 24%, rgba(30, 64, 175, 0.54) 0%, rgba(15, 23, 42, 0) 70%),
+          radial-gradient(56% 64% at 80% 74%, rgba(190, 24, 93, 0.34) 0%, rgba(15, 23, 42, 0) 68%),
+          linear-gradient(140deg, #040711 0%, #091228 50%, #070b18 100%);
+      }
+      [data-theme="daylight"] #stage {
+        background:
+          radial-gradient(65% 68% at 18% 18%, rgba(56, 189, 248, 0.42) 0%, rgba(255, 255, 255, 0) 68%),
+          radial-gradient(52% 58% at 84% 26%, rgba(251, 191, 36, 0.34) 0%, rgba(255, 255, 255, 0) 65%),
+          linear-gradient(160deg, #d7ecff 0%, #eaf4ff 48%, #f4efe6 100%);
+      }
+
+      .ribbon-1 {
+        position: absolute;
+        left: -10%;
+        top: 34%;
+        width: 122%;
+        height: 112px;
+        transform: rotate(-8deg);
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0.08) 0%,
+          rgba(56, 189, 248, 0.85) 22%,
+          rgba(129, 140, 248, 0.88) 50%,
+          rgba(244, 114, 182, 0.84) 76%,
+          rgba(251, 191, 36, 0.65) 100%
+        );
+      }
+      .ribbon-2 {
+        position: absolute;
+        left: -4%;
+        top: 56%;
+        width: 112%;
+        height: 44px;
+        transform: rotate(7deg);
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(45, 212, 191, 0.72) 0%,
+          rgba(56, 189, 248, 0.82) 48%,
+          rgba(251, 146, 60, 0.78) 88%,
+          rgba(251, 146, 60, 0) 100%
+        );
+      }
+      [data-theme="daylight"] .ribbon-1 {
+        opacity: 0.58;
+      }
+      [data-theme="daylight"] .ribbon-2 {
+        opacity: 0.45;
+      }
+
+      .opt-ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 580px;
+        height: 580px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255, 255, 255, 0.28);
+      }
+      [data-theme="daylight"] .opt-ring {
+        border-color: rgba(15, 23, 42, 0.18);
+      }
+
+      .stage-word {
+        position: absolute;
+        left: 44px;
+        bottom: 34px;
+        font-size: 74px;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        color: rgba(248, 250, 252, 0.88);
+      }
+      [data-theme="daylight"] .stage-word {
+        color: rgba(15, 23, 42, 0.78);
+      }
+
+      /* IMPORTANT: Do NOT put z-index on .grid-wrap, otherwise it traps .tier-card text
+         in a lower stacking context than liquidGL's root-level WebGL canvas. */
+      .grid-wrap {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 44px 36px 68px;
+      }
+      header {
+        position: relative;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 42px;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        text-shadow: var(--ink-shadow);
+      }
+      .subtitle {
+        font-size: 14px;
+        color: var(--ink-2);
+        margin-top: 6px;
+        text-shadow: var(--ink-shadow);
+      }
+      .theme-btn {
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 9px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: var(--font-ui);
+        border: 1px solid var(--rim-soft);
+        background: rgba(var(--glass-tint-rgb), 0.28);
+        color: var(--ink-1);
+      }
+
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+      @media (max-width: 820px) {
+        .tiers { grid-template-columns: 1fr; }
+      }
+      .tier-card {
+        position: relative;
+        z-index: 20;
+        border-radius: 30px;
+        padding: 28px 26px;
+        min-height: 268px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: var(--ink-1);
+        text-shadow: var(--ink-shadow);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.56),
+          inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+          0 24px 48px -18px rgba(0, 0, 0, 0.5);
+        cursor: grab;
+      }
+      .tier-card.lg-prism {
+        border-color: rgba(255, 255, 255, 0.36);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+          inset 1.5px 0 0 rgba(56, 189, 248, 0.38),
+          inset -1.5px 0 0 rgba(251, 113, 133, 0.32),
+          0 28px 56px -18px rgba(0, 0, 0, 0.56);
+      }
+      [data-theme="daylight"] .tier-card {
+        border-color: rgba(255, 255, 255, 0.85);
+        box-shadow:
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+          0 18px 42px -16px rgba(15, 23, 42, 0.18);
+      }
+      .tier-card .inner {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+      .tier-name {
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .tier-desc {
+        margin-top: 12px;
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--ink-2);
+      }
+      .tier-specs {
+        margin-top: 22px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rim-soft);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        line-height: 1.75;
+        color: var(--ink-1);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <div class="ribbon-1"></div>
+      <div class="ribbon-2"></div>
+      <div class="opt-ring"></div>
+      <div class="stage-word">GLASS · 1.52</div>
+    </div>
+
+    <div class="grid-wrap">
+      <header data-liquid-ignore>
+        <div>
+          <h1>GLASS · 三档光学玻璃材质</h1>
+          <p class="subtitle">零模糊主打（dew / prism）配合阅读保护层（veil）· 所有卡片支持拖拽查看折射</p>
+        </div>
+        <button class="theme-btn" id="theme-toggle" type="button">切换 Daylight / Nocturne</button>
+      </header>
+
+      <section class="tiers">
+        <article class="tier-card lg-dew">
+          <div class="inner">
+            <div>
+              <div class="tier-name">dew · 日常清透水滴</div>
+              <p class="tier-desc">主力日常玻璃：完全不糊，边缘带有柔和的光学弯曲与轻度色散，适合按钮、底栏与悬浮卡片。</p>
+            </div>
+            <div class="tier-specs">
+              blur 0px / 0dp · refraction 85%<br />
+              dispersion 65% · tint 5% · bevel 72%
+            </div>
+          </div>
+        </article>
+
+        <article class="tier-card lg-prism">
+          <div class="inner">
+            <div>
+              <div class="tier-name">prism · 极致水晶棱镜</div>
+              <p class="tier-desc">零染底纯光学水晶：折射、色散与深厚倒角全部拉满，适合相机取景 HUD、焦点透镜与灵动胶囊。</p>
+            </div>
+            <div class="tier-specs">
+              blur 0px / 0dp · refraction 100%<br />
+              dispersion 100% · tint 0% · bevel 92%
+            </div>
+          </div>
+        </article>
+
+        <article class="tier-card lg-veil">
+          <div class="inner">
+            <div>
+              <div class="tier-name">veil · 阅读保护层</div>
+              <p class="tier-desc">专为大段文字弹窗与底部抽屉设计：极轻柔纱与克制底色，在不退回厚毛玻璃的前提下守住对比度。</p>
+            </div>
+            <div class="tier-specs">
+              blur 4px / 2dp · refraction 55%<br />
+              dispersion 20% · tint 18% · bevel 42%
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <script src="../assets/vendor/liquidGL.js"></script>
+    <script>
+      const root = document.documentElement;
+      const saved = new URLSearchParams(location.search).get('theme') || localStorage.getItem('glass-ds-theme') || 'nocturne';
+      root.setAttribute('data-theme', saved);
+
+      let lenses = [];
+      function boot() {
+        lenses.forEach((l) => { try { l && l.destroy && l.destroy(); } catch {} });
+        lenses = [];
+        document.querySelectorAll('canvas[data-liquidgl], .liquidgl-shadow').forEach((n) => n.remove());
+        if (!window.liquidGL) return;
+        const isLight = root.getAttribute('data-theme') === 'daylight';
+        const tintDew = isLight ? 'rgba(255,255,255,0.06)' : 'rgba(8,13,28,0.08)';
+        const tintVeil = isLight ? 'rgba(255,255,255,0.22)' : 'rgba(8,13,28,0.26)';
+
+        const d = window.liquidGL({
+          engine: 'auto', snapshot: '#stage', target: '.lg-dew', zIndex: 20, resolution: 2.0,
+          frost: 0, refraction: 0.014, aberration: 0.18, bevelDepth: 0.022, bevelWidth: 0.145,
+          specular: true, shadow: false, draggable: true, magnify: 1.04, tint: tintDew,
+        });
+        const p = window.liquidGL({
+          engine: 'auto', snapshot: '#stage', target: '.lg-prism', zIndex: 20, resolution: 2.0,
+          frost: 0, refraction: 0.016, aberration: 0.28, bevelDepth: 0.028, bevelWidth: 0.163,
+          specular: true, shadow: false, draggable: true, magnify: 1.05, tint: null,
+        });
+        const v = window.liquidGL({
+          engine: 'auto', snapshot: '#stage', target: '.lg-veil', zIndex: 20, resolution: 2.0,
+          frost: 1.0, refraction: 0.009, aberration: 0.06, bevelDepth: 0.013, bevelWidth: 0.118,
+          specular: true, shadow: false, draggable: true, magnify: 1.02, tint: tintVeil,
+        });
+        lenses = [d, p, v].flat().filter(Boolean);
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'daylight' ? 'nocturne' : 'daylight';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('glass-ds-theme', next);
+        setTimeout(boot, 60);
+      });
+
+      window.addEventListener('load', () => setTimeout(boot, 90));
+    </script>
+  </body>
+</html>

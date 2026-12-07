@@ -2,25 +2,30 @@
 
 # yoru-design-systems
 
-Nine design systems for web pages, apps, videos, slides and social posts. Each one lives in its own folder and works as an installable Agent Skill. Hand the folder to an AI agent and it gets everything it needs to stay on style: a design guide, CSS tokens, specimen cards and components.
+Ten design systems for web pages, apps, videos, slides and social posts. Each one lives in its own folder and works as an installable Agent Skill. Hand the folder to an AI agent and it gets everything it needs to stay on style: a design guide, CSS tokens, specimen cards and components.
 
 Every screenshot below is a real page from that system's folder, rendered as is. Click one to open its `SKILL.md`.
 
 <table>
 <tr>
 <td align="center" width="33%"><a href="Aozora%20青空%20Design%20System/SKILL.md"><img src="docs/readme/aozora.png" width="270" alt="Aozora: a mobile app in bright liquid glass"></a><br><b>Aozora 青空</b><br>Summer-bright liquid glass</td>
+<td align="center" width="33%"><a href="GLASS%20Design%20System/SKILL.md"><img src="docs/readme/glass.png" width="270" alt="GLASS: zero-blur optical glass cards over luminous twilight optics"></a><br><b>GLASS</b><br>Zero-blur optical glass + motion</td>
 <td align="center" width="33%"><a href="KIHON%20基本%20Design%20System/SKILL.md"><img src="docs/readme/kihon.png" width="270" alt="KIHON: a calm video frame on brushed metal"></a><br><b>KIHON 基本</b><br>Machined metal, made for video</td>
-<td align="center" width="33%"><a href="KUNLUN%20Design%20System/SKILL.md"><img src="docs/readme/kunlun.png" width="270" alt="KUNLUN: a dark sci-fi operations landing page"></a><br><b>KUNLUN 昆仑</b><br>Industrial sci-fi terminal</td>
 </tr>
 <tr>
+<td align="center"><a href="KUNLUN%20Design%20System/SKILL.md"><img src="docs/readme/kunlun.png" width="270" alt="KUNLUN: a dark sci-fi operations landing page"></a><br><b>KUNLUN 昆仑</b><br>Industrial sci-fi terminal</td>
 <td align="center"><a href="Mayonaka%20Design%20System/SKILL.md"><img src="docs/readme/mayonaka.png" width="270" alt="Mayonaka: a neon city pop music web app"></a><br><b>Mayonaka 真夜中</b><br>Vaporwave, city pop, pixels</td>
 <td align="center"><a href="PAPER%20Design%20System/SKILL.md"><img src="docs/readme/paper.png" width="270" alt="PAPER: an editorial photo essay page"></a><br><b>PAPER</b><br>Editorial print, photography first</td>
-<td align="center"><a href="RIFT%20Design%20System/SKILL.md"><img src="docs/readme/rift.png" width="270" alt="RIFT: a blue operations console with a live signal feed"></a><br><b>RIFT 裂隙</b><br>Blue cyber-glitch console</td>
 </tr>
 <tr>
+<td align="center"><a href="RIFT%20Design%20System/SKILL.md"><img src="docs/readme/rift.png" width="270" alt="RIFT: a blue operations console with a live signal feed"></a><br><b>RIFT 裂隙</b><br>Blue cyber-glitch console</td>
 <td align="center"><a href="core%20Design%20System/SKILL.md"><img src="docs/readme/core.png" width="270" alt="core: a poolcore archive page with tiled windows"></a><br><b>core</b><br>Weirdcore, poolcore, Y2K</td>
 <td align="center"><a href="yoru-and-akari%20Console%20Design%20System/SKILL.md"><img src="docs/readme/console.png" width="270" alt="Console: a soft neumorphic chat console"></a><br><b>yoru-and-akari Console</b><br>Soft neumorphic companion console</td>
+</tr>
+<tr>
 <td align="center"><a href="YORU%20Content%20Design%20System/SKILL.md"><img src="docs/readme/yoru-content.png" width="270" alt="YORU Content: a set of Xiaohongshu cards"></a><br><b>YORU Content</b><br>Xiaohongshu and WeChat publishing</td>
+<td></td>
+<td></td>
 </tr>
 </table>
 
@@ -29,6 +34,7 @@ Every screenshot below is a real page from that system's folder, rendered as is.
 | System | Look | Themes | Use it for |
 |---|---|---|---|
 | [Aozora 青空](<Aozora 青空 Design System/SKILL.md>) | Summer-bright iOS 26 liquid glass, like a Japanese clear-sky poster | daylight / yozora 夜空 (dark) | Mobile app UI and fresh, airy product pages. Anything that should feel like a Pocari Sweat ad |
+| [GLASS](<GLASS Design System/SKILL.md>) | Zero-blur optical clear glass (`dew` / `prism` / `veil`) with beveled refraction, chromatic dispersion, and Apple-crisp spring physics | nocturne (dark) / daylight (light) | Web React apps (`bilalgursen/liquid-glass` + `motion`) and native Android Compose apps (`Kyant0 Backdrop` + gyro specular): viewfinders, music/lyrics HUDs, status monitors, tactile tools |
 | [KIHON 基本](<KIHON 基本 Design System/SKILL.md>) | Machined anodized metal, the restraint of a camera body, a knurl motif | 银 gin (light) / 玄 kuro (dark) | Remotion videos: product explainers, data cards, walkthroughs. Also the default when no particular style is wanted |
 | [KUNLUN 昆仑](<KUNLUN Design System/SKILL.md>) | Industrial sci-fi terminal with HUD ornaments | void (dark) / snowline 雪线 (light) | Dashboards, ops and monitoring panels, AI chat consoles, dev tools |
 | [Mayonaka 真夜中](<Mayonaka Design System/SKILL.md>) | Vaporwave, city pop, pixel art, glitch | Dark only | Portfolios, music and creative pages, anything retro-futurist |
@@ -47,7 +53,7 @@ Give the folder to your agent as a skill, or point the agent at its `SKILL.md`. 
 - `SKILL.md`: the entry point for agents. Always read it first.
 - `styles.css`: the single CSS entry. It `@import`s everything under `tokens/`.
 - `tokens/`: CSS custom properties. Console keeps them in `colors_and_type.css` instead.
-- Themes: systems with two themes scope the second one to `[data-theme="..."]` on `<html>` (Aozora `yozora`, PAPER `midnight`, KUNLUN `snowline`, core `nightpool`). The default theme never changes. Kits, slides and templates have a floating toggle driven by `?theme=<name>` and `localStorage`. Each theme's approved proposal is kept in that system's `proposals/`.
+- Themes: systems with two themes scope the second one to `[data-theme="..."]` on `<html>` (Aozora `yozora`, GLASS `daylight`, PAPER `midnight`, KUNLUN `snowline`, core `nightpool`). The default theme never changes. Kits, slides and templates have a floating toggle driven by `?theme=<name>` and `localStorage`. Each theme's approved proposal is kept in that system's `proposals/`.
 - Specimen cards (`foundations/`, `guidelines/`, `cards/` or `preview/`): one small HTML page per visual building block.
 - `components/`: React primitives, each with `<Name>.jsx` and `<Name>.prompt.md`, plus `.d.ts` where present.
 - `_ds_manifest.json`, `_ds_bundle.js`, `_adherence.oxlintrc.json`: tooling for the Claude Design platform. You can ignore them anywhere else.

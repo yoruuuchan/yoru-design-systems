@@ -1,0 +1,8 @@
+/* Self-hosted Geist + Geist Mono + Noto Sans SC (zero OS fallback offline) */
+@import url("../fonts/fonts-local.css");
+@import url("../fonts/noto-sans-sc-local.css");
+
+:root {
+  --font-ui: "Geist", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Geist Mono", "Noto Sans SC", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

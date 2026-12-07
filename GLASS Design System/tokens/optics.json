@@ -1,0 +1,159 @@
+{
+  "system": "GLASS",
+  "version": "1.0.0",
+  "themes": {
+    "default": "nocturne",
+    "alternate": "daylight"
+  },
+  "tiers": {
+    "dew": {
+      "label": "Everyday Clear Optical Glass",
+      "blurPx": 0,
+      "blurDp": 0,
+      "refraction": 0.85,
+      "dispersion": 0.65,
+      "tintAlpha": 0.05,
+      "bevelDepth": 0.72,
+      "specular": 1.15,
+      "webBilal": {
+        "blur": 0,
+        "tint": 0.05,
+        "bendMode": "bezel",
+        "refraction": 2.02,
+        "bendDepth": 0.99,
+        "dispersion": 0.49,
+        "clearBlur": 0,
+        "clearBlurEdge": 0.6,
+        "rim": 1.15,
+        "rimShine": 0.82,
+        "fresnel": 1.04,
+        "reflection": 1.15,
+        "saturation": 1.14
+      },
+      "webLiquidGL": {
+        "frost": 0,
+        "refraction": 0.014,
+        "aberration": 0.18,
+        "bevelDepth": 0.022,
+        "bevelWidth": 0.145,
+        "specular": true,
+        "magnify": 1.04
+      },
+      "androidKyant": {
+        "blurDp": 0,
+        "refractionHeightDp": 22,
+        "refractionAmountDp": 39,
+        "depthEffect": true,
+        "chromaticAberration": true,
+        "tintAlpha": 0.05,
+        "gyroHighlight": true
+      }
+    },
+    "prism": {
+      "label": "Pure High-Refraction Crystal",
+      "blurPx": 0,
+      "blurDp": 0,
+      "refraction": 1.0,
+      "dispersion": 1.0,
+      "tintAlpha": 0.0,
+      "bevelDepth": 0.92,
+      "specular": 1.32,
+      "webBilal": {
+        "blur": 0,
+        "tint": 0.0,
+        "bendMode": "bezel",
+        "refraction": 2.3,
+        "bendDepth": 1.0,
+        "dispersion": 0.75,
+        "clearBlur": 0,
+        "clearBlurEdge": 0.45,
+        "rim": 1.32,
+        "rimShine": 0.95,
+        "fresnel": 1.2,
+        "reflection": 1.32,
+        "saturation": 1.18
+      },
+      "webLiquidGL": {
+        "frost": 0,
+        "refraction": 0.016,
+        "aberration": 0.28,
+        "bevelDepth": 0.028,
+        "bevelWidth": 0.163,
+        "specular": true,
+        "magnify": 1.05
+      },
+      "androidKyant": {
+        "blurDp": 0,
+        "refractionHeightDp": 26,
+        "refractionAmountDp": 44,
+        "depthEffect": true,
+        "chromaticAberration": true,
+        "tintAlpha": 0.0,
+        "gyroHighlight": true
+      }
+    },
+    "veil": {
+      "label": "Dense-Text Legibility Guardrail",
+      "blurPx": 4,
+      "blurDp": 2,
+      "refraction": 0.55,
+      "dispersion": 0.2,
+      "tintAlpha": 0.18,
+      "bevelDepth": 0.42,
+      "specular": 0.9,
+      "webBilal": {
+        "blur": 4,
+        "tint": 0.18,
+        "bendMode": "edge",
+        "refraction": 1.45,
+        "bendDepth": 0.72,
+        "dispersion": 0.15,
+        "clearBlur": 0.4,
+        "clearBlurEdge": 1.2,
+        "rim": 0.9,
+        "rimShine": 0.4,
+        "fresnel": 0.85,
+        "reflection": 0.9,
+        "saturation": 1.1
+      },
+      "webLiquidGL": {
+        "frost": 1.0,
+        "refraction": 0.009,
+        "aberration": 0.06,
+        "bevelDepth": 0.013,
+        "bevelWidth": 0.118,
+        "specular": true,
+        "magnify": 1.02
+      },
+      "androidKyant": {
+        "blurDp": 2,
+        "refractionHeightDp": 15,
+        "refractionAmountDp": 26,
+        "depthEffect": true,
+        "chromaticAberration": false,
+        "tintAlpha": 0.18,
+        "gyroHighlight": true
+      }
+    }
+  },
+  "motion": {
+    "crispSpring": {
+      "web": { "stiffness": 380, "damping": 28, "mass": 0.85 },
+      "android": { "dampingRatio": 0.72, "stiffness": 380 }
+    },
+    "pressSquash": {
+      "scaleX": 1.07,
+      "scaleY": 0.91,
+      "web": { "stiffness": 460, "damping": 22, "mass": 0.75 },
+      "android": { "dampingRatio": 0.58, "stiffness": 480 }
+    },
+    "magnetic": {
+      "intensity": 0.42,
+      "rangePx": 120
+    },
+    "drag": {
+      "rubberBandFactor": 0.32,
+      "cornerSnap": false
+    }
+  }
+}
