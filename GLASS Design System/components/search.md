@@ -30,7 +30,7 @@ Calibrated against the iOS 27 kit.
 |---|---|
 | Field height | 36 pt |
 | Radius | 10 pt |
-| Fill | neutral grey `rgba(118,118,128,0.12)` light / `0.24` dark |
+| Fill | white at 82% in light (a solid field on glass), neutral grey `rgba(118,118,128,0.24)` in dark |
 | Leading icon | 16 pt magnifier, ~55% opacity |
 | Clear button | 22 pt circle, trailing, only when there is text |
 | Cancel | plain accent text, appears while active |
@@ -95,7 +95,9 @@ Playground page: **Components → 第二批预览 → 搜索**.
 />
 ```
 
-- File: `web/GlassSearchField.tsx`, a real `<input type="search">` with `aria-label`.
+- File: `web/GlassSearchField.tsx`, a real text input with `role="searchbox"`. `type="search"` is
+  deliberately not used: Chromium then paints its own clear button next to ours, so the field would
+  show two crosses.
 - Clear button is keyboard reachable only when it exists; Escape clears then cancels.
 - The field is solid by design; put it on `GlassToolbar` or a `veil` surface.
 - Search starts as people type; there is no debounce in the component — add one at the data layer.

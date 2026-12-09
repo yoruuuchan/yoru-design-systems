@@ -34,7 +34,7 @@ Calibrated against the iOS 27 kit.
 | Filled | accent background, white label |
 | Tinted | accent at 12–22% behind accent label |
 | Plain | transparent background, accent label |
-| Destructive | system red fill, white label |
+| Destructive | system red at 14–20% behind a red label; reserve a filled red fill for the single confirm action in an alert-like dialog |
 | Height | our md 36 pt inside a 44 pt hit area; sm 30, lg 46 |
 | Radius | capsule in toolbars/alerts; rounded rect in forms |
 | Icon | 16–18 pt with 6 pt gap to the label |
@@ -98,6 +98,9 @@ Playground page: **Components → 第二批预览 → 按钮**.
 - File: `web/GlassButton.tsx`; a real `<button>` that forwards every native prop.
 - No glass variant exists, by decision. `squash={false}` exists for full-width list buttons where a
   scale would look wrong.
+- The destructive variant is a red tint with red text, not a filled red button: a filled red pill
+  out-shouts the primary action, which is exactly what HIG warns against. Use a filled red fill only
+  when that button is the single confirm action in an alert-like dialog.
 - Focus ring only for `:focus-visible`.
 - One prominent button per view, trailing side, never destructive.
 - Reduced motion: opacity feedback instead of the transform.

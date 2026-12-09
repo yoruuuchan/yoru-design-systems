@@ -121,7 +121,7 @@ export function GlassMenu({
           maxWidth: 300,
           padding: 6,
           borderRadius: 14,
-          background: light ? 'rgba(255, 255, 255, 0.72)' : 'rgba(32, 34, 40, 0.68)',
+          background: light ? 'rgba(255, 255, 255, 0.8)' : 'rgba(32, 34, 40, 0.68)',
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
           border: `1px solid ${light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)'}`,

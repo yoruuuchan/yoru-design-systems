@@ -59,7 +59,11 @@ export function GlassButton({
       border: '1px solid transparent',
     },
     plain: { background: 'transparent', color: tokens.tint, border: '1px solid transparent' },
-    destructive: { background: tokens.danger, color: '#FFFFFF', border: '1px solid transparent' },
+    destructive: {
+      background: tone === 'light' ? 'rgba(255, 59, 48, 0.14)' : 'rgba(255, 69, 58, 0.2)',
+      color: tokens.danger,
+      border: '1px solid transparent',
+    },
   }
 
   return (

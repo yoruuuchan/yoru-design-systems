@@ -112,10 +112,10 @@ export function GlassToolbar({
   const surface: React.CSSProperties =
     variant === 'glass'
       ? {
-          background: light ? 'rgba(255, 255, 255, 0.55)' : 'rgba(22, 24, 30, 0.5)',
-          backdropFilter: 'blur(22px) saturate(180%)',
+          background: light ? 'rgba(255, 255, 255, 0.72)' : 'rgba(22, 24, 30, 0.5)',
+          backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-          borderBottom: `1px solid ${light ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.12)'}`,
+          borderBottom: `1px solid ${light ? 'rgba(60, 60, 67, 0.16)' : 'rgba(255,255,255,0.12)'}`,
           boxShadow: light
             ? 'inset 0 1px 0 rgba(255,255,255,0.85)'
             : 'inset 0 1px 0 rgba(255,255,255,0.1)',

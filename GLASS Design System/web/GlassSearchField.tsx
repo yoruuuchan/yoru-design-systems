@@ -97,7 +97,10 @@ export function GlassSearchField({
         <input
           ref={inputRef}
           id={inputId}
-          type="search"
+          type="text"
+          role="searchbox"
+          inputMode="search"
+          enterKeyHint="search"
           name={name}
           value={query}
           placeholder={placeholder}
@@ -127,8 +130,8 @@ export function GlassSearchField({
             height: 36,
             boxSizing: 'border-box',
             borderRadius: 10,
-            border: `1px solid ${light ? 'rgba(60,60,67,0.12)' : 'rgba(255,255,255,0.08)'}`,
-            background: light ? 'rgba(118, 118, 128, 0.12)' : 'rgba(118, 118, 128, 0.24)',
+            border: `1px solid ${light ? 'rgba(60,60,67,0.16)' : 'rgba(255,255,255,0.08)'}`,
+            background: light ? 'rgba(255, 255, 255, 0.82)' : 'rgba(118, 118, 128, 0.24)',
             color: tokens.ink,
             fontSize: 15,
             padding: `0 ${query ? 34 : 12}px 0 32px`,
