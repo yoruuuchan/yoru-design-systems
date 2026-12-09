@@ -54,7 +54,8 @@ Ask in order, stop at the first "no":
 | Tab bar | `glass-native` | Apple ships the bar as glass; items stay system |
 | Toolbar | `glass-container` | Buttons and toggles inside are tinted, not glass |
 | Search | `glass-container` | The field is solid; the bar behind it may be glass |
-| Button | `keep-system` | Press feedback and tint carry it; glass only on a floating primary action |
+| Button | `keep-system` | Press feedback and tint carry it; never glass |
+| Menu | `glass-container` | The panel may be glass; the rows inside stay solid |
 
 ## Worked examples
 

@@ -10,10 +10,10 @@ the live experiment lives. The verdict is the shortest possible answer to "shoul
 | Slider | [Sliders](https://developer.apple.com/design/human-interface-guidelines/sliders) | iOS 27 kit · Slider (thin track, round thumb) | `keep-system` | [slider.md](../../components/slider.md) | Components → 滑杆 |
 | Bottom sheet | [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) | iOS 27 kit · Sheet, grabber, medium/large detents | `glass-container` | [bottom-sheet.md](../../components/bottom-sheet.md) | Components → 底部弹出层 |
 | Tab bar | [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | iOS 27 kit · Tab bar on Liquid Glass, labels required | `glass-native` | [tab-bar.md](../../components/tab-bar.md) | Components → 标签栏 |
-| Toolbar | [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) | iOS 27 kit · Toolbar, prominent trailing item | `glass-container` | next | — |
-| Search | [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) | iOS 27 kit · Search field, three iOS entry points | `glass-container` | next | — |
-| Button | [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) | iOS 27 kit · Filled / tinted / plain, four roles | `keep-system` (glass on floating primary actions only) | next | — |
-| Menu | [Menus](https://developer.apple.com/design/human-interface-guidelines/menus) | iOS 27 kit · Small / medium / large menu layouts | `glass-container` | next | — |
+| Toolbar | [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) | iOS 27 kit · Toolbar, prominent trailing item | `glass-container` | [toolbar.md](../../components/toolbar.md) | Components → 第二批预览 |
+| Search | [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) | iOS 27 kit · Search field, three iOS entry points | `glass-container` | [search.md](../../components/search.md) | Components → 第二批预览 |
+| Button | [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) | iOS 27 kit · Filled / tinted / plain, four roles | `keep-system` | [button.md](../../components/button.md) | Components → 第二批预览 |
+| Menu | [Menus](https://developer.apple.com/design/human-interface-guidelines/menus) | iOS 27 kit · Small / medium / large menu layouts | `glass-container` | [menu.md](../../components/menu.md) | Components → 第二批预览 |
 
 ## Why the verdicts differ
 

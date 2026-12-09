@@ -107,7 +107,8 @@ Apple HIG → Apple Design Resources → real Apple apps → open-source impleme
 
 Component dossiers in [`components/`](components/README.md) all follow the same eight sections:
 Apple HIG, Apple UI kit, real Apple examples, material, motion, open-source references, our
-experiment, our component. First batch: switch, segmented control, slider, bottom sheet, tab bar.
+experiment, our component. Batch one: switch, segmented control, slider, bottom sheet, tab bar.
+Batch two: toolbar, search, button, menu.
 
 ## 6. Motion & Interaction Patterns
 

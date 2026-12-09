@@ -11,6 +11,8 @@ export interface ControlTokens {
   ink: string
   secondary: string
   tint: string
+  /** Destructive role colour; never used for decoration. */
+  danger: string
   trackOff: string
   trackOn: string
   separator: string
@@ -24,6 +26,7 @@ export const CONTROL_TOKENS: Record<GlassTone, ControlTokens> = {
     ink: '#0B1220',
     secondary: '#6B7280',
     tint: '#007AFF',
+    danger: '#FF3B30',
     trackOff: '#E9E9EA',
     trackOn: '#34C759',
     separator: 'rgba(60, 60, 67, 0.18)',
@@ -34,6 +37,7 @@ export const CONTROL_TOKENS: Record<GlassTone, ControlTokens> = {
     ink: '#F2F2F7',
     secondary: '#9BA1AA',
     tint: '#0A84FF',
+    danger: '#FF453A',
     trackOff: '#39393D',
     trackOn: '#30D158',
     separator: 'rgba(255, 255, 255, 0.14)',

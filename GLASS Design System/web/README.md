@@ -26,6 +26,10 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 | `GlassSlider.tsx` | Slider on a native range input: solid track at rest, track and thumb turn to glass while dragging. Keyboard and forms work natively. |
 | `GlassSegmented.tsx` | Segmented control on a solid track; touching lifts the selection pill into a glass lens that follows the finger and snaps on release. |
 | `GlassTabBar.tsx` | Tab bar in two Apple-real forms: the iOS 26 floating glass capsule and the classic edge-to-edge bar. Tab items stay system. |
+| `GlassToolbar.tsx` | Glass or solid toolbar with `GlassToolbarButton`: leading navigation, centred title, one prominent trailing action. |
+| `GlassSearchField.tsx` | iOS search field (solid neutral fill) with clear, cancel, Esc and Enter wired; it sits on a glass toolbar rather than being glass. |
+| `GlassButton.tsx` | System button with the four Apple roles and the GLASS squash press; deliberately has no glass variant. |
+| `GlassMenu.tsx` | Glass command menu with checkmarks, disabled and destructive items, arrow-key navigation, Esc and outside-click close. |
 | `GlassSurface.tsx` | Wrapper around `GlassLayer` enforcing zero-blur clear glass (`dew` / `prism`) and adaptive ink legibility. |
 | `Magnetic.tsx` | Cursor magnetic pull + tactile jelly press squash (`scaleX 1.07, scaleY 0.91`). |
 | `TextMorph.tsx` | Character-level `layoutId` spring morphing for short status labels and lens badges. |

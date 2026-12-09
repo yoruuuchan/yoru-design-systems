@@ -39,13 +39,15 @@ the verdict must be defensible from Apple's own UI:
 | [Slider](slider.md) | `keep-system` + pressed glass | production `web/GlassSlider.tsx`, preview in playground |
 | [Bottom sheet](bottom-sheet.md) | `glass-container` | production `web/GlassSheet.tsx` |
 | [Tab bar](tab-bar.md) | `glass-native` | production `web/GlassTabBar.tsx`, preview in playground |
-| Toolbar | `glass-container` | next |
-| Search | `glass-container` | next |
-| Button | `keep-system` (glass on primary floating actions only) | next |
+| [Toolbar](toolbar.md) | `glass-container` | production `web/GlassToolbar.tsx`, preview in playground |
+| [Search](search.md) | `glass-container` | production `web/GlassSearchField.tsx`, preview in playground |
+| [Button](button.md) | `keep-system` | production `web/GlassButton.tsx`, preview in playground |
+| [Menu](menu.md) | `glass-container` | production `web/GlassMenu.tsx`, preview in playground |
 
-The four controls added on 2026-12-09 share one rule: **solid at rest, glass while pressed**. The
-visual preview runs in the glass-lab playground (Components → 产品件预览), importing the production
-files directly.
+The first batch of controls (2026-12-09) shares one rule: **solid at rest, glass while pressed**.
+The second batch follows the container rule: **toolbar, search and menu get glass on the surface,
+never on the control; a button is never glass**. Both previews run in the glass-lab playground
+(Components → 产品件预览 / 第二批预览), importing the production files directly.
 
 The verdict taxonomy and the worked examples live in
 [`guidance/glass-vs-system.md`](../guidance/glass-vs-system.md).
