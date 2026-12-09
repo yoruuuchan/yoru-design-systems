@@ -47,28 +47,42 @@ export function GlassToolbarButton({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 6,
-        minWidth: children ? 0 : 36,
-        height: 36,
-        padding: children ? '0 12px' : 0,
-        borderRadius: 999,
+        // 44 pt hit target; the visible pill is 36.
+        height: 44,
+        minWidth: children ? 44 : 44,
+        padding: 0,
         border: 'none',
-        background: palette.background,
-        color: palette.color,
-        fontSize: 15,
-        fontWeight: 600,
+        background: 'transparent',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.4 : 1,
         WebkitTapHighlightColor: 'transparent',
-        transition: 'background-color 160ms, opacity 160ms',
-        ...focusRing(tone, focused),
         ...style,
       }}
       onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}
     >
-      {icon && <SizedIcon size={20}>{icon}</SizedIcon>}
-      {children}
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          minWidth: children ? 0 : 36,
+          height: 36,
+          padding: children ? '0 12px' : 0,
+          borderRadius: 999,
+          background: palette.background,
+          color: palette.color,
+          fontSize: 15,
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+          transition: 'background-color 160ms',
+          ...focusRing(tone, focused),
+        }}
+      >
+        {icon && <SizedIcon size={20}>{icon}</SizedIcon>}
+        {children}
+      </span>
     </button>
   )
 }

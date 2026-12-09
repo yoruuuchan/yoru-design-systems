@@ -97,7 +97,8 @@ What the experiment proved:
 - Magnetism at the ends is a small, cheap win for values with real endpoints (mute, max). At
   more than ~10% it starts to feel like the control is fighting the finger.
 - The 28 pt thumb is already at the edge of comfortable; do not shrink it below 28 pt without
-  extending the hit area to 44 pt.
+  extending the hit area to 44 pt. `GlassSlider` already does: the transparent range input is 44 pt
+  tall around the 28 pt track, so a finger does not have to find the exact 4 pt line.
 
 ## 8. Our component
 

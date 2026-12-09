@@ -106,7 +106,8 @@ export function GlassTabBar({
               gap: column ? 2 : 6,
               flex: column ? 1 : 'none',
               minWidth: column ? 0 : 64,
-              padding: column ? '2px 6px' : '8px 14px',
+              minHeight: 44,
+              padding: column ? '2px 6px' : '13px 16px',
               border: 'none',
               borderRadius: 999,
               cursor: 'pointer',
@@ -124,8 +125,8 @@ export function GlassTabBar({
                   <span
                     style={{
                       position: 'absolute',
-                      top: -4,
-                      right: -8,
+                      top: column ? -4 : -6,
+                      right: column ? -8 : -4,
                       minWidth: 15,
                       height: 15,
                       padding: '0 4px',

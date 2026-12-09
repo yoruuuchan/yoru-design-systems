@@ -77,22 +77,15 @@ export function GlassButton({
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: spec.gap,
-        height: spec.height,
-        padding: spec.padding,
-        borderRadius: 999,
-        border: palette[variant].border,
-        background: palette[variant].background,
-        color: palette[variant].color,
-        fontSize: spec.font,
-        fontWeight: 600,
-        whiteSpace: 'nowrap',
+        // 44 pt hit target; the visible pill inside is shorter (30/36/46).
+        height: 44,
+        minWidth: 44,
+        padding: 0,
+        border: 'none',
+        background: 'transparent',
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.4 : 1,
-        transform: pressed && squash ? 'scaleX(1.07) scaleY(0.91)' : 'scale(1)',
-        transition: 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 160ms, background-color 160ms',
         WebkitTapHighlightColor: 'transparent',
-        ...focusRing(tone, focused),
         ...style,
       }}
       onPointerDown={(event) => {
@@ -119,8 +112,29 @@ export function GlassButton({
         onKeyUp?.(event)
       }}
     >
-      {icon && <SizedIcon size={spec.icon}>{icon}</SizedIcon>}
-      {children}
+      <span
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spec.gap,
+          height: spec.height,
+          padding: spec.padding,
+          borderRadius: 999,
+          border: palette[variant].border,
+          background: palette[variant].background,
+          color: palette[variant].color,
+          fontSize: spec.font,
+          fontWeight: 600,
+          whiteSpace: 'nowrap',
+          transform: pressed && squash ? 'scaleX(1.07) scaleY(0.91)' : 'scale(1)',
+          transition: 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms',
+          ...focusRing(tone, focused),
+        }}
+      >
+        {icon && <SizedIcon size={spec.icon}>{icon}</SizedIcon>}
+        {children}
+      </span>
     </button>
   )
 }

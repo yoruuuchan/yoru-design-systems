@@ -33,7 +33,7 @@ Calibrated against the iOS 27 kit.
 | Property | Value (calibrated / our implementation) |
 |---|---|
 | Panel | rounded ~14 pt, glass on iOS 26, drop shadow |
-| Item height | 40–44 pt; ours 40 |
+| Item height | 44 pt; our implementation matches, so a menu row and a toolbar button share the same target |
 | Leading slot | 16 pt checkmark column, then optional icon |
 | Separator | 1 pt line with 4 pt vertical margins |
 | Destructive | system red label, same layout |

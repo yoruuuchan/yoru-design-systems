@@ -34,7 +34,8 @@ Source: <https://developer.apple.com/design/human-interface-guidelines/tab-bars>
 
 | Property | Value (calibrated) |
 |---|---|
-| Height | 49 pt + bottom safe area |
+| Height | 49 pt + bottom safe area (classic bar); our floating item is min 44 pt tall |
+| Hit area | each tab is a 44 pt-tall button in both variants |
 | Icon | ~25 pt, filled when selected (prefer filled SF Symbols) |
 | Label | ~10 pt, always present, single word when possible |
 | Colour | accent tint for the selected item only; monochrome otherwise |

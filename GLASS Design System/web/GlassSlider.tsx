@@ -158,9 +158,12 @@ export function GlassSlider({
           aria-valuetext={String(Math.round(current))}
           style={{
             position: 'absolute',
-            inset: 0,
+            left: 0,
+            right: 0,
+            // 44 pt hit target around a 28 pt track; the thumb is drawn separately.
+            top: -8,
+            height: 44,
             width: '100%',
-            height: '100%',
             margin: 0,
             opacity: 0,
             cursor: disabled ? 'not-allowed' : 'pointer',

@@ -101,6 +101,11 @@ Playground page: **Components → 第二批预览 → 按钮**.
 - The destructive variant is a red tint with red text, not a filled red button: a filled red pill
   out-shouts the primary action, which is exactly what HIG warns against. Use a filled red fill only
   when that button is the single confirm action in an alert-like dialog.
+- Contrast, measured: white on the accent measures 3.65:1 (`#0A84FF`) and 4.02:1 (`#007AFF`) — the
+  same pair Apple ships, below WCAG AA for normal text. On surfaces where AA is a hard requirement,
+  use the tinted variant (accent text on a dark surface measures 5.29:1) or raise the label to the
+  18.66 px bold large-text threshold. Do not darken the accent just for this; it stops looking like
+  the platform.
 - Focus ring only for `:focus-visible`.
 - One prominent button per view, trailing side, never destructive.
 - Reduced motion: opacity feedback instead of the transform.

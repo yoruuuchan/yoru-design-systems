@@ -178,7 +178,7 @@ export function GlassMenu({
                 alignItems: 'center',
                 gap: 10,
                 width: '100%',
-                height: 40,
+                height: 44,
                 padding: '0 10px',
                 border: 'none',
                 borderRadius: 8,

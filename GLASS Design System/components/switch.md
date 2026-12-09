@@ -151,7 +151,8 @@ element becomes a glass lens and returns to solid on release.
 
 - File: `web/GlassSwitch.tsx`. It is a real `<input type="checkbox" role="switch">` under the drawn
   track, so labels, keyboard (`Space`), forms and screen readers work without extra code.
-- Hit area: the input covers the whole control; the row is expected to give it a 44 × 44 pt target.
+- Hit area: the label is at least 44 pt tall and the input covers the whole control, so the touch
+  target is 51 × 44 pt even when no row padding is supplied.
 - Glass policy: the track, the fill and the thumb all become glass while pressed. This follows the
   HIG wording ("the element takes on a Liquid Glass appearance") rather than the narrower
   thumb-only reading. Out of the box the resting control never has glass. `glassScope="thumb"`

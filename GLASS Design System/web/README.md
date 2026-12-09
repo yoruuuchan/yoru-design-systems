@@ -37,6 +37,8 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 | `GlassNumber.tsx` | Tabular-numeral Apple-style numeric roller powered by `@number-flow/react`. |
 | `GlassSheet.tsx` | Multi-snap mobile bottom sheet powered by `vaul` using the `veil` readability guardrail. |
 
+All interactive components claim a 44 pt target even when the visible pill is smaller: the button keeps a 36 pt pill inside a 44 pt button, the range input is 44 pt tall around the 28 pt track, menu rows are 44 pt, and the tab items are 44 pt in both variants.
+
 ## Controls: the pressed-glass rule
 
 Every control in this folder is solid at rest and becomes glass **only while it is being touched**.

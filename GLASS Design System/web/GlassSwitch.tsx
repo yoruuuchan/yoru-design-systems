@@ -131,6 +131,7 @@ export function GlassSwitch({
         display: 'inline-flex',
         alignItems: 'center',
         gap: 10,
+        minHeight: 44,
         cursor: disabled ? 'not-allowed' : 'pointer',
         opacity: disabled ? 0.45 : 1,
         ...style,
