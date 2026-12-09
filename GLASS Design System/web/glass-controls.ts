@@ -141,3 +141,27 @@ export function focusedByKeyboard(element: Element) {
     return true
   }
 }
+
+/**
+ * True when the system asks for reduced motion. Components then jump to the end state instead of
+ * springing: the state change still happens, the travel does not.
+ */
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(query.matches)
+    update()
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return reduced
+}
+
+/** The transition object that makes a Motion spring a jump when motion is reduced. */
+export function reducedTransition(): Transition {
+  return { type: 'tween', duration: 0 }
+}

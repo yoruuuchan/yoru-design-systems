@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { CONTROL_TOKENS, focusRing, type GlassTone } from './glass-controls'
+import { CONTROL_TOKENS, focusRing, type GlassTone, useReducedMotion } from './glass-controls'
 import { SizedIcon } from './glass-icons'
 
 export type GlassToolbarButtonVariant = 'plain' | 'prominent' | 'destructive'
@@ -28,7 +28,9 @@ export function GlassToolbarButton({
   ...rest
 }: GlassToolbarButtonProps) {
   const tokens = CONTROL_TOKENS[tone]
+  const reduce = useReducedMotion()
   const [focused, setFocused] = React.useState(false)
+  const [pressed, setPressed] = React.useState(false)
 
   const palette =
     variant === 'prominent'
@@ -60,6 +62,10 @@ export function GlassToolbarButton({
       }}
       onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onPointerLeave={() => setPressed(false)}
+      onPointerCancel={() => setPressed(false)}
     >
       <span
         style={{
@@ -76,7 +82,8 @@ export function GlassToolbarButton({
           fontSize: 15,
           fontWeight: 600,
           whiteSpace: 'nowrap',
-          transition: 'background-color 160ms',
+          opacity: pressed ? 0.72 : 1,
+          transition: reduce ? 'none' : 'opacity 120ms, background-color 160ms',
           ...focusRing(tone, focused),
         }}
       >

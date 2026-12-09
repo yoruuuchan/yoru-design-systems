@@ -9,6 +9,8 @@ import {
   focusedByKeyboard,
   glassThumb,
   glassTrack,
+  reducedTransition,
+  useReducedMotion,
   useSyncedState,
   type GlassTone,
 } from './glass-controls'
@@ -76,6 +78,7 @@ export function GlassSwitch({
 }: GlassSwitchProps) {
   const tokens = CONTROL_TOKENS[tone]
   const { width, height, knob } = SIZES[size]
+  const reduce = useReducedMotion()
   const travel = width - knob - 4
 
   const [on, setOn] = useSyncedState(checked ?? defaultChecked, onCheckedChange)
@@ -96,8 +99,8 @@ export function GlassSwitch({
 
   useEffect(() => {
     if (drag.current) return
-    animate(pos, on ? 1 : 0, CONTROL_SPRINGS.toggle)
-  }, [on, pos])
+    animate(pos, on ? 1 : 0, reduce ? reducedTransition() : CONTROL_SPRINGS.toggle)
+  }, [on, pos, reduce])
 
   const glassActive = glass === 'pressed' && active
   const glassOnTrack = glassActive && glassScope === 'control'
@@ -109,7 +112,7 @@ export function GlassSwitch({
     if (!d) return
 
     if (!d.moved || cancelled) {
-      animate(pos, on ? 1 : 0, CONTROL_SPRINGS.toggle)
+      animate(pos, on ? 1 : 0, reduce ? reducedTransition() : CONTROL_SPRINGS.toggle)
       return
     }
 
@@ -119,7 +122,7 @@ export function GlassSwitch({
     else target = pos.get() > 0.5 ? 1 : 0
 
     suppressClick.current = true
-    animate(pos, target, { ...CONTROL_SPRINGS.toggle, velocity: d.velocity })
+    animate(pos, target, reduce ? reducedTransition() : { ...CONTROL_SPRINGS.toggle, velocity: d.velocity })
     const next = target === 1
     if (next !== on) setOn(next)
   }
@@ -178,7 +181,7 @@ export function GlassSwitch({
             transformOrigin: on ? '100% 50%' : '0% 50%',
             ...glassThumb(tone, glassActive),
           }}
-          animate={{ scaleX: active ? 1.12 : 1, scaleY: active ? 0.96 : 1 }}
+          animate={{ scaleX: active && !reduce ? 1.12 : 1, scaleY: active && !reduce ? 0.96 : 1 }}
           transition={CONTROL_SPRINGS.press}
         />
 

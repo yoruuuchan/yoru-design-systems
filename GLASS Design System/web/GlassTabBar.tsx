@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { CONTROL_TOKENS, type GlassTone } from './glass-controls'
+import { CONTROL_TOKENS, type GlassTone, useReducedMotion } from './glass-controls'
 import { SizedIcon } from './glass-icons'
 
 export interface GlassTabItem {
@@ -43,6 +43,7 @@ export function GlassTabBar({
   style,
 }: GlassTabBarProps) {
   const tokens = CONTROL_TOKENS[tone]
+  const reduce = useReducedMotion()
   const [pressed, setPressed] = useState<string | null>(null)
   const light = tone === 'light'
 
@@ -113,8 +114,8 @@ export function GlassTabBar({
               cursor: 'pointer',
               background: active && !column ? (light ? 'rgba(0, 122, 255, 0.12)' : 'rgba(10, 132, 255, 0.2)') : 'transparent',
               color: active ? tokens.tint : tokens.secondary,
-              transform: `scale(${isPressed ? 0.96 : 1})`,
-              transition: 'transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), color 160ms, background-color 160ms',
+              transform: `scale(${isPressed && !reduce ? 0.96 : 1})`,
+              transition: reduce ? 'none' : 'transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), color 160ms, background-color 160ms',
               WebkitTapHighlightColor: 'transparent',
             }}
           >

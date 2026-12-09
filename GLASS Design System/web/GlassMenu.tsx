@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
+﻿import React, { useEffect, useRef, useState } from 'react'
 
-import { CONTROL_TOKENS, type GlassTone } from './glass-controls'
+import { CONTROL_TOKENS, type GlassTone, useReducedMotion } from './glass-controls'
 import { SizedIcon } from './glass-icons'
 
 export interface GlassMenuItem {
@@ -50,6 +50,7 @@ export function GlassMenu({
 }: GlassMenuProps) {
   const tokens = CONTROL_TOKENS[tone]
   const light = tone === 'light'
+  const reduce = useReducedMotion()
   const wrapRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [open, setOpen] = useState(false)
@@ -130,11 +131,11 @@ export function GlassMenu({
             ? 'inset 0 1px 0 rgba(255,255,255,0.9), 0 18px 40px rgba(15,23,42,0.24)'
             : 'inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 40px rgba(0,0,0,0.5)',
           opacity: open ? 1 : 0,
-          transform: open ? 'scale(1)' : 'scale(0.96)',
+          transform: open || reduce ? 'scale(1)' : 'scale(0.96)',
           transformOrigin: placement === 'bottom-start' ? 'top left' : 'top right',
           visibility: open ? 'visible' : 'hidden',
           pointerEvents: open ? 'auto' : 'none',
-          transition: 'opacity 140ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+          transition: reduce ? 'none' : 'opacity 140ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1)',
           zIndex: 60,
         }}
         onKeyDown={(event) => {

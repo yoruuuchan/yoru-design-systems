@@ -72,7 +72,7 @@ Rules:
 - Never animate the value toward the finger. A spring on the fill reads as lag and makes precise
   values impossible.
 - Animate only the thumb's size/shape, never its position.
-- Reduced motion: no scale, no lens; value still changes continuously.
+- Reduced motion: no thumb scale; the transient glass still appears, because it is a state rather than motion, and the value still changes continuously.
 
 ## 6. Open-source references
 
@@ -125,7 +125,7 @@ thumb become glass while the finger is down.
 - Direction rule is structural: the fill starts at the leading edge, so minimum is always on the left.
 - No snapping, ever. `onValueChangeEnd` fires on release for commit-style updates.
 - Never use it for audio volume on iOS-like surfaces; use a volume control.
-- Reduced motion: no scale, no lens; the value still changes continuously.
+- Reduced motion: no thumb scale; the transient glass still appears instantly; the value still changes continuously.
 
 **Status:** production component since 2026-12-09. Preview: glass-lab playground →
 Components → 产品件预览.

@@ -79,7 +79,7 @@ Rules:
 
 - Detents are the same gesture, not separate animations: only the resting point changes.
 - Do not animate the scrim separately from the sheet — one motion, one feel.
-- Reduced motion: fade the sheet in and out instead of sliding.
+- Reduced motion: fade the sheet in and out instead of sliding. **Not implemented yet** in `GlassSheet`: Vaul owns the animation, so the planned fix is a wrapper that swaps slide for fade when `prefers-reduced-motion: reduce`.
 
 ## 6. Open-source references
 
@@ -134,4 +134,4 @@ Rules that are now frozen:
 - Two detents by default; three only for a genuine drawer.
 - The trigger owns the open state today. A controlled `open` / `onOpenChange` pair is added only
   when a product needs to open a sheet programmatically.
-- Reduced motion: fade instead of slide; no grabber bounce.
+- Reduced motion: not implemented yet. `GlassSheet` inherits Vaul's slide; the planned fix is an opacity-only open/close under `prefers-reduced-motion: reduce`, with no grabber bounce.

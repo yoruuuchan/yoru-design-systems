@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-import { CONTROL_TOKENS, focusRing, focusedByKeyboard, type GlassTone } from './glass-controls'
+import { CONTROL_TOKENS, focusRing, focusedByKeyboard, type GlassTone, useReducedMotion } from './glass-controls'
 import { SizedIcon } from './glass-icons'
 
 export type GlassButtonVariant = 'tinted' | 'filled' | 'plain' | 'destructive'
@@ -49,6 +49,7 @@ export function GlassButton({
 }: GlassButtonProps) {
   const tokens = CONTROL_TOKENS[tone]
   const spec = SIZES[size]
+  const reduce = useReducedMotion()
   const [pressed, setPressed] = useState(false)
   const [focused, setFocused] = useState(false)
 
@@ -127,8 +128,10 @@ export function GlassButton({
           fontSize: spec.font,
           fontWeight: 600,
           whiteSpace: 'nowrap',
-          transform: pressed && squash ? 'scaleX(1.07) scaleY(0.91)' : 'scale(1)',
-          transition: 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms',
+          // Reduced motion: no squash, but the press must still be visible.
+          opacity: pressed && reduce ? 0.82 : 1,
+          transform: pressed && squash && !reduce ? 'scaleX(1.07) scaleY(0.91)' : 'scale(1)',
+          transition: reduce ? 'none' : 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms',
           ...focusRing(tone, focused),
         }}
       >

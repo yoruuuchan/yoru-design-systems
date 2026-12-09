@@ -8,7 +8,9 @@ import {
   focusRing,
   focusedByKeyboard,
   glassTrack,
+  reducedTransition,
   rubberBand,
+  useReducedMotion,
   useSyncedState,
   type GlassTone,
 } from './glass-controls'
@@ -61,6 +63,7 @@ export function GlassSegmented<T extends string = string>({
 }: GlassSegmentedProps<T>) {
   const tokens = CONTROL_TOKENS[tone]
   const { height, radius, font } = SIZES[size]
+  const reduce = useReducedMotion()
   const pad = 2
 
   const [current, setCurrent] = useSyncedState<T | undefined>(value ?? defaultValue ?? options[0]?.value, onValueChange)
@@ -99,7 +102,7 @@ export function GlassSegmented<T extends string = string>({
 
   useEffect(() => {
     if (dragging || !itemWidth) return
-    animate(x, index * itemWidth, CONTROL_SPRINGS.settle)
+    animate(x, index * itemWidth, reduce ? reducedTransition() : CONTROL_SPRINGS.settle)
   }, [index, itemWidth, dragging, x])
 
   const glassActive = glass === 'pressed' && active
@@ -117,12 +120,12 @@ export function GlassSegmented<T extends string = string>({
       let target = Math.round(raw / itemWidth)
       if (Math.abs(d.velocity) > 0.5) target += Math.sign(d.velocity)
       target = clamp(target, 0, options.length - 1)
-      animate(x, target * itemWidth, { ...CONTROL_SPRINGS.settle, velocity: d.velocity * itemWidth })
+      animate(x, target * itemWidth, reduce ? reducedTransition() : { ...CONTROL_SPRINGS.settle, velocity: d.velocity * itemWidth })
       const next = options[target]?.value
       if (next !== undefined && next !== current) setCurrent(next)
       return
     }
-    animate(x, index * itemWidth, CONTROL_SPRINGS.settle)
+    animate(x, index * itemWidth, reduce ? reducedTransition() : CONTROL_SPRINGS.settle)
   }
 
   const move = <T extends string>(nextIndex: number) => {

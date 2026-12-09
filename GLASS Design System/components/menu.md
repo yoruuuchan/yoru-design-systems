@@ -67,7 +67,7 @@ GLASS tier: `veil` on the panel (glass with enough backing that text stays razor
 | Keyboard | first item focused on open; arrows cycle; Enter selects; Esc closes and returns focus | our implementation |
 | Selection | menu closes immediately; the action's feedback belongs to the caller | — |
 
-Reduced motion: opacity only, no scale.
+Reduced motion: the panel appears instantly — no scale, no fade.
 
 ## 6. Open-source references
 
@@ -111,6 +111,6 @@ Playground page: **Components → 第二批预览 → 菜单**.
 - Caveat: the panel is absolutely positioned inside the trigger's wrapper. Inside an
   `overflow: hidden` container it will clip; a product that needs menus in scroll containers should
   portal it (Radix) rather than fight the CSS.
-- Reduced motion: opacity only.
+- Reduced motion: the panel appears instantly (no scale or fade).
 
 **Status:** production component since 2026-12-09.

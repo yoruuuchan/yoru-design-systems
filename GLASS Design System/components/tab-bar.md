@@ -83,7 +83,7 @@ Rules:
 
 - Never animate the content and the bar with different curves; they are one navigation event.
 - Do not slide the whole bar between tabs. Only the selection indicator moves.
-- Reduced motion: instant selection, fade content.
+- Reduced motion: selection is instant (no pill travel); cross-fading the content is the host app's job.
 
 ## 6. Open-source references
 

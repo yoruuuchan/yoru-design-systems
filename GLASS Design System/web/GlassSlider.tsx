@@ -1,6 +1,6 @@
-import React, { useId, useState } from 'react'
+﻿import React, { useId, useState } from 'react'
 
-import { CONTROL_TOKENS, focusRing, focusedByKeyboard, glassThumb, glassTrack, useSyncedState, type GlassTone } from './glass-controls'
+import { CONTROL_TOKENS, focusRing, focusedByKeyboard, glassThumb, glassTrack, useSyncedState, type GlassTone, useReducedMotion } from './glass-controls'
 
 export interface GlassSliderProps {
   value?: number
@@ -60,6 +60,7 @@ export function GlassSlider({
   const [focused, setFocused] = useState(false)
 
   const ratio = max === min ? 0 : Math.min(1, Math.max(0, (current - min) / (max - min)))
+  const reduce = useReducedMotion()
   const glassActive = glass === 'pressed' && active
   const glassOnTrack = glassActive && glassScope === 'control'
 
@@ -128,7 +129,7 @@ export function GlassSlider({
             background: glassOnTrack
               ? `color-mix(in srgb, ${tokens.tint} 60%, transparent)`
               : tokens.tint,
-            transition: glassOnTrack ? 'none' : 'background-color 180ms',
+            transition: reduce || glassOnTrack ? 'none' : 'background-color 180ms',
           }}
         />
         <span
@@ -139,8 +140,8 @@ export function GlassSlider({
             width: THUMB,
             height: THUMB,
             borderRadius: THUMB / 2,
-            transform: `scale(${active ? 1.1 : 1})`,
-            transition: 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1)',
+            transform: `scale(${active && !reduce ? 1.1 : 1})`,
+            transition: reduce ? 'none' : 'transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1)',
             ...glassThumb(tone, glassActive),
           }}
         />

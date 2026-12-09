@@ -78,7 +78,7 @@ Rules:
 - The pill must never jump: it is one element moving, not two elements swapping.
 - Text colour changes should finish before the pill arrives (150–200 ms), or the label flickers
   against the moving white pill.
-- Reduced motion: cross-fade the pill instead of sliding it.
+- Reduced motion: the pill jumps straight to the new slot, with no travel.
 
 ## 6. Open-source references
 
