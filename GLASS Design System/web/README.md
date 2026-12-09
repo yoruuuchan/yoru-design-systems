@@ -37,7 +37,8 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 Every control in this folder is solid at rest and becomes glass **only while it is being touched**.
 That is the HIG Materials exception ("the element takes on a Liquid Glass appearance… when a person
 activates it") expressed in CSS: one composited layer, no WebGL, so a settings list with ten switches
-costs ten small layers instead of ten canvases. `glass="never"` opts a control out.
+costs ten small layers instead of ten canvases. `glass="never"` opts a control out, and
+`glassScope="thumb"` narrows the transient glass from the whole control to the moving part only.
 
 The preview lives in the glass-lab playground (`Experiments/glass-lab/web`, Components → 产品件预览).
 It imports these files directly through the `@glass-ds` alias, so the preview can never drift from

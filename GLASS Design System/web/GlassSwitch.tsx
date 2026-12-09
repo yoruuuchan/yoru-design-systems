@@ -26,10 +26,15 @@ export interface GlassSwitchProps {
   name?: string
   value?: string
   /**
-   * Transient glass policy. `pressed` turns the whole control into a lens while touched and back
+   * Transient glass policy. `pressed` turns the control into a lens while touched and back
    * into a solid system switch on release; `never` keeps it solid at all times.
    */
   glass?: 'pressed' | 'never'
+  /**
+   * How much of the control becomes glass while pressed. `control` = track, fill and thumb
+   * (default); `thumb` = the thumb only, the track stays solid.
+   */
+  glassScope?: 'control' | 'thumb'
   className?: string
   style?: React.CSSProperties
 }
@@ -65,6 +70,7 @@ export function GlassSwitch({
   name,
   value,
   glass = 'pressed',
+  glassScope = 'control',
   className,
   style,
 }: GlassSwitchProps) {
@@ -94,6 +100,7 @@ export function GlassSwitch({
   }, [on, pos])
 
   const glassActive = glass === 'pressed' && active
+  const glassOnTrack = glassActive && glassScope === 'control'
 
   const release = (cancelled: boolean) => {
     const d = drag.current
@@ -139,7 +146,7 @@ export function GlassSwitch({
             inset: 0,
             borderRadius: height / 2,
             background: on ? tokens.trackOn : tokens.trackOff,
-            ...glassTrack(tone, glassActive),
+            ...glassTrack(tone, glassOnTrack),
             ...focusRing(tone, focused),
           }}
         >
@@ -151,7 +158,7 @@ export function GlassSwitch({
               inset: 0,
               borderRadius: height / 2,
               background: tokens.trackOn,
-              opacity: on ? (glassActive ? 0.16 : 1) : 0,
+              opacity: on ? (glassOnTrack ? 0.16 : 1) : 0,
               transition: 'opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1)',
             }}
           />

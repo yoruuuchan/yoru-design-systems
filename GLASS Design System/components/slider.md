@@ -115,6 +115,7 @@ thumb become glass while the finger is down.
   showValue
   tone="dark"          // light | dark
   glass="pressed"      // "pressed" (default) | "never"
+  glassScope="control" // "control" (default) = track + thumb | "thumb" = thumb only
 />
 ```
 

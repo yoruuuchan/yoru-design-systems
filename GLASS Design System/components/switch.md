@@ -145,6 +145,7 @@ element becomes a glass lens and returns to solid on release.
   tone="dark"           // light | dark — tokens for ink, track and tint
   disabled={false}
   glass="pressed"       // "pressed" (default) | "never"
+  glassScope="control"  // "control" (default) = track + fill + thumb | "thumb" = thumb only
 />
 ```
 
@@ -153,7 +154,10 @@ element becomes a glass lens and returns to solid on release.
 - Hit area: the input covers the whole control; the row is expected to give it a 44 × 44 pt target.
 - Glass policy: the track, the fill and the thumb all become glass while pressed. This follows the
   HIG wording ("the element takes on a Liquid Glass appearance") rather than the narrower
-  thumb-only reading. Out of the box the resting control never has glass.
+  thumb-only reading. Out of the box the resting control never has glass. `glassScope="thumb"`
+  keeps the track solid and turns only the thumb into a lens, for teams that want the quieter read.
+- The scope is a taste decision, not a correctness one: the preview in the glass-lab shows both
+  side by side so it can be judged by hand.
 - Drag: follows the finger, decides from the target position with a velocity override, and swallows
   the click that follows a drag. Keyboard activation shows the same transient glass.
 - Focus ring is drawn only for `:focus-visible`, never for a pointer press.

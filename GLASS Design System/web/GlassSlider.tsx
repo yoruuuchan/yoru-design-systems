@@ -17,6 +17,8 @@ export interface GlassSliderProps {
   disabled?: boolean
   /** `pressed` turns the track and thumb into glass while dragging; `never` stays solid. */
   glass?: 'pressed' | 'never'
+  /** `control` = track and thumb (default); `thumb` = the thumb only, the track stays solid. */
+  glassScope?: 'control' | 'thumb'
   name?: string
   className?: string
   style?: React.CSSProperties
@@ -46,6 +48,7 @@ export function GlassSlider({
   tone = 'dark',
   disabled = false,
   glass = 'pressed',
+  glassScope = 'control',
   name,
   className,
   style,
@@ -58,6 +61,7 @@ export function GlassSlider({
 
   const ratio = max === min ? 0 : Math.min(1, Math.max(0, (current - min) / (max - min)))
   const glassActive = glass === 'pressed' && active
+  const glassOnTrack = glassActive && glassScope === 'control'
 
   return (
     <div className={className} style={{ width: '100%', opacity: disabled ? 0.45 : 1, ...style }}>
@@ -110,7 +114,7 @@ export function GlassSlider({
             height: 4,
             borderRadius: 2,
             background: tokens.trackOff,
-            ...glassTrack(tone, glassActive),
+            ...glassTrack(tone, glassOnTrack),
           }}
         />
         <span
@@ -121,10 +125,10 @@ export function GlassSlider({
             width: `calc((100% - ${THUMB}px) * ${ratio} + ${THUMB / 2}px)`,
             height: 4,
             borderRadius: 2,
-            background: glassActive
+            background: glassOnTrack
               ? `color-mix(in srgb, ${tokens.tint} 60%, transparent)`
               : tokens.tint,
-            transition: glassActive ? 'none' : 'background-color 180ms',
+            transition: glassOnTrack ? 'none' : 'background-color 180ms',
           }}
         />
         <span
