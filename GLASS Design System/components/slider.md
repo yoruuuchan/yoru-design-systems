@@ -50,10 +50,11 @@ Calibrated against the iOS 27 kit; Apple publishes no control-size table.
 
 GLASS tier: none on the track; the thumb may take `prism` **only while held**.
 
-- HIG Materials allows the transient exception: a slider's thumb may "take on a Liquid Glass
-  appearance… when a person activates it." That is the entire legal surface for glass on a slider.
-- A translucent track destroys the fill read: the user can no longer see how much of the range is
-  filled. Apple never does it, and neither should we.
+- HIG Materials allows the transient exception: a slider's active element may "take on a Liquid
+  Glass appearance… when a person activates it." `GlassSlider` applies that to the track and the
+  thumb while dragging.
+- A translucent resting track would destroy the fill read: the user could no longer see how much of
+  the range is filled. Apple never does it, and neither should we.
 - Inside a glass sheet: the slider stays opaque, exactly like the switch.
 
 ## 5. Motion
@@ -100,11 +101,11 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `keep-system`: opaque track, tinted fill, 28 pt thumb; the held thumb may
-become a lens only in the `glassThumb` variant.
+**Decision (frozen).** `keep-system` at rest: opaque track, tinted fill, 28 pt thumb; the track and
+thumb become glass while the finger is down.
 
 ```tsx
-<Slider
+<GlassSlider
   value={value}
   onValueChange={setValue}
   min={0}
@@ -112,17 +113,17 @@ become a lens only in the `glassThumb` variant.
   step={1}
   label="曝光补偿"
   showValue
-  snapEnds={false}      // 6% magnetic ends, off by default
-  glassThumb="never"    // "never" | "pressed"
+  tone="dark"          // light | dark
+  glass="pressed"      // "pressed" (default) | "never"
 />
 ```
 
-- Semantics: `role="slider"` with `aria-valuemin/max/now`, arrow keys, and a text field when the
-  value must be exact.
+- File: `web/GlassSlider.tsx`. Drag, keyboard, screen readers and forms are handled by a native
+  `<input type="range">` sitting invisibly over the drawn surface; the visuals only follow its value.
+- Direction rule is structural: the fill starts at the leading edge, so minimum is always on the left.
+- No snapping, ever. `onValueChangeEnd` fires on release for commit-style updates.
 - Never use it for audio volume on iOS-like surfaces; use a volume control.
-- Direction: minimum on the leading side, always.
-- Reduced motion: no lens, no scale.
+- Reduced motion: no scale, no lens; the value still changes continuously.
 
-**Status:** reference implementation in the playground (`playground/apple-controls.tsx` →
-`SystemSlider`) plus the vendored `RangeSlider`. Promotion into `web/GlassSlider.tsx` waits for a
-product that genuinely needs the lens.
+**Status:** production component since 2026-12-09. Preview: glass-lab playground →
+Components → 产品件预览.

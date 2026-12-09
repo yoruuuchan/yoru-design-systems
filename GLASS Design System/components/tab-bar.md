@@ -113,25 +113,27 @@ What the experiment proved:
 **Decision (frozen).** `glass-native` for the bar, `keep-system` for the items.
 
 ```tsx
-<TabBar
+<GlassTabBar
   items={[
     { value: 'home', label: '首页', icon: <Home /> },
-    { value: 'favorites', label: '收藏', icon: <Heart /> },
+    { value: 'favorites', label: '收藏', icon: <Heart />, badge: 3 },
     { value: 'camera', label: '相机', icon: <Camera /> },
     { value: 'profile', label: '我的', icon: <User /> },
   ]}
   value={tab}
   onChange={setTab}
-  variant="floating"   // "classic" | "floating"
+  variant="floating"   // "floating" | "bar"
+  tone="dark"
+  aria-label="主导航"
 />
 ```
 
-- Semantics: a `navigation` landmark with `aria-current="page"` on the active tab; each tab is a
-  link or button, never a div.
-- 3–5 tabs; labels always; icons filled when selected.
+- File: `web/GlassTabBar.tsx`. A `<nav>` landmark; each tab is a button with `aria-current="page"`
+  on the active one.
+- 3–5 tabs; labels always; filled icons; badge for counts.
 - Never hide or disable a tab; show an empty state inside the section instead.
-- Floating variant requires a media-rich background; otherwise use `classic`.
-- The bar is the only glass element in the navigation area.
+- The floating capsule is glass; the items are not — the active item gets an accent-tinted pill.
+- Floating variant requires content scrolling underneath; otherwise use `bar`.
 
-**Status:** experiment only (`playground/pages/TabBarPage.tsx`). No production `web/TabBar.tsx`
-exists yet; promote when a product actually needs more than two top-level sections.
+**Status:** production component since 2026-12-09. Preview: glass-lab playground →
+Components → 产品件预览.

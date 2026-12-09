@@ -73,15 +73,15 @@ paragraphs.
 
 - **At rest: no glass.** The track must read as filled/unfilled at a glance; a translucent track
   turns state into a function of the background, which is exactly what HIG warns about.
-- **Transient glass is allowed.** HIG Materials: "An exception to this is for controls in the
-  content layer with a transient interactive element like sliders and toggles; in these cases,
-  the element takes on a Liquid Glass appearance to emphasize its interactivity when a person
-  activates it." So a thumb that becomes a glass lens **while pressed** is Apple-consistent; the
-  same thumb at rest is not.
+- **Transient glass is allowed and implemented.** HIG Materials: "An exception to this is for
+  controls in the content layer with a transient interactive element like sliders and toggles; in
+  these cases, the element takes on a Liquid Glass appearance to emphasize its interactivity when a
+  person activates it." `GlassSwitch` therefore turns the track, fill and thumb to glass while
+  pressed, and back to solid on release.
 - **Container glass is allowed** and is the common case: switch rows inside a glass sheet,
   a glass card, or a glass toolbar.
-- On a glass container, keep the track opaque. Never stack a glass thumb on a glass row on a
-  glass sheet.
+- On a glass container, the resting track stays opaque. Never stack a glass thumb on a glass row on
+  a glass sheet.
 
 ## 5. Motion
 
@@ -133,27 +133,31 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** Ship the system switch as the only resting form. The transient glass
-thumb is an opt-in prop for media-heavy apps, never the default.
+**Decision (frozen).** Ship the solid system switch; while the control is touched, the whole
+element becomes a glass lens and returns to solid on release.
 
 ```tsx
-<Switch
+<GlassSwitch
   checked={on}
   onCheckedChange={setOn}
-  label="无线局域网"      // rendered by the row, not inside the control
-  size="md"              // md = 51×31 pt; sm = 44×26; lg = 60×36
+  label="无线局域网"     // rendered by the component; also its accessible name
+  size="md"             // md = 51×31 pt; sm = 44×26; lg = 60×36
+  tone="dark"           // light | dark — tokens for ink, track and tint
   disabled={false}
-  glassThumb="pressed"   // "never" | "pressed" | "always" (always is for demos only)
+  glass="pressed"       // "pressed" (default) | "never"
 />
 ```
 
-- Semantics: a real `<input type="checkbox" role="switch">` under the drawn track, so forms,
-  keyboard (`Space`), labels and screen readers work without extra code.
-- Hit area: the track sits inside a 44 × 44 pt minimum target.
-- The thumb is the only thing allowed to take glass, and only while `:active` / dragging.
-- The row owns the label and the description; the control owns the state.
-- Reduced motion: no thumb lift, no stretch, position changes instantly.
+- File: `web/GlassSwitch.tsx`. It is a real `<input type="checkbox" role="switch">` under the drawn
+  track, so labels, keyboard (`Space`), forms and screen readers work without extra code.
+- Hit area: the input covers the whole control; the row is expected to give it a 44 × 44 pt target.
+- Glass policy: the track, the fill and the thumb all become glass while pressed. This follows the
+  HIG wording ("the element takes on a Liquid Glass appearance") rather than the narrower
+  thumb-only reading. Out of the box the resting control never has glass.
+- Drag: follows the finger, decides from the target position with a velocity override, and swallows
+  the click that follows a drag. Keyboard activation shows the same transient glass.
+- Focus ring is drawn only for `:focus-visible`, never for a pointer press.
+- Reduced motion: no lens, no thumb stretch; the position changes immediately.
 
-**Status:** the reference implementation lives in the playground experiment
-(`playground/apple-controls.tsx` → `SystemSwitch`). Promotion into `web/GlassSwitch.tsx` happens
-when a second product needs it — not before.
+**Status:** production component since 2026-12-09. Preview: glass-lab playground →
+Components → 产品件预览.

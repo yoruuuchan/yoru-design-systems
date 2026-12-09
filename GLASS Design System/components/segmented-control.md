@@ -107,24 +107,29 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `glass-container`: the segmented control keeps a solid track; it may sit
-on a glass toolbar; the pill may be a lens only when the track is solid.
+**Decision (frozen).** `glass-container`: the segmented control keeps a solid track; only the
+selection pill lifts into glass while the control is touched.
 
 ```tsx
-<Segmented
+<GlassSegmented
   options={[{ value: 'day', label: '日' }, { value: 'week', label: '周' }, { value: 'month', label: '月' }]}
   value={range}
   onValueChange={setRange}
   aria-label="时间范围"
-  glassPill={false}   // true only on a solid track over rich media
+  tone="dark"        // light | dark
+  size="md"          // sm 28 / md 32 / lg 40
+  glass="pressed"    // "pressed" (default) | "never"
 />
 ```
 
-- Semantics: `role="radiogroup"` with one tab stop; arrow keys move selection.
+- File: `web/GlassSegmented.tsx`. `role="radiogroup"`; every segment is a `radio`; arrow keys move
+  the selection; a hidden input carries `name`.
+- The track never turns to glass. One lens is the point, two lenses are a smudge.
+- Touching the control sets the pill to glass; dragging moves it 1:1 with rubber-band ends and
+  snaps to the nearest segment on release, with a velocity override of one segment.
+- Taps are handled by the segment buttons themselves (no pointer capture until a real drag), so
+  click and drag never fight.
 - 2–5 segments; labels are nouns; never mix icons and text in one control.
-- Pill travel is a shared-layout animation, never a CSS `left` transition on the text.
-- On a glass toolbar: the bar is glass, the segmented control is not.
 
-**Status:** reference implementation in the playground (`playground/apple-controls.tsx` →
-`SystemSegmented`, `DragSegmented`) and in the vendored `GlassTabs`. Promotion into
-`web/GlassSegmented.tsx` waits for the first product that needs it.
+**Status:** production component since 2026-12-09. Preview: glass-lab playground →
+Components → 产品件预览.

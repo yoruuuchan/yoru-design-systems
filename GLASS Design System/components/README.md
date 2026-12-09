@@ -34,14 +34,18 @@ the verdict must be defensible from Apple's own UI:
 
 | Component | Verdict | Status |
 |---|---|---|
-| [Switch](switch.md) | `keep-system` | dossier frozen, experiment in playground |
-| [Segmented control](segmented-control.md) | `glass-container` | dossier frozen, experiment in playground |
-| [Slider](slider.md) | `keep-system` | dossier frozen, experiment in playground |
-| [Bottom sheet](bottom-sheet.md) | `glass-container` | dossier frozen, production `web/GlassSheet.tsx` |
-| [Tab bar](tab-bar.md) | `glass-native` | dossier frozen, experiment only |
+| [Switch](switch.md) | `keep-system` + pressed glass | production `web/GlassSwitch.tsx`, preview in playground |
+| [Segmented control](segmented-control.md) | `glass-container` | production `web/GlassSegmented.tsx`, preview in playground |
+| [Slider](slider.md) | `keep-system` + pressed glass | production `web/GlassSlider.tsx`, preview in playground |
+| [Bottom sheet](bottom-sheet.md) | `glass-container` | production `web/GlassSheet.tsx` |
+| [Tab bar](tab-bar.md) | `glass-native` | production `web/GlassTabBar.tsx`, preview in playground |
 | Toolbar | `glass-container` | next |
 | Search | `glass-container` | next |
 | Button | `keep-system` (glass on primary floating actions only) | next |
+
+The four controls added on 2026-12-09 share one rule: **solid at rest, glass while pressed**. The
+visual preview runs in the glass-lab playground (Components → 产品件预览), importing the production
+files directly.
 
 The verdict taxonomy and the worked examples live in
 [`guidance/glass-vs-system.md`](../guidance/glass-vs-system.md).

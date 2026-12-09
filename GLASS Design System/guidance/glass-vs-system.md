@@ -25,6 +25,9 @@ glass, not on the solid control.
 Nothing else. In particular: a resting switch, a resting slider track, a segmented control track,
 a text field, or a list row is **not** a legal glass surface.
 
+This is implemented, not just written down: `<GlassSwitch>`, `<GlassSlider>` and
+`<GlassSegmented>` in `web/` are solid at rest and turn to glass only while they are touched.
+
 ## The decision procedure
 
 Ask in order, stop at the first "no":
