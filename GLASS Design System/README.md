@@ -81,7 +81,57 @@ GLASS pairs optical clarity with **Apple-crisp, physically interruptible motion*
 
 ---
 
-## 5. Folder Map
+## 5. Apple Rules & System Components
+
+Material answers "what should glass look like". This layer answers "what would Apple use here,
+how should it be laid out, and how should it move".
+
+The reference chain is fixed:
+
+```text
+Apple HIG → Apple Design Resources → real Apple apps → open-source implementations
+         → glass-lab experiment → our component / pattern
+```
+
+- [`references/apple/hig.md`](references/apple/hig.md) — what the HIG actually says about toggles,
+  segmented controls, sliders, sheets, tab bars, toolbars, search and menus, with the two rules
+  that govern everything: glass is a functional layer, and motion is feedback.
+- [`references/apple/design-resources.md`](references/apple/design-resources.md) — the current
+  official kits, SF Symbols, the font-licensing constraint (no SF Pro on the web), and what Apple
+  does *not* publish (control heights, radius ladders).
+- [`references/apple/component-index.md`](references/apple/component-index.md) — one row per
+  component: HIG page, kit artefact, verdict, dossier.
+- [`references/open-source/INDEX.md`](references/open-source/INDEX.md) — four port-priority
+  repositories plus the six already vendored in the lab, each with license, glass technique,
+  motion model and the source files worth reading.
+
+Component dossiers in [`components/`](components/README.md) all follow the same eight sections:
+Apple HIG, Apple UI kit, real Apple examples, material, motion, open-source references, our
+experiment, our component. First batch: switch, segmented control, slider, bottom sheet, tab bar.
+
+## 6. Motion & Interaction Patterns
+
+[`motion/`](motion/README.md) records behaviour, not easing strings. A pattern is written as
+trigger → response → settle → cancellation → accessibility → implementation → references →
+anti-patterns.
+
+First batch: [spring](motion/spring.md), [drag](motion/drag.md), [snap](motion/snap.md),
+[morph](motion/morph.md), [press feedback](motion/press-feedback.md).
+
+All of them share one named spring set (`press`, `release`, `glow`, `morph`, `layout`, `track`,
+`snap`, `toggle`) so a switch, a tab and a sheet feel like the same material. The cross-platform
+default stays `380 / 28 / 0.85`.
+
+## 7. Glass vs System Controls
+
+The default answer to "should this control be glass?" is **no**. Glass has exactly three legal
+positions: a container surface, a transient element while held, and the few bars Apple itself
+ships as glass. A resting switch, slider track or segmented track is never one of them.
+
+[`guidance/glass-vs-system.md`](guidance/glass-vs-system.md) contains the decision procedure, the
+per-component verdict table, and worked good/bad examples.
+
+## 8. Folder Map
 
 ```text
 GLASS Design System/
@@ -103,5 +153,35 @@ GLASS Design System/
 ├── web/                        # React 19 + Motion drop-in primitives
 ├── android/                    # Jetpack Compose + Kyant0 Backdrop + Gyro primitives
 ├── foundations/                # Standalone HTML specimen cards
-└── ui_kits/showcase/           # Live rendered showcase screen (nocturne + daylight)
+├── ui_kits/showcase/           # Live rendered showcase screen (nocturne + daylight)
+├── references/                 # Evidence base (Apple first, then open source)
+│   ├── README.md               # The reference chain and how to add an entry
+│   ├── apple/
+│   │   ├── hig.md              # Component semantics, states, interaction, accessibility
+│   │   ├── design-resources.md  # Kits, SF Symbols, fonts, what Apple does not publish
+│   │   └── component-index.md  # Component → HIG page → kit → verdict → dossier
+│   └── open-source/
+│       └── INDEX.md            # Port-priority repositories with license and source entries
+├── components/                 # Apple-faithful component dossiers (8 sections each)
+│   ├── README.md               # Dossier contract + verdict taxonomy
+│   ├── _TEMPLATE.md
+│   ├── switch.md
+│   ├── segmented-control.md
+│   ├── slider.md
+│   ├── bottom-sheet.md
+│   └── tab-bar.md
+├── motion/                     # Behaviour patterns, not easing strings
+│   ├── README.md               # Pattern contract + the named spring set
+│   ├── spring.md
+│   ├── drag.md
+│   ├── snap.md
+│   ├── morph.md
+│   └── press-feedback.md
+└── guidance/
+    └── glass-vs-system.md      # Where glass belongs, where the control stays solid
 ```
+
+Live experiments live outside this repository, in the glass-lab playground
+(`Experiments/glass-lab/web` in the workspace): Materials, Components, Interaction, Patterns and
+References. This repository records what the experiments proved; the playground is where you feel
+it.

@@ -12,16 +12,21 @@ Read `README.md` first — it defines the material philosophy, optical tiers, re
 - `android/` — production Android 13+/15 Jetpack Compose tokens, gyroscope tilt highlight driver, and glass modifiers (`GlassTokens.kt`, `GyroHighlight.kt`, `GlassModifiers.kt`) backed by `Kyant0/AndroidLiquidGlass` (`io.github.kyant0:backdrop:2.0.2`).
 - `foundations/` — standalone HTML specimen cards (`glass-tiers.html`, `motion-and-type.html`) with live WebGPU/WebGL refraction via `assets/vendor/liquidGL.js`.
 - `ui_kits/showcase/index.html` — working click-through clear-glass screen with live `?theme=daylight` toggle.
+- `references/` — the evidence base. `apple/hig.md` (what the HIG says about each control, plus the glass-layer and motion rules), `apple/design-resources.md` (kits, SF Symbols, the no-SF-Pro-on-the-web constraint, what Apple does not publish), `apple/component-index.md` (component → HIG → kit → verdict), `open-source/INDEX.md` (port-priority repositories with license and source entry points).
+- `components/` — Apple-faithful dossiers, eight fixed sections each (HIG, UI kit, real examples, material, motion, open-source references, our experiment, our component). Read the dossier before building or reviewing a control.
+- `motion/` — behaviour patterns (spring, drag, snap, morph, press feedback), each written as trigger → response → settle → cancellation → accessibility → implementation → references → anti-patterns, sharing one named spring set.
+- `guidance/glass-vs-system.md` — where glass belongs and where the control must stay solid, with the decision procedure and worked examples.
 
 ## When to pick GLASS (and when not to)
 
 - **Pick GLASS** for interfaces that float over vivid photography, real-time camera viewfinders, album art, atmospheric gradients, or live motion — mobile apps, companion tools, creative players, personal worlds, floating HUDs, and interactive cards where **zero-blur optical refraction** is the hero.
 - **Do NOT pick GLASS** for long-form writing editors, dense admin tables, or flat single-color enterprise forms (use `yoru-and-akari Console`, `KUNLUN`, or `PAPER`). If you want bright summer-poster frosted glass, use `Aozora 青空` instead.
 
-## Five non-negotiable rules
+## Six non-negotiable rules
 
 1. **Zero blur by default — never regress into heavy frosted glass.** `dew` and `prism` both run at `blur = 0px / 0dp`. Clarity is established by curved edge refraction, bevel thickness, chromatic dispersion, and specular rim lighting — not a milky `blur(24px)` fog.
 2. **Every glass surface must have something real to refract.** Never place `dew` or `prism` on a flat uniform grey/white slab. Always anchor glass over photography, sky/light columns, live camera frames, album artwork, or rich typography.
 3. **Protect legibility without turning milky.** Because `blur = 0`, pair foreground ink with adaptive contrast (`--ink-1` + `--ink-shadow` on dark `nocturne` scenes; dark slate `--ink-1` + crisp white top rim on bright `daylight` scenes). Reserve `veil` (subtle translucent backing, still refracting edges) strictly for multi-paragraph modals and bottom sheets.
 4. **Apple-crisp, interruptible spring physics.** Default motion is `stiffness = 380, damping = 28, mass = 0.85` (Compose: `dampingRatio = 0.72f, stiffness = 380f`). Every drag or layout transition must be interruptible mid-flight. On mobile, support free drag with rubber-band edge resistance — do NOT force corner snapping unless explicitly requested.
-5. **No decorative clutter & self-hosted fonts.** Never add decorative short bars above titles, meaningless `01` labels, corner micro-captions, or emoji in UI chrome. Always bundle `fonts/` (`Geist` + `Geist Mono` + `Noto Sans SC`) so Chinese and Latin never fall back to OS fonts.
+5. **No decorative clutter & self-hosted fonts.** Never add decorative short bars above titles, meaningless `01` labels, corner micro-captions, or emoji in UI chrome. Always bundle `fonts/` (`Geist` + `Geist Mono` + `Noto Sans SC`) so Chinese and Latin never fall back to OS fonts. Never ship SF Pro as a webfont or SF Symbols as assets — Apple's licences forbid web distribution (see `references/apple/design-resources.md`); Lucide is the approved icon set.
+6. **Glass is a container, not a coating for every control.** Default to solid controls (switch, slider, segmented track, text field, list row); glass goes on the surface behind them, or appears transiently on the element being touched (slider thumb, switch knob) — Apple's only content-layer exception. A resting glass switch is not "Apple-like", it loses the state signal. Read `guidance/glass-vs-system.md` and the matching dossier in `components/` before building or reviewing a control.
