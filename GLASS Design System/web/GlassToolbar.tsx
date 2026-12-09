@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { CONTROL_TOKENS, focusRing, type GlassTone } from './glass-controls'
+import { SizedIcon } from './glass-icons'
 
 export type GlassToolbarButtonVariant = 'plain' | 'prominent' | 'destructive'
 
@@ -66,7 +67,7 @@ export function GlassToolbarButton({
       onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible'))}
       onBlur={() => setFocused(false)}
     >
-      {icon && <span style={{ display: 'inline-flex', width: 20, height: 20 }}>{icon}</span>}
+      {icon && <SizedIcon size={20}>{icon}</SizedIcon>}
       {children}
     </button>
   )

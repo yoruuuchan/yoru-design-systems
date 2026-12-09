@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 import { CONTROL_TOKENS, type GlassTone } from './glass-controls'
+import { SizedIcon } from './glass-icons'
 
 export interface GlassTabItem {
   value: string
@@ -117,8 +118,8 @@ export function GlassTabBar({
             }}
           >
             {item.icon && (
-              <span style={{ position: 'relative', display: 'inline-flex', fontSize: column ? 22 : 16 }}>
-                {item.icon}
+              <span style={{ position: 'relative', display: 'inline-flex' }}>
+                <SizedIcon size={column ? 24 : 18}>{item.icon}</SizedIcon>
                 {item.badge !== undefined && (
                   <span
                     style={{

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 import { CONTROL_TOKENS, type GlassTone } from './glass-controls'
+import { SizedIcon } from './glass-icons'
 
 export interface GlassMenuItem {
   id: string
@@ -198,7 +199,7 @@ export function GlassMenu({
                   <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              {item.icon && <span style={{ display: 'inline-flex', width: 18, height: 18 }}>{item.icon}</span>}
+              {item.icon && <SizedIcon size={18}>{item.icon}</SizedIcon>}
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {item.label}
               </span>

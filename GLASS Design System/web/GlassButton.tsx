@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 import { CONTROL_TOKENS, focusRing, focusedByKeyboard, type GlassTone } from './glass-controls'
+import { SizedIcon } from './glass-icons'
 
 export type GlassButtonVariant = 'tinted' | 'filled' | 'plain' | 'destructive'
 
@@ -118,7 +119,7 @@ export function GlassButton({
         onKeyUp?.(event)
       }}
     >
-      {icon && <span style={{ display: 'inline-flex', width: spec.icon, height: spec.icon }}>{icon}</span>}
+      {icon && <SizedIcon size={spec.icon}>{icon}</SizedIcon>}
       {children}
     </button>
   )

@@ -28,6 +28,7 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 | `GlassTabBar.tsx` | Tab bar in two Apple-real forms: the iOS 26 floating glass capsule and the classic edge-to-edge bar. Tab items stay system. |
 | `GlassToolbar.tsx` | Glass or solid toolbar with `GlassToolbarButton`: leading navigation, centred title, one prominent trailing action. |
 | `GlassSearchField.tsx` | iOS search field (solid neutral fill) with clear, cancel, Esc and Enter wired; it sits on a glass toolbar rather than being glass. |
+| `glass-icons.tsx` | `SizedIcon` normalises any icon to the exact slot size, so glyphs never overflow and sit low against a label. |
 | `GlassButton.tsx` | System button with the four Apple roles and the GLASS squash press; deliberately has no glass variant. |
 | `GlassMenu.tsx` | Glass command menu with checkmarks, disabled and destructive items, arrow-key navigation, Esc and outside-click close. |
 | `GlassSurface.tsx` | Wrapper around `GlassLayer` enforcing zero-blur clear glass (`dew` / `prism`) and adaptive ink legibility. |
