@@ -124,7 +124,8 @@ What the experiment proved:
 ```
 
 What the existing `web/GlassSheet.tsx` already does: `vaul` for detents and dismiss, the
-`glass-veil` class for the surface, a grabber, a scrim, and a scrollable content area.
+the `veil` surface drawn inline (no stylesheet dependency), a grabber, a scrim, and a scrollable
+content area. `snapPoints={null}` gives a single-detent sheet that hugs its content.
 
 Rules that are now frozen:
 
