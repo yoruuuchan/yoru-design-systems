@@ -106,3 +106,15 @@ What replaced it is a legibility rule, not a material ban:
 - `prefers-contrast: more` must raise rim and ink contrast.
 - State must never be colour alone.
 - A control that is glass must remain fully operable by keyboard and screen reader.
+
+## Engineering guardrails: WebGL2 DOM snapshots, Cohesion & Android WebView
+
+When pairing GLASS with [`bilalgursen/liquid-glass`](https://github.com/bilalgursen/liquid-glass) via `web/glass-engine.tsx` (`GlassOpticalProvider`) and `web/GlassSurface.tsx`:
+
+1. **Cohesion spacing boundary (`< 6 px` vs `≥ 8 px`):** In WebGL2 `COHESION` mode, sibling `[data-glass-host]` elements closer than `6 px` melt across their bisector (`GlassCohesionBar` uses `gapPx = 4` intentionally). Separate unrelated buttons by `≥ 8 px` so unintended bridges never form.
+2. **Clear ↔ Tinted dual-material rule:** Never emulate fused glass with stacked frosted CSS divs. When mixing clear lens pills with vibrant tinted actions (`bg-[#0a6cff]` / `bg-emerald-500`), keep them at sibling level inside `[data-glass-host]` or `GlassCohesionBar` so the SDF shader interpolates their colors across the neck bridge.
+3. **DOM-snapshot optical blind spots (`dom-snapshot.ts`):** `bilal`'s clear lens captures underlying DOM onto a 2D canvas. It accurately renders background colors, linear/radial gradients, DOM typography, inline `<svg>`, and CORS-clean `<img>` / `<video>`, **but omits** CSS `box-shadow`, `::before` / `::after`, `conic-gradient`, CSS `mask`, and ignores CSS `rotate()` transforms. Never place critical cues exclusively inside snapshot blind spots under a clear lens.
+4. **Android WebView & mobile degradation (`web/glass-capabilities.ts`):**
+   - `detectGlassCapabilities()` probes WebGL2, `GPU` renderer (`SwiftShader` / `llvmpipe`), `document.startViewTransition`, `CSS.registerProperty`, SVG Canvas2D taint readback (`svgCanvasTaint`), and `isAndroidWebView` (`wv` UA).
+   - On Android WebView, cap DPR to `<= 1.5`, run `live` DOM snapshots only over genuinely animating backdrops, and enforce `touch-action: none` on free-drag cards and 3D wheels (`GlassMagneticPull`, `GlassInertiaWheel`).
+   - Where `startViewTransition` or hardware WebGL2 is unavailable, `<GlassSurface>` and `<GlassTransitionShell>` automatically use zero-blur `glassSurface()` CSS tiers + WAAPI `linear()` springs / directional `clipPath` sweeps instead of stalling or double-painting.

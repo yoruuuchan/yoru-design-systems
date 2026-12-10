@@ -14,6 +14,9 @@ the live experiment lives. The verdict is the shortest possible answer to "shoul
 | Search | [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) | iOS 27 kit · Search field, three iOS entry points | `dew`/`veil` lens | [search.md](../../components/search.md) | Components → 第二批预览 |
 | Button | [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) | iOS 27 kit · Filled / tinted / plain, four roles | `dew` lens | [button.md](../../components/button.md) | Components → 第二批预览 |
 | Menu | [Menus](https://developer.apple.com/design/human-interface-guidelines/menus) | iOS 27 kit · Small / medium / large menu layouts | `dew`/`veil` lens | [menu.md](../../components/menu.md) | Components → 第二批预览 |
+| Popups & Popovers | [Popovers](https://developer.apple.com/design/human-interface-guidelines/popovers) | Anchored panels & accordions (`stretch`/`morph`/`grow`) | `veil` guardrail | [popup-and-popover.md](../../components/popup-and-popover.md) | Materials → `bilalgursen` → 浮层三态生长 |
+| Wheel / Date Reel | [Pickers](https://developer.apple.com/design/human-interface-guidelines/pickers) | Cylindrical 3D reel wheels + reading band | `dew` + `prism` band | [inertia-reel.md](../../components/inertia-reel.md) | Materials → `bilalgursen` → 游走透镜与惯性 |
+| Cohesion Dock & Gel Pull | [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) | Cohesive bars (`< 6 px`), volume-preserving drag, sweep | `dew`/`prism` lens | [cohesion-dock-and-pull.md](../../components/cohesion-dock-and-pull.md) | Materials → `bilalgursen` → 创意交互与源码对比 |
 
 ## Materials used in this index
 

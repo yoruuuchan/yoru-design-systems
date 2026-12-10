@@ -24,6 +24,9 @@ complete before they can do anything." Everything below is measured against that
 | [Snap](snap.md) | release near a target | segmented, sheet detents, reorder slots, dock |
 | [Morph](morph.md) | a control changes shape or content | toolbar ↔ search, menu out of trigger, dynamic island |
 | [Press Feedback](press-feedback.md) | pointer down on an interactive surface | buttons, tabs, cards, everything tappable |
+| [Cohesion, Droplets & Pull](cohesion-and-droplet.md) | `< 6 px` neighbors, async commits, gel pull | action button, search buds, cohesion dock, `GlassMagneticPull` |
+| [Popup Growth & Inertia Reel](popup-and-reel.md) | popup unfold (`stretch`/`morph`/`grow`) or wheel flick | popovers, selects, menus, `GlassDateReel`, `GlassInertiaWheel` |
+| [Page Gather & Optical Sweep](page-gather-and-sweep.md) | toast arrive, hold lean, view transitions | `GlassToaster`, `gatherPage`, `sweepPage`, `GlassTransitionShell` |
 
 ## One material voice
 

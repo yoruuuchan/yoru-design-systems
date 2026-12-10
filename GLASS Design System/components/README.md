@@ -43,6 +43,9 @@ material. The material is always a GLASS tier.
 | [Search](search.md) | `dew` lens field | production `web/GlassSearchField.tsx`, preview in playground |
 | [Button](button.md) | `dew` lens pill | production `web/GlassButton.tsx`, preview in playground |
 | [Menu](menu.md) | `veil` lens panel | production `web/GlassMenu.tsx`, preview in playground |
+| [Popups, Popovers & Accordions](popup-and-popover.md) | `veil` guardrail + `stretch`/`morph`/`grow` | production `web/GlassMorphPopup.tsx` (decoupled), `bilalgursen` playground |
+| [Inertia Reel](inertia-reel.md) | `dew` frame + `prism` (`0 px`) band | production `web/GlassInertiaWheel.tsx` (decoupled), `GlassDateReel` playground |
+| [Cohesion Dock & Gel Pull](cohesion-dock-and-pull.md) | `dew`/`prism` SDF & rubber-band optics | production `web/GlassCohesionBar.tsx`, `GlassMagneticPull.tsx`, `GlassTransitionShell.tsx` |
 
 Every control is a glass lens. The state is painted as an inner tint layer inside the lens, and
 Apple supplies the interaction: press, drag, snap, spring, hit targets and accessibility. Both

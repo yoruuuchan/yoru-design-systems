@@ -13,14 +13,30 @@ Perf figures quoted by an author are labelled as author claims.
 
 | Priority | Repository | What it is for |
 |---|---|---|
-| 1 | [9und30/glassy-liquid](#1-9und30glassy-liquid) | The material physics and the spring vocabulary — the reference for *how glass moves* |
-| 2 | [tweeedlex/react-magic-ui](#2-tweeedlexreact-magic-ui) | React component architecture, the portable rim lens, the glass-nesting policy |
-| 3 | [lemuayala/glass-ui](#3-lemuayalaglass-ui) | Playground product shape: one option schema → component + code + presets + agent handoff |
-| 4 | [jaydickinson/free-gsap-effects](#4-jaydickinsonfree-gsap-effects) | Interaction choreography and the best agent-brief format of the four |
+| 1 | [bilalgursen/liquid-glass](#1-bilalgursenliquid-glass) | Primary WebGL2 optical reference implementation — multi-layer SDF refraction, cohesion/budding drops, closed-form springs, 3D reel & Distortion Waves |
+| 2 | [9und30/glassy-liquid](#2-9und30glassy-liquid) | Material physics and the named spring vocabulary — the reference for *how glass moves* |
+| 3 | [tweeedlex/react-magic-ui](#3-tweeedlexreact-magic-ui) | React component architecture, portable SVG rim lens (`lens.ts`), glass-nesting policy |
+| 4 | [lemuayala/glass-ui](#4-lemuayalaglass-ui) | Playground product shape: one option schema → component + code + presets + agent handoff |
+| 5 | [jaydickinson/free-gsap-effects](#5-jaydickinsonfree-gsap-effects) | Interaction choreography and concise agent-brief format |
 
 ---
 
-## 1. 9und30/glassy-liquid
+## 1. bilalgursen/liquid-glass
+
+| Field | Value |
+|---|---|
+| Repository | https://github.com/bilalgursen/liquid-glass (synced to upstream `476bd84`, 2026-12-09) |
+| Live Demo | https://liquidglass.onemorethink.dev/docs · Agent index: `https://liquidglass.onemorethink.dev/llms-full.txt` · Skill: `npx skills add bilalgursen/liquid-glass` |
+| License | MIT (plus vendored MIT *Distortion Waves* model/renderer by Jakub Antalik) |
+| Framework | React 19 + Tailwind CSS v4 + WebGL2 + Canvas2D + Chrome View Transitions + `@ui-sdk/core` / `@ui-sdk/react` |
+| Components | `GlassLayer`, `GlassCard`, `GlassBadge`, `GlassButton`, `GlassActionButton`, `GlassButtonGroup`, `GlassTabs` (horizontal & vertical drag), `GlassLens`, `GlassPopup` (`stretch` / `morph` / `grow`), `GlassSelect`, `GlassDropdownMenu`, `GlassPopover`, `GlassMenu`, `GlassAccordion` (`pills` & `tiles`), `GlassDialog`, `GlassSearch`, `GlassInput` (+ Lué error pill), `GlassDateReel`, `GlassSlideToConfirm`, `GlassToaster`, `Switch`, `RangeSlider`, `Checkbox`, `gatherPage`/`leanPage`, `sweepPage`/`pullPage` |
+| Motion | Closed-form analytical damped oscillator `stepSpring` in `engine.ts`; asymmetric `rubberBand` + volume-preserving stretch `(1+kx)/sqrt(1+ky)` (`PULL`); `COHESION` (`uNear[4]` < 6 px SDF merge across clear/tinted boundaries); `BUD` chain droplets (`uDrops[4]`); `GlassDateReel` exponential flick (`v * e^-3t`); `HAZE` multi-layer scroll backdrop mask |
+| Glass technique | **Four distinct pipelines:** **(1)** Shared WebGL2 `engine.ts` + `dom-snapshot.ts` drawing DOM backgrounds + rim mirrors (`drawAround`) via `bezel` (Glisse), `edge`, and `radial` optics with `FROST_PASS` mipmap blur and scissor clipping; **(2)** UBO + Dual Canvas2D `controls/glass/runtime.ts` (`Switch`, `RangeSlider` `lensScale`, `Checkbox` — zero DOM snapshot overhead); **(3)** Full-screen `glass-gather.ts` (`gatherPage` / `leanPage`); **(4)** `glass-sweep.ts` + `glass-wave-renderer.ts` (Distortion Waves in OKLab + View Transitions, auto band fallback) |
+| Decoupling in GLASS | Decoupled inside [`web/`](../../web/README.md) via `glass-engine.tsx` (`GlassOpticalProvider`), `GlassSurface.tsx` (CSS auto fallback), `glass-capabilities.ts` (SwiftShader / `isAndroidWebView` / SVG taint probe), and UI-SDK-free React 19 primitives (`GlassMagneticPull`, `GlassCohesionBar`, `GlassMorphPopup`, `GlassInertiaWheel`, `GlassTransitionShell`) |
+| Known limits & WebView notes | ① `dom-snapshot.ts` ignores `box-shadow`, `::before`/`::after`, `conic-gradient`, CSS `rotate()` transforms, and `mask` (CORS images need clean headers; some WebViews taint SVG data-URI readback). ② `sweepPage` skips when `document.startViewTransition` is absent (`GlassTransitionShell` adds WAAPI fallback). ③ Mobile/Android WebView benchmarked at 45–56 FPS under `393×852`, `DPR 2.75`, 4× CPU throttle (`V2405A wv`), and 97–120 FPS on desktop RTX 5090 hardware GPU |
+| Source entry | `repos/bilalgursen-liquid-glass/src/components/liquid-glass/` (`engine.ts`, `dom-snapshot.ts`, `glass-layer.tsx`, `glass-popup.tsx`, `glass-date-reel.tsx`, `glass-gather.ts`, `glass-sweep.ts`, `controls/glass/runtime.ts`); live workbench in `glass-lab/web/src/components/liquid-glass-lab/` |
+
+## 2. 9und30/glassy-liquid
 
 | Field | Value |
 |---|---|
@@ -39,7 +55,7 @@ Perf figures quoted by an author are labelled as author claims.
 | Source entry | `src/core/optics.ts` · `src/core/maps.ts` · `src/core/spring.ts` · `src/core/shape.ts` · `src/engine/materials.ts` · `src/engine/svg-filter.ts` · `src/engine/surface.ts` · `src/scene/gl.ts` · `src/scene/dom.ts` · `src/interaction/press.ts` · `thumb.ts` · `morph.ts` · `src/components/switch.ts` · `src/bindings/specs.ts` · `src/react/index.ts` |
 | Take / avoid | **Take** the physics, the spring vocabulary, the numeric material specs, the codegen idea. **Avoid** the four-renderer matrix wholesale: split it into a Chromium `backdrop` default plus an opt-in `<glass-scene>` tier for media-backed screens. `url()` in `backdrop-filter` is Chromium-only; the DOM-filter path is CPU-bound in WebKit. The project does not accept external PRs — port, do not depend |
 
-## 2. tweeedlex/react-magic-ui
+## 3. tweeedlex/react-magic-ui
 
 | Field | Value |
 |---|---|
@@ -62,7 +78,7 @@ red is a role, not decoration; status colours only in toasts; badges are glass l
 switches are green when on; text panels use `frosted`; uniform controlled prop names; `aria-label`
 required on icon-only controls.
 
-## 3. lemuayala/glass-ui
+## 4. lemuayala/glass-ui
 
 | Field | Value |
 |---|---|
@@ -80,7 +96,7 @@ required on icon-only controls.
 | Source entry | `packages/core/src/variants.ts` · `presets.ts` · `types.ts` · `codegen.ts` · `registry.ts` · `integration-prompt.ts` · `packages/core/src/templates/*` · `packages/mcp/src/server.ts` · site `components/glass/generator.tsx` · `app/play/page.tsx` |
 | Take / avoid | **Take** the option schema, presets, `GLASS.md`, registry route and single-source codegen. **Avoid** the visual ceiling: blur + tint + border reads as 2019 glassmorphism, and there is no motion language at all. This is a *playground and packaging* reference, not a material reference |
 
-## 4. jaydickinson/free-gsap-effects
+## 5. jaydickinson/free-gsap-effects
 
 | Field | Value |
 |---|---|
@@ -106,7 +122,7 @@ the Materials section. They are the visual baseline our experiments sit next to.
 
 | Repository | License | Contributes | Lab entry |
 |---|---|---|---|
-| [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | MIT | WebGL2 refracting lens per component, React 19 + Tailwind v4; Switch, Slider, Tabs, Button, Sheet, Toast | `controls/Switch.tsx`, `controls/RangeSlider.tsx`, `glass-tabs.tsx` |
+| [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) | MIT | Primary WebGL2 optical engine (`engine.ts`), dual-material fusion, SDF droplets, `GlassDateReel`, `gatherPage`, Distortion Waves (`476bd84`) | `src/components/liquid-glass/*`, `BilalEngineBridge.tsx`, `liquid-glass-lab/` |
 | [naughtyduk/liquidGL](https://github.com/naughtyduk/liquidGL) | MIT | Thick bevelled glass overlay usable on any page (WebGPU → WebGL2 → CSS) | `public/vendor/liquidGL.js` |
 | [shuding/liquid-glass](https://github.com/shuding/liquid-glass) | MIT | ~300-line minimal reference — the cheapest honest comparison point | `public/sandboxes/shuding.html` |
 | [0kzh/glisse](https://github.com/0kzh/glisse) | MIT | The calmest "Apple original" look of the six | npm `glisse@1.0.2` |
@@ -117,10 +133,12 @@ the Materials section. They are the visual baseline our experiments sit next to.
 ## What to take from where
 
 ```text
-Physics + spring vocabulary      ← glassy-liquid
-Portable lens + nesting policy   ← react-magic-ui
-Option schema + presets + GLASS.md + MCP ← glass-ui
-Interaction choreography + agent brief    ← free-gsap-effects
+WebGL2 refraction, SDF cohesion,
+dom-snapshot, 3D reel & wave sweep ← bilalgursen/liquid-glass (#1)
+Physics + spring vocabulary      ← glassy-liquid (#2)
+Portable lens + nesting policy   ← react-magic-ui (#3)
+Option schema + presets + GLASS.md + MCP ← glass-ui (#4)
+Interaction choreography + agent brief    ← free-gsap-effects (#5)
 ```
 
 Do not adopt any one of them wholesale. The material question is answered by the first two; the
