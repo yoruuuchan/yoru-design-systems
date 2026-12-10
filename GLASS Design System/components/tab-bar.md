@@ -1,6 +1,6 @@
 # Tab bar
 
-**Verdict:** `glass-native` · **Status:** dossier frozen, experiment live in the glass-lab
+**Verdict:** `dew` lens bar · **Status:** production `web/GlassTabBar.tsx`, preview in playground
 playground (no production component yet)
 **Playground:** Components → 标签栏
 
@@ -111,7 +111,8 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `glass-native` for the bar, `keep-system` for the items.
+**Decision (frozen).** A `dew` glass bar, floating or edge-to-edge; each item stays legible above
+the lens. Apple supplies the 3–5 tab model, visibility and `aria-current` behaviour.
 
 ```tsx
 <GlassTabBar

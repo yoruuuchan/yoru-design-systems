@@ -21,8 +21,9 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 | File | Purpose |
 |---|---|
 | `optics.ts` | Authoritative optical presets (`dew`, `prism`, `veil`) mapped to `bilalgursen/liquid-glass` & `liquidGL`, plus Apple-crisp spring constants (`380 / 28 / 0.85`). |
-| `glass-controls.ts` | Shared control tokens (system green/blue, neutral greys, light + dark), the named springs, and the transient-glass surface every control uses while pressed. |
-| `GlassSwitch.tsx` | iOS switch (51×31 md): solid track at rest, the whole control turns to a glass lens while pressed. A real checkbox underneath. |
+| `glass-surfaces.ts` | Canonical `dew`/`prism`/`veil` surfaces ported from `tokens/glass.css`: zero blur, saturation/contrast lift, chromatic rim, specular knob, inner state tints. |
+| `glass-controls.ts` | GLASS control tokens (optical accents, rim recipes, nocturne + daylight), the named springs, and the lens surface every control sits on. |
+| `GlassSwitch.tsx` | Switch (51×31 md): a `dew` glass track with an inner state tint and a `prism` knob. A real checkbox underneath. |
 | `GlassSlider.tsx` | Slider on a native range input: solid track at rest, track and thumb turn to glass while dragging. Keyboard and forms work natively. |
 | `GlassSegmented.tsx` | Segmented control on a solid track; touching lifts the selection pill into a glass lens that follows the finger and snaps on release. |
 | `GlassTabBar.tsx` | Tab bar in two Apple-real forms: the iOS 26 floating glass capsule and the classic edge-to-edge bar. Tab items stay system. |
@@ -39,16 +40,13 @@ For vanilla HTML / non-React pages (such as static personal worlds), use `../ass
 
 All interactive components claim a 44 pt target even when the visible pill is smaller: the button keeps a 36 pt pill inside a 44 pt button, the range input is 44 pt tall around the 28 pt track, menu rows are 44 pt, and the tab items are 44 pt in both variants.
 
-## Controls: the pressed-glass rule
+## Controls: the lens rule
 
-Every control in this folder is solid at rest and becomes glass **only while it is being touched**.
-That is the HIG Materials exception ("the element takes on a Liquid Glass appearance… when a person
-activates it") expressed in CSS: one composited layer, no WebGL, so a settings list with ten switches
-costs ten small layers instead of ten canvases. `glass="never"` opts a control out, and
-`glassScope="thumb"` narrows the transient glass from the whole control to the moving part only.
+Every control is a glass lens. `dew` and `prism` are zero-blur optical glass, so the material is the
+rim, the saturation lift and the specular highlight — never a frosted `blur()`. State is painted as an
+inner tint layer inside the lens (mint for on, accent for value, accent tint for selection), which
+keeps the state readable while the lens stays clear. `veil` is reserved for dense text.
 
-The preview lives in the glass-lab playground (`Experiments/glass-lab/web`, Components → 产品件预览).
-It imports these files directly through the `@glass-ds` alias, so the preview can never drift from
-the source. That alias resolves bare imports from a `node_modules` junction inside this folder
-(created by the lab, gitignored); a copy-paste consumer provides React, Motion and Tailwind in
-their own project instead.
+Apple supplies the behaviour: press, drag, snap, spring, 44 pt hit targets, keyboard and
+screen-reader semantics. It does not supply the material.
+

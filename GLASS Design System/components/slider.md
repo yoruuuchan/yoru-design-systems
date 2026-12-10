@@ -1,6 +1,6 @@
 # Slider
 
-**Verdict:** `keep-system` · **Status:** dossier frozen, experiment live in the glass-lab playground
+**Verdict:** `dew` groove + `prism` thumb · **Status:** production `web/GlassSlider.tsx`, preview in playground
 **Playground:** Components → 滑杆
 
 ## 1. Apple HIG
@@ -102,8 +102,8 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `keep-system` at rest: opaque track, tinted fill, 28 pt thumb; the track and
-thumb become glass while the finger is down.
+**Decision (frozen).** A `dew` glass groove with an accent-filled rail and a `prism` thumb. The value
+is read from the fill inside the lens; Apple supplies drag, velocity and keyboard steps.
 
 ```tsx
 <GlassSlider

@@ -1,6 +1,6 @@
 # Menu
 
-**Verdict:** `glass-container` · **Status:** production `web/GlassMenu.tsx`, preview in playground
+**Verdict:** `veil` lens panel · **Status:** production `web/GlassMenu.tsx`, preview in playground
 **Playground:** Components → 第二批预览 → 菜单
 
 ## 1. Apple HIG

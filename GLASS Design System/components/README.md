@@ -16,38 +16,38 @@ Every dossier has the same eight sections, in this order:
 | **Our Experiment** | What was tried in the glass-lab playground and what it proved |
 | **Our Component** | The API, the files, and the decision that is now frozen |
 
-## The glass verdict
+## The glass treatment
 
-Not every Apple-like control should be glass. Every dossier must state one verdict, and
-the verdict must be defensible from Apple's own UI:
+Every dossier states its GLASS treatment — which lens the control is made of. That is a GLASS
+decision; Apple does not vote on it. What Apple supplies is the behaviour.
 
-| Verdict | Meaning | Typical example |
+| Treatment | Meaning | Typical example |
 |---|---|---|
-| `keep-system` | The control stays solid; glass belongs to its container at most | Switch, Slider |
-| `glass-container` | Glass is the surface, the control inside is unchanged | Bottom sheet, toolbar, card, segmented control on a bar |
-| `glass-native` | The control surface itself may be glass, because Apple ships it that way | iOS 26 tab bar |
+| `dew` lens | Everyday clear optical glass, zero blur | Switch track, slider groove, button pill, search field |
+| `prism` lens | High-refraction crystal, zero tint | Thumb, selection pill, hero focal lens |
+| `veil` guardrail | 4 px dense-text tier | Bottom sheet, menu panel, dense form |
 
-`Apple-like` does **not** mean "every control becomes glass". The default answer is
-`keep-system`; the burden of proof is on the glass.
+`Apple-like` means the interaction feels like a platform control. It does **not** describe the
+material. The material is always a GLASS tier.
 
 ## First batch
 
 | Component | Verdict | Status |
 |---|---|---|
-| [Switch](switch.md) | `keep-system` + pressed glass | production `web/GlassSwitch.tsx`, preview in playground |
-| [Segmented control](segmented-control.md) | `glass-container` | production `web/GlassSegmented.tsx`, preview in playground |
-| [Slider](slider.md) | `keep-system` + pressed glass | production `web/GlassSlider.tsx`, preview in playground |
-| [Bottom sheet](bottom-sheet.md) | `glass-container` | production `web/GlassSheet.tsx` |
-| [Tab bar](tab-bar.md) | `glass-native` | production `web/GlassTabBar.tsx`, preview in playground |
-| [Toolbar](toolbar.md) | `glass-container` | production `web/GlassToolbar.tsx`, preview in playground |
-| [Search](search.md) | `glass-container` | production `web/GlassSearchField.tsx`, preview in playground |
-| [Button](button.md) | `keep-system` | production `web/GlassButton.tsx`, preview in playground |
-| [Menu](menu.md) | `glass-container` | production `web/GlassMenu.tsx`, preview in playground |
+| [Switch](switch.md) | `dew` track + `prism` knob | production `web/GlassSwitch.tsx`, preview in playground |
+| [Segmented control](segmented-control.md) | `dew` track + `prism` pill | production `web/GlassSegmented.tsx`, preview in playground |
+| [Slider](slider.md) | `dew` groove + `prism` thumb | production `web/GlassSlider.tsx`, preview in playground |
+| [Bottom sheet](bottom-sheet.md) | `veil` guardrail | production `web/GlassSheet.tsx` |
+| [Tab bar](tab-bar.md) | `dew` lens bar | production `web/GlassTabBar.tsx`, preview in playground |
+| [Toolbar](toolbar.md) | `dew` lens bar | production `web/GlassToolbar.tsx`, preview in playground |
+| [Search](search.md) | `dew` lens field | production `web/GlassSearchField.tsx`, preview in playground |
+| [Button](button.md) | `dew` lens pill | production `web/GlassButton.tsx`, preview in playground |
+| [Menu](menu.md) | `veil` lens panel | production `web/GlassMenu.tsx`, preview in playground |
 
-The first batch of controls (2026-12-09) shares one rule: **solid at rest, glass while pressed**.
-The second batch follows the container rule: **toolbar, search and menu get glass on the surface,
-never on the control; a button is never glass**. Both previews run in the glass-lab playground
-(Components → 产品件预览 / 第二批预览), importing the production files directly.
+Every control is a glass lens. The state is painted as an inner tint layer inside the lens, and
+Apple supplies the interaction: press, drag, snap, spring, hit targets and accessibility. Both
+previews run in the glass-lab playground (Components → 产品件预览 / 第二批预览), importing the
+production files directly.
 
 The verdict taxonomy and the worked examples live in
 [`guidance/glass-vs-system.md`](../guidance/glass-vs-system.md).

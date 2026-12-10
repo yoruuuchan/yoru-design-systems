@@ -2,10 +2,13 @@ import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import type { Transition } from 'motion/react'
 
+import { glassSurface, GLASS_PALETTE, specularKnob, type GlassTheme } from './glass-surfaces'
 import { GLASS_SPRING, GLASS_TAP_SPRING } from './optics'
 
 /** Controls read ink and state colour from the surface they sit on. */
 export type GlassTone = 'light' | 'dark'
+
+const themeOf = (tone: GlassTone): GlassTheme => (tone === 'light' ? 'daylight' : 'nocturne')
 
 export interface ControlTokens {
   ink: string
@@ -21,28 +24,32 @@ export interface ControlTokens {
   pill: string
 }
 
+/**
+ * Control tokens are the GLASS palette, not the platform palette. Glass owns colour; the optical
+ * accents (`--accent-primary`, `--state-ok`, `--state-danger`) carry the states.
+ */
 export const CONTROL_TOKENS: Record<GlassTone, ControlTokens> = {
   light: {
-    ink: '#0B1220',
-    secondary: '#6B7280',
-    tint: '#007AFF',
-    danger: '#FF3B30',
-    trackOff: '#E9E9EA',
-    trackOn: '#34C759',
-    separator: 'rgba(60, 60, 67, 0.18)',
-    surface: '#FFFFFF',
-    pill: '#FFFFFF',
+    ink: GLASS_PALETTE.daylight.ink1,
+    secondary: GLASS_PALETTE.daylight.ink3,
+    tint: GLASS_PALETTE.daylight.accent,
+    danger: GLASS_PALETTE.daylight.danger,
+    trackOff: 'rgba(255, 255, 255, 0.18)',
+    trackOn: GLASS_PALETTE.daylight.ok,
+    separator: GLASS_PALETTE.daylight.hairline,
+    surface: GLASS_PALETTE.daylight.elevated,
+    pill: 'rgba(255, 255, 255, 0.64)',
   },
   dark: {
-    ink: '#F2F2F7',
-    secondary: '#9BA1AA',
-    tint: '#0A84FF',
-    danger: '#FF453A',
-    trackOff: '#39393D',
-    trackOn: '#30D158',
-    separator: 'rgba(255, 255, 255, 0.14)',
-    surface: '#1C1C1E',
-    pill: '#636366',
+    ink: GLASS_PALETTE.nocturne.ink1,
+    secondary: GLASS_PALETTE.nocturne.ink3,
+    tint: GLASS_PALETTE.nocturne.accent,
+    danger: GLASS_PALETTE.nocturne.danger,
+    trackOff: 'rgba(10, 15, 30, 0.10)',
+    trackOn: GLASS_PALETTE.nocturne.ok,
+    separator: GLASS_PALETTE.nocturne.hairline,
+    surface: GLASS_PALETTE.nocturne.elevated,
+    pill: 'rgba(248, 250, 252, 0.22)',
   },
 }
 
@@ -78,49 +85,21 @@ export function useSyncedState<T>(value: T, onChange?: (next: T) => void) {
 }
 
 /**
- * The transient glass state. While a control is pressed it stops being a solid system control and
- * becomes a glass lens: translucent track, brighter rim, blurred backdrop. Releasing returns it to
- * the solid system appearance.
+ * The track surface is a GLASS lens, always. `dew` is zero-blur optical glass: the rim and the
+ * saturation lift carry the material, not a frosted backdrop.
  *
- * This is the HIG Materials exception ("the element takes on a Liquid Glass appearance… when a
- * person activates it") expressed in CSS, so it costs one composited layer and works with any
- * number of controls on screen.
+ * `lens` is kept for call-site compatibility; the material does not switch off at rest.
  */
-export function glassTrack(tone: GlassTone, active: boolean): CSSProperties {
-  if (!active) return { boxSizing: 'border-box', transition: 'background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms' }
-  const light = tone === 'light'
+export function glassTrack(tone: GlassTone, _lens = false): CSSProperties {
   return {
-    boxSizing: 'border-box',
-    background: light ? 'rgba(255, 255, 255, 0.34)' : 'rgba(120, 130, 150, 0.22)',
-    backdropFilter: 'blur(10px) saturate(170%)',
-    WebkitBackdropFilter: 'blur(10px) saturate(170%)',
-    border: `1px solid ${light ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.5)'}`,
-    boxShadow: light
-      ? 'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 2px rgba(15,23,42,0.12), 0 6px 18px rgba(15,23,42,0.16)'
-      : 'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 2px rgba(0,0,0,0.35), 0 8px 22px rgba(0,0,0,0.35)',
+    ...glassSurface('dew', themeOf(tone)),
     transition: 'background-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 180ms',
   }
 }
 
-/** The moving part of a control: solid white at rest, a clear lens with a rim while touched. */
-export function glassThumb(tone: GlassTone, active: boolean): CSSProperties {
-  if (!active) {
-    return {
-      boxSizing: 'border-box',
-      background: '#FFFFFF',
-      boxShadow: '0 3px 8px rgba(0,0,0,0.18), 0 1px 1px rgba(0,0,0,0.16)',
-    }
-  }
-  const light = tone === 'light'
-  return {
-    boxSizing: 'border-box',
-    background: light ? 'rgba(255, 255, 255, 0.72)' : 'rgba(240, 246, 255, 0.56)',
-    backdropFilter: 'blur(8px) saturate(190%) brightness(1.08)',
-    WebkitBackdropFilter: 'blur(8px) saturate(190%) brightness(1.08)',
-    border: `1px solid ${light ? 'rgba(255, 255, 255, 0.95)' : 'rgba(255, 255, 255, 0.72)'}`,
-    boxShadow:
-      'inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -1px 2px rgba(0,0,0,0.18), 0 6px 16px rgba(0,0,0,0.28)',
-  }
+/** The moving part of a control: a specular lens with a bright rim and an inner highlight. */
+export function glassThumb(tone: GlassTone, _lens = false): CSSProperties {
+  return specularKnob(themeOf(tone))
 }
 
 export function focusRing(tone: GlassTone, visible: boolean): CSSProperties {

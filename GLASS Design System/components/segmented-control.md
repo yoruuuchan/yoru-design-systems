@@ -1,6 +1,6 @@
 # Segmented control
 
-**Verdict:** `glass-container` · **Status:** dossier frozen, experiment live in the glass-lab playground
+**Verdict:** `dew` track + `prism` pill · **Status:** production `web/GlassSegmented.tsx`, preview in playground
 **Playground:** Components → 分段控件
 
 ## 1. Apple HIG
@@ -53,7 +53,7 @@ title; that placement is where the glass comes from on iOS 26+.
 
 ## 4. Material
 
-GLASS tier: the container's tier. The control itself stays solid.
+GLASS tier: `dew` on the track, `prism` on the travelling pill.
 
 - Apple's Material rule is that Liquid Glass is a functional layer for controls and navigation.
   A segmented control on a glass toolbar is therefore glass **by container**, not by itself.
@@ -107,8 +107,8 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `glass-container`: the segmented control keeps a solid track; only the
-selection pill lifts into glass while the control is touched.
+**Decision (frozen).** A `dew` glass track with a travelling `prism` pill; labels ride above the
+lens. Apple supplies the selection model, arrow keys and snap.
 
 ```tsx
 <GlassSegmented

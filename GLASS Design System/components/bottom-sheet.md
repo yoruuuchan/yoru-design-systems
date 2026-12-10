@@ -1,6 +1,6 @@
 # Bottom sheet
 
-**Verdict:** `glass-container` · **Status:** dossier frozen; existing `web/GlassSheet.tsx` already
+**Verdict:** `veil` guardrail · **Status:** production `web/GlassSheet.tsx`, preview in playground
 follows it; experiment live in the glass-lab playground
 **Playground:** Components → 底部弹出层
 
@@ -109,7 +109,8 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** `glass-container` with the `veil` tier by default.
+**Decision (frozen).** `veil`: the canonical 4 px dense-text tier, with a grabber and detents. Apple
+supplies detents, drag-to-dismiss and focus return.
 
 ```tsx
 <GlassSheet

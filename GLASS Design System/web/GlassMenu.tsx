@@ -1,6 +1,7 @@
 ﻿import React, { useEffect, useRef, useState } from 'react'
 
 import { CONTROL_TOKENS, type GlassTone, useReducedMotion } from './glass-controls'
+import { glassSurface } from './glass-surfaces'
 import { SizedIcon } from './glass-icons'
 
 export interface GlassMenuItem {
@@ -53,6 +54,7 @@ export function GlassMenu({
 }: GlassMenuProps) {
   const tokens = CONTROL_TOKENS[tone]
   const light = tone === 'light'
+  const theme = light ? 'daylight' : 'nocturne'
   const reduce = useReducedMotion()
   const wrapRef = useRef<HTMLDivElement>(null)
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
@@ -130,13 +132,7 @@ export function GlassMenu({
           maxWidth: 300,
           padding: 6,
           borderRadius: 14,
-          background: light ? 'rgba(255, 255, 255, 0.8)' : 'rgba(32, 34, 40, 0.68)',
-          backdropFilter: 'blur(24px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-          border: `1px solid ${light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)'}`,
-          boxShadow: light
-            ? 'inset 0 1px 0 rgba(255,255,255,0.9), 0 18px 40px rgba(15,23,42,0.24)'
-            : 'inset 0 1px 0 rgba(255,255,255,0.14), 0 18px 40px rgba(0,0,0,0.5)',
+          ...glassSurface('veil', theme),
           opacity: open ? 1 : 0,
           transform: open || reduce ? 'scale(1)' : 'scale(0.96)',
           transformOrigin: placement === 'bottom-start' ? 'top left' : 'top right',

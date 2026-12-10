@@ -1,6 +1,6 @@
 # Toolbar
 
-**Verdict:** `glass-container` · **Status:** production `web/GlassToolbar.tsx`, preview in playground
+**Verdict:** `dew` lens bar · **Status:** production `web/GlassToolbar.tsx`, preview in playground
 **Playground:** Components → 第二批预览
 
 ## 1. Apple HIG

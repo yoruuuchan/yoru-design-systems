@@ -1,6 +1,6 @@
 # Switch
 
-**Verdict:** `keep-system` · **Status:** dossier frozen, experiment live in the glass-lab playground
+**Verdict:** `dew` track + `prism` knob · **Status:** production `web/GlassSwitch.tsx`, preview in playground
 **Playground:** Components → 开关 (`Experiments/glass-lab/web`)
 
 Apple calls this a **toggle**; iOS draws it as a **switch**. We use "switch" for the control
@@ -133,8 +133,9 @@ What the experiment proved:
 
 ## 8. Our component
 
-**Decision (frozen).** Ship the solid system switch; while the control is touched, the whole
-element becomes a glass lens and returns to solid on release.
+**Decision (frozen).** The switch is a `dew` lens: a zero-blur glass track with an inner state tint
+(mint when on) and a `prism` specular knob. Pressing adds a specular lift; Apple supplies the drag,
+spring and 44 pt target behaviour on top.
 
 ```tsx
 <GlassSwitch
@@ -155,7 +156,7 @@ element becomes a glass lens and returns to solid on release.
   target is 51 × 44 pt even when no row padding is supplied.
 - Glass policy: the track, the fill and the thumb all become glass while pressed. This follows the
   HIG wording ("the element takes on a Liquid Glass appearance") rather than the narrower
-  thumb-only reading. Out of the box the resting control never has glass. `glassScope="thumb"`
+  thumb-only reading. The resting control is a `dew` lens too; `glassScope="thumb"`
   keeps the track solid and turns only the thumb into a lens, for teams that want the quieter read.
 - The scope is a taste decision, not a correctness one: the preview in the glass-lab shows both
   side by side so it can be judged by hand.

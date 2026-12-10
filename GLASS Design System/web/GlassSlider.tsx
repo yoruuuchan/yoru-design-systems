@@ -126,10 +126,9 @@ export function GlassSlider({
             width: `calc((100% - ${THUMB}px) * ${ratio} + ${THUMB / 2}px)`,
             height: 4,
             borderRadius: 2,
-            background: glassOnTrack
-              ? `color-mix(in srgb, ${tokens.tint} 60%, transparent)`
-              : tokens.tint,
-            transition: reduce || glassOnTrack ? 'none' : 'background-color 180ms',
+            background: tokens.tint,
+            boxShadow: `0 0 14px ${tokens.tint}66`,
+            transition: reduce ? 'none' : 'background-color 180ms',
           }}
         />
         <span

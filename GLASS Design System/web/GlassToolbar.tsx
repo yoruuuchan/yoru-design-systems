@@ -1,6 +1,7 @@
 import React from 'react'
 
 import { CONTROL_TOKENS, focusRing, type GlassTone, useReducedMotion } from './glass-controls'
+import { glassSurface, stateTint } from './glass-surfaces'
 import { SizedIcon } from './glass-icons'
 
 export type GlassToolbarButtonVariant = 'plain' | 'prominent' | 'destructive'
@@ -28,16 +29,17 @@ export function GlassToolbarButton({
   ...rest
 }: GlassToolbarButtonProps) {
   const tokens = CONTROL_TOKENS[tone]
+  const theme = tone === 'light' ? 'daylight' : 'nocturne'
   const reduce = useReducedMotion()
   const [focused, setFocused] = React.useState(false)
   const [pressed, setPressed] = React.useState(false)
 
   const palette =
     variant === 'prominent'
-      ? { background: tokens.tint, color: '#FFFFFF' }
+      ? { background: stateTint('accent', theme), color: tokens.ink, surface: glassSurface('dew', theme) }
       : variant === 'destructive'
-        ? { background: 'transparent', color: tokens.danger }
-        : { background: 'transparent', color: tokens.tint }
+        ? { background: 'transparent', color: tokens.danger, surface: {} }
+        : { background: 'transparent', color: tokens.tint, surface: {} }
 
   return (
     <button
@@ -77,6 +79,7 @@ export function GlassToolbarButton({
           height: 36,
           padding: children ? '0 12px' : 0,
           borderRadius: 999,
+          ...palette.surface,
           background: palette.background,
           color: palette.color,
           fontSize: 15,
@@ -130,17 +133,15 @@ export function GlassToolbar({
 }: GlassToolbarProps) {
   const tokens = CONTROL_TOKENS[tone]
   const light = tone === 'light'
+  const theme = light ? 'daylight' : 'nocturne'
 
   const surface: React.CSSProperties =
     variant === 'glass'
       ? {
-          background: light ? 'rgba(255, 255, 255, 0.72)' : 'rgba(22, 24, 30, 0.5)',
-          backdropFilter: 'blur(24px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-          borderBottom: `1px solid ${light ? 'rgba(60, 60, 67, 0.16)' : 'rgba(255,255,255,0.12)'}`,
-          boxShadow: light
-            ? 'inset 0 1px 0 rgba(255,255,255,0.85)'
-            : 'inset 0 1px 0 rgba(255,255,255,0.1)',
+          ...glassSurface('dew', theme),
+          border: 'none',
+          borderBottom: `1px solid ${tokens.separator}`,
+          borderRadius: 0,
         }
       : {
           background: light ? 'rgba(249, 249, 249, 0.96)' : 'rgba(22, 22, 24, 0.96)',

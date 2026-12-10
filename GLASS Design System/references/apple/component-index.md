@@ -5,26 +5,24 @@ the live experiment lives. The verdict is the shortest possible answer to "shoul
 
 | Component | Apple HIG | Apple kit artefact | Verdict | Dossier | Playground |
 |---|---|---|---|---|---|
-| Switch | [Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles) | iOS 27 kit · Switch (solid track, 51×31 pt calibrated) | `keep-system` | [switch.md](../../components/switch.md) | Components → 开关 |
-| Segmented control | [Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) | iOS 27 kit · Segmented control (pill; lives on bars) | `glass-container` | [segmented-control.md](../../components/segmented-control.md) | Components → 分段控件 |
-| Slider | [Sliders](https://developer.apple.com/design/human-interface-guidelines/sliders) | iOS 27 kit · Slider (thin track, round thumb) | `keep-system` | [slider.md](../../components/slider.md) | Components → 滑杆 |
-| Bottom sheet | [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) | iOS 27 kit · Sheet, grabber, medium/large detents | `glass-container` | [bottom-sheet.md](../../components/bottom-sheet.md) | Components → 底部弹出层 |
-| Tab bar | [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | iOS 27 kit · Tab bar on Liquid Glass, labels required | `glass-native` | [tab-bar.md](../../components/tab-bar.md) | Components → 标签栏 |
-| Toolbar | [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) | iOS 27 kit · Toolbar, prominent trailing item | `glass-container` | [toolbar.md](../../components/toolbar.md) | Components → 第二批预览 |
-| Search | [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) | iOS 27 kit · Search field, three iOS entry points | `glass-container` | [search.md](../../components/search.md) | Components → 第二批预览 |
-| Button | [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) | iOS 27 kit · Filled / tinted / plain, four roles | `keep-system` | [button.md](../../components/button.md) | Components → 第二批预览 |
-| Menu | [Menus](https://developer.apple.com/design/human-interface-guidelines/menus) | iOS 27 kit · Small / medium / large menu layouts | `glass-container` | [menu.md](../../components/menu.md) | Components → 第二批预览 |
+| Switch | [Toggles](https://developer.apple.com/design/human-interface-guidelines/toggles) | iOS 27 kit · Switch (51×31 pt calibrated; GLASS makes it a dew lens) | `dew` lens | [switch.md](../../components/switch.md) | Components → 开关 |
+| Segmented control | [Segmented controls](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) | iOS 27 kit · Segmented control (pill; lives on bars) | `dew`/`veil` lens | [segmented-control.md](../../components/segmented-control.md) | Components → 分段控件 |
+| Slider | [Sliders](https://developer.apple.com/design/human-interface-guidelines/sliders) | iOS 27 kit · Slider (thin track, round thumb) | `dew` lens | [slider.md](../../components/slider.md) | Components → 滑杆 |
+| Bottom sheet | [Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets) | iOS 27 kit · Sheet, grabber, medium/large detents | `dew`/`veil` lens | [bottom-sheet.md](../../components/bottom-sheet.md) | Components → 底部弹出层 |
+| Tab bar | [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars) | iOS 27 kit · Tab bar on Liquid Glass, labels required | `dew` lens bar | [tab-bar.md](../../components/tab-bar.md) | Components → 标签栏 |
+| Toolbar | [Toolbars](https://developer.apple.com/design/human-interface-guidelines/toolbars) | iOS 27 kit · Toolbar, prominent trailing item | `dew`/`veil` lens | [toolbar.md](../../components/toolbar.md) | Components → 第二批预览 |
+| Search | [Search fields](https://developer.apple.com/design/human-interface-guidelines/search-fields) | iOS 27 kit · Search field, three iOS entry points | `dew`/`veil` lens | [search.md](../../components/search.md) | Components → 第二批预览 |
+| Button | [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons) | iOS 27 kit · Filled / tinted / plain, four roles | `dew` lens | [button.md](../../components/button.md) | Components → 第二批预览 |
+| Menu | [Menus](https://developer.apple.com/design/human-interface-guidelines/menus) | iOS 27 kit · Small / medium / large menu layouts | `dew`/`veil` lens | [menu.md](../../components/menu.md) | Components → 第二批预览 |
 
-## Why the verdicts differ
+## Materials used in this index
 
-- `keep-system` — the control's job is to express a value or a state at a glance. Glass makes
-  the state depend on the background, which is the one thing it must not do. Apple's own
-  Material exception lets the *activated* element take glass; the resting element stays solid.
-- `glass-container` — glass is the surface the control sits on (sheet, toolbar, card). The
-  control itself keeps its system appearance. This is Apple's dominant use of Liquid Glass.
-- `glass-native` — Apple ships the control surface as glass: the iOS 26+ tab bar is the clearest
-  case, with tab items resting "on a Liquid Glass background that allows content beneath to peek
-  through".
+- `dew` lens — everyday clear optical glass, zero blur. The default material for a control.
+- `prism` lens — crystal lens for the moving part (thumb, selection pill).
+- `veil` guardrail — the 4 px dense-text tier for sheets, menus and dense forms.
+
+Apple's interaction rules (44 pt targets, drag, snap, keyboard) still apply on top of the material.
+GLASS owns the material; Apple supplies only the behaviour.
 
 ## Adding the next batch
 

@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 import { CONTROL_TOKENS, type GlassTone, useReducedMotion } from './glass-controls'
+import { glassSurface } from './glass-surfaces'
 import { SizedIcon } from './glass-icons'
 
 export interface GlassTabItem {
@@ -46,17 +47,12 @@ export function GlassTabBar({
   const reduce = useReducedMotion()
   const [pressed, setPressed] = useState<string | null>(null)
   const light = tone === 'light'
+  const theme = light ? 'daylight' : 'nocturne'
 
   const glassBar: React.CSSProperties =
     variant === 'floating'
       ? {
-          background: light ? 'rgba(255, 255, 255, 0.62)' : 'rgba(28, 28, 30, 0.55)',
-          backdropFilter: 'blur(22px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
-          border: `1px solid ${light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.16)'}`,
-          boxShadow: light
-            ? 'inset 0 1px 0 rgba(255,255,255,0.9), 0 14px 34px rgba(15,23,42,0.22)'
-            : 'inset 0 1px 0 rgba(255,255,255,0.16), 0 14px 34px rgba(0,0,0,0.42)',
+          ...glassSurface('dew', theme),
           borderRadius: 999,
           padding: 6,
           gap: 2,

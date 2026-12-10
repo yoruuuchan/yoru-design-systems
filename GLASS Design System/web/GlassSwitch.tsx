@@ -162,7 +162,7 @@ export function GlassSwitch({
               inset: 0,
               borderRadius: height / 2,
               background: tokens.trackOn,
-              opacity: on ? (glassOnTrack ? 0.16 : 1) : 0,
+              opacity: on ? (tone === 'dark' ? 0.3 : 0.34) : 0,
               transition: 'opacity 180ms cubic-bezier(0.2, 0.8, 0.2, 1)',
             }}
           />

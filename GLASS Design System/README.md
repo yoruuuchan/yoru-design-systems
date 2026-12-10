@@ -83,8 +83,8 @@ GLASS pairs optical clarity with **Apple-crisp, physically interruptible motion*
 
 ## 5. Apple Rules & System Components
 
-Material answers "what should glass look like". This layer answers "what would Apple use here,
-how should it be laid out, and how should it move".
+Material answers "what should glass look like" — and that answer belongs to GLASS. This layer is
+the **behaviour reference**: what would Apple do here, how should it be laid out, how should it move.
 
 The reference chain is fixed:
 
@@ -92,6 +92,9 @@ The reference chain is fixed:
 Apple HIG → Apple Design Resources → real Apple apps → open-source implementations
          → glass-lab experiment → our component / pattern
 ```
+
+It feeds behaviour only. The material, the tier, the refraction and the visual hierarchy stay with
+`tokens/` and `guidance/glass-vs-system.md`.
 
 - [`references/apple/hig.md`](references/apple/hig.md) — what the HIG actually says about toggles,
   segmented controls, sliders, sheets, tab bars, toolbars, search and menus, with the two rules
@@ -123,14 +126,17 @@ All of them share one named spring set (`press`, `release`, `glow`, `morph`, `la
 `snap`, `toggle`) so a switch, a tab and a sheet feel like the same material. The cross-platform
 default stays `380 / 28 / 0.85`.
 
-## 7. Glass vs System Controls
+## 7. GLASS Material, Apple Behaviour
 
-The default answer to "should this control be glass?" is **no**. Glass has exactly three legal
-positions: a container surface, a transient element while held, and the few bars Apple itself
-ships as glass. A resting switch, slider track or segmented track is never one of them.
+GLASS owns the material. Apple is a reference for interaction, motion, gesture and state feedback —
+not a visual judge.
 
-[`guidance/glass-vs-system.md`](guidance/glass-vs-system.md) contains the decision procedure, the
-per-component verdict table, and worked good/bad examples.
+Glass is the default material of this system. Controls may be glass; the state is painted as an
+inner tinted layer inside the lens so the lens can stay clear without the state depending on the
+background. `dew`/`prism` are always zero-blur optical glass; `veil` is reserved for dense text.
+
+[`guidance/glass-vs-system.md`](guidance/glass-vs-system.md) contains the authority boundary, the
+per-component treatment table, and the legibility rules.
 [`guidance/decisions.md`](guidance/decisions.md) is the short log of choices the product owner made,
 so the same question is not asked twice.
 
@@ -181,7 +187,7 @@ GLASS Design System/
 │   ├── morph.md
 │   └── press-feedback.md
 └── guidance/
-    ├── glass-vs-system.md      # Where glass belongs, where the control stays solid
+    ├── glass-vs-system.md      # GLASS owns material; Apple informs behaviour
     └── decisions.md            # Dated log of choices the product owner made
 ```
 

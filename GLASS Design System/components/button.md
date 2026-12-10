@@ -1,6 +1,6 @@
 # Button
 
-**Verdict:** `keep-system` · **Status:** production `web/GlassButton.tsx`, preview in playground
+**Verdict:** `dew` lens pill · **Status:** production `web/GlassButton.tsx`, preview in playground
 **Playground:** Components → 第二批预览 → 按钮
 
 ## 1. Apple HIG
@@ -49,7 +49,7 @@ Calibrated against the iOS 27 kit.
 
 ## 4. Material
 
-GLASS tier: **none**. A button is never glass in this system.
+GLASS tier: `dew` lens. The filled role is an accent-tinted lens, not a flat fill; the press squash is the GLASS press response.
 
 - Press feedback is the material expression: the GLASS squash (`scaleX 1.07 / scaleY 0.91`).
 - A glass button over a photo loses its role signal — you cannot tell filled from tinted when the

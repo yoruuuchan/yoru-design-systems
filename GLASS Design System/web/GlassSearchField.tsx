@@ -130,8 +130,13 @@ export function GlassSearchField({
             height: 36,
             boxSizing: 'border-box',
             borderRadius: 10,
-            border: `1px solid ${light ? 'rgba(60,60,67,0.16)' : 'rgba(255,255,255,0.08)'}`,
-            background: light ? 'rgba(255, 255, 255, 0.82)' : 'rgba(118, 118, 128, 0.24)',
+            border: `1px solid ${light ? 'rgba(255,255,255,0.56)' : 'rgba(255,255,255,0.24)'}`,
+            background: light ? 'rgba(255, 255, 255, 0.34)' : 'rgba(10, 15, 30, 0.16)',
+            backdropFilter: 'saturate(118%) contrast(1.06)',
+            WebkitBackdropFilter: 'saturate(118%) contrast(1.06)',
+            boxShadow: light
+              ? 'inset 0 1px 0 rgba(255,255,255,0.94), inset 0 -1px 0 rgba(15,23,42,0.10)'
+              : 'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(0,0,0,0.28)',
             color: tokens.ink,
             fontSize: 15,
             padding: `0 ${query ? 34 : 12}px 0 32px`,

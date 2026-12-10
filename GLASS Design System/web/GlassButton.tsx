@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 
 import { CONTROL_TOKENS, focusRing, focusedByKeyboard, type GlassTone, useReducedMotion } from './glass-controls'
+import { glassSurface, stateTint } from './glass-surfaces'
 import { SizedIcon } from './glass-icons'
 
 export type GlassButtonVariant = 'tinted' | 'filled' | 'plain' | 'destructive'
@@ -53,19 +54,13 @@ export function GlassButton({
   const [pressed, setPressed] = useState(false)
   const [focused, setFocused] = useState(false)
 
-  const palette: Record<GlassButtonVariant, { background: string; color: string; border: string }> = {
-    filled: { background: tokens.tint, color: '#FFFFFF', border: '1px solid transparent' },
-    tinted: {
-      background: tone === 'light' ? 'rgba(0, 122, 255, 0.12)' : 'rgba(10, 132, 255, 0.22)',
-      color: tokens.tint,
-      border: '1px solid transparent',
-    },
-    plain: { background: 'transparent', color: tokens.tint, border: '1px solid transparent' },
-    destructive: {
-      background: tone === 'light' ? 'rgba(255, 59, 48, 0.14)' : 'rgba(255, 69, 58, 0.2)',
-      color: tokens.danger,
-      border: '1px solid transparent',
-    },
+  const theme = tone === 'light' ? 'daylight' : 'nocturne'
+  const lens = glassSurface('dew', theme)
+  const palette: Record<GlassButtonVariant, { surface: React.CSSProperties; color: string }> = {
+    filled: { surface: { ...lens, background: stateTint('accent', theme) }, color: tokens.ink },
+    tinted: { surface: lens, color: tokens.tint },
+    plain: { surface: { background: 'transparent', border: '1px solid transparent' }, color: tokens.tint },
+    destructive: { surface: { ...lens, background: stateTint('danger', theme) }, color: tokens.danger },
   }
 
   return (
@@ -122,8 +117,7 @@ export function GlassButton({
           height: spec.height,
           padding: spec.padding,
           borderRadius: 999,
-          border: palette[variant].border,
-          background: palette[variant].background,
+          ...palette[variant].surface,
           color: palette[variant].color,
           fontSize: spec.font,
           fontWeight: 600,

@@ -1,6 +1,8 @@
 import React from 'react'
 import { Drawer } from 'vaul'
 
+import { glassSurface } from './glass-surfaces'
+
 export interface GlassSheetProps {
   trigger: React.ReactNode
   title: string
@@ -57,12 +59,10 @@ export function GlassSheet({
             padding: 20,
             borderTopLeftRadius: 30,
             borderTopRightRadius: 30,
-            background: 'rgba(10, 13, 22, 0.92)',
-            backdropFilter: 'blur(26px) saturate(150%)',
-            WebkitBackdropFilter: 'blur(26px) saturate(150%)',
-            borderTop: '1px solid rgba(255, 255, 255, 0.14)',
-            boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -24px 60px rgba(0, 0, 0, 0.5)',
-            color: '#F2F2F7',
+            ...glassSurface('veil', 'nocturne'),
+            borderLeft: 'none',
+            borderRight: 'none',
+            borderBottom: 'none',
           }}
         >
           <div

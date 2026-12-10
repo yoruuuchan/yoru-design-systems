@@ -7,6 +7,7 @@ import {
   clamp,
   focusRing,
   focusedByKeyboard,
+  glassThumb,
   glassTrack,
   reducedTransition,
   rubberBand,
@@ -194,7 +195,7 @@ export function GlassSegmented<T extends string = string>({
           height,
           padding: pad,
           borderRadius: radius,
-          background: tone === 'light' ? 'rgba(118, 118, 128, 0.14)' : 'rgba(118, 118, 128, 0.34)',
+          ...glassTrack(tone, true),
           touchAction: 'pan-y',
           userSelect: 'none',
           ...focusRing(tone, focused),
@@ -213,16 +214,7 @@ export function GlassSegmented<T extends string = string>({
               borderRadius: radius - pad,
               width: itemWidth - pad * 2,
               x,
-              background: glassActive ? undefined : tokens.pill,
-              ...(glassActive
-                ? {
-                    background: tone === 'light' ? 'rgba(255,255,255,0.62)' : 'rgba(240,246,255,0.28)',
-                    backdropFilter: 'blur(10px) saturate(180%)',
-                    WebkitBackdropFilter: 'blur(10px) saturate(180%)',
-                    border: '1px solid rgba(255,255,255,0.55)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.25)',
-                  }
-                : { boxShadow: '0 2px 6px rgba(0,0,0,0.18), 0 1px 1px rgba(0,0,0,0.08)' }),
+              ...glassThumb(tone, true),
               transition: 'background-color 160ms, border-color 160ms',
             }}
             animate={{ scaleX: dragging ? 1.06 : active ? 1.02 : 1 }}

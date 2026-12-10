@@ -1,6 +1,6 @@
 # Search
 
-**Verdict:** `glass-container` · **Status:** production `web/GlassSearchField.tsx`, preview in playground
+**Verdict:** `dew` lens field · **Status:** production `web/GlassSearchField.tsx`, preview in playground
 **Playground:** Components → 第二批预览 → 搜索
 
 ## 1. Apple HIG
@@ -45,7 +45,7 @@ Calibrated against the iOS 27 kit.
 
 ## 4. Material
 
-GLASS tier: none on the field; the container (`glass-container`) provides the surface.
+GLASS tier: `dew` lens on the field itself; switch to `veil` only when the field sits inside a dense form.
 
 - A translucent input destroys text legibility and cursor contrast. Apple never makes one glass.
 - If the field sits on a glass toolbar, the toolbar's tint must be strong enough for the neutral
@@ -70,7 +70,7 @@ Reduced motion: everything is already opacity-based; nothing changes.
 |---|---|---|---|
 | [9und30/glassy-liquid](https://github.com/9und30/glassy-liquid) | MIT | `src/components/search.ts` | Search field placed inside a glass toolbar, clear button behaviour |
 | [tweeedlex/react-magic-ui](https://github.com/tweeedlex/react-magic-ui) | MIT | `src/components/input/Input.tsx` | Controlled input contract and focus ring treatment |
-| [lemuayala/glass-ui](https://github.com/lemuayala/glass-ui) | MIT | `packages/core/src/variants.ts` (`glass-input`) | Field appearance as a preset, plus the reminders that the input stays solid |
+| [lemuayala/glass-ui](https://github.com/lemuayala/glass-ui) | MIT | `packages/core/src/variants.ts` (`glass-input`) | Field appearance as a preset, plus the reminder that the input is a lens, and `veil` is the fallback for dense forms |
 | [jaydickinson/free-gsap-effects](https://github.com/jaydickinson/free-gsap-effects) | MIT (snippets) | `typewriter-text/` | Search suggestion / empty-state motion, if you need it |
 
 ## 7. Our experiment
