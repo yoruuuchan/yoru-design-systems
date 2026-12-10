@@ -1,6 +1,6 @@
-﻿import React, { useId, useState } from 'react'
+﻿import React, { useId, useRef, useState } from 'react'
 
-import { CONTROL_TOKENS, focusRing, focusedByKeyboard, glassThumb, glassTrack, useSyncedState, type GlassTone, useReducedMotion } from './glass-controls'
+import { CONTROL_TOKENS, clamp, focusRing, focusedByKeyboard, glassThumb, glassTrack, useReducedMotion, useSyncedState, type GlassTone } from './glass-controls'
 
 export interface GlassSliderProps {
   value?: number
@@ -63,6 +63,37 @@ export function GlassSlider({
   const reduce = useReducedMotion()
   const glassActive = glass === 'pressed' && active
   const glassOnTrack = glassActive && glassScope === 'control'
+  const railRef = useRef<HTMLDivElement>(null)
+  const dragging = useRef(false)
+
+  /** Apple sliders jump to where you touch, then follow the finger. */
+  const valueAt = (clientX: number) => {
+    const el = railRef.current
+    if (!el) return current
+    const rect = el.getBoundingClientRect()
+    const ratio = clamp((clientX - rect.left) / rect.width, 0, 1)
+    return clamp(Math.round((min + ratio * (max - min)) / step) * step, min, max)
+  }
+
+  const startDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (disabled) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragging.current = true
+    setActive(true)
+    setCurrent(valueAt(event.clientX))
+  }
+
+  const moveDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return
+    setCurrent(valueAt(event.clientX))
+  }
+
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return
+    dragging.current = false
+    setActive(false)
+    onValueChangeEnd?.(valueAt(event.clientX))
+  }
 
   return (
     <div className={className} style={{ width: '100%', opacity: disabled ? 0.45 : 1, ...style }}>
@@ -97,11 +128,18 @@ export function GlassSlider({
       )}
 
       <div
+        ref={railRef}
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
         style={{
           position: 'relative',
           height: THUMB,
           display: 'flex',
           alignItems: 'center',
+          touchAction: 'none',
+          cursor: disabled ? 'not-allowed' : 'pointer',
           ...focusRing(tone, focused),
           borderRadius: THUMB,
         }}
@@ -166,17 +204,11 @@ export function GlassSlider({
             width: '100%',
             margin: 0,
             opacity: 0,
-            cursor: disabled ? 'not-allowed' : 'pointer',
+            pointerEvents: 'none',
             appearance: 'none',
             WebkitAppearance: 'none',
           }}
           onChange={(event) => setCurrent(Number(event.target.value))}
-          onPointerDown={() => setActive(true)}
-          onPointerUp={() => {
-            setActive(false)
-            onValueChangeEnd?.(current)
-          }}
-          onPointerCancel={() => setActive(false)}
           onKeyDown={() => setActive(true)}
           onKeyUp={() => {
             setActive(false)

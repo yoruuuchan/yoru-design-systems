@@ -120,6 +120,7 @@ is read from the fill inside the lens; Apple supplies drag, velocity and keyboar
 />
 ```
 
+- Touching anywhere on the groove sets the value, then the thumb follows the finger — Apple's slider behaviour, not a thumb-only drag. The native range stays underneath for keyboard and form semantics.
 - File: `web/GlassSlider.tsx`. Drag, keyboard, screen readers and forms are handled by a native
   `<input type="range">` sitting invisibly over the drawn surface; the visuals only follow its value.
 - Direction rule is structural: the fill starts at the leading edge, so minimum is always on the left.

@@ -58,9 +58,10 @@ export function GlassTabBar({
           gap: 2,
         }
       : {
-          background: light ? 'rgba(249, 249, 249, 0.94)' : 'rgba(22, 22, 24, 0.94)',
-          backdropFilter: 'blur(22px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
+          ...glassSurface('dew', theme),
+          borderLeft: 'none',
+          borderRight: 'none',
+          borderBottom: 'none',
           borderTop: `1px solid ${tokens.separator}`,
           width: '100%',
           paddingTop: 6,
