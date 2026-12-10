@@ -131,6 +131,8 @@ ships as glass. A resting switch, slider track or segmented track is never one o
 
 [`guidance/glass-vs-system.md`](guidance/glass-vs-system.md) contains the decision procedure, the
 per-component verdict table, and worked good/bad examples.
+[`guidance/decisions.md`](guidance/decisions.md) is the short log of choices the product owner made,
+so the same question is not asked twice.
 
 ## 8. Folder Map
 
@@ -179,7 +181,8 @@ GLASS Design System/
 │   ├── morph.md
 │   └── press-feedback.md
 └── guidance/
-    └── glass-vs-system.md      # Where glass belongs, where the control stays solid
+    ├── glass-vs-system.md      # Where glass belongs, where the control stays solid
+    └── decisions.md            # Dated log of choices the product owner made
 ```
 
 Live experiments live outside this repository, in the glass-lab playground
