@@ -21,6 +21,8 @@ export interface GlassMenuProps {
   onSelect: (id: string) => void
   placement?: 'bottom-start' | 'bottom-end'
   tone?: GlassTone
+  /** Move focus to the first item on open. Set false for a menu shown as a still. */
+  focusOnOpen?: boolean
   'aria-label'?: string
   className?: string
   style?: React.CSSProperties
@@ -44,6 +46,7 @@ export function GlassMenu({
   onSelect,
   placement = 'bottom-start',
   tone = 'dark',
+  focusOnOpen = true,
   'aria-label': ariaLabel = '菜单',
   className,
   style,
@@ -62,6 +65,10 @@ export function GlassMenu({
     if (!open) return
     const first = enabled[0] ?? 0
     setActive(first)
+    if (!focusOnOpen) {
+      setActive(-1)
+      return
+    }
     const frame = requestAnimationFrame(() => itemRefs.current[first]?.focus())
     return () => cancelAnimationFrame(frame)
   }, [open])
@@ -189,6 +196,7 @@ export function GlassMenu({
                 textAlign: 'left',
                 cursor: item.disabled ? 'not-allowed' : 'pointer',
                 opacity: item.disabled ? 0.38 : 1,
+                outline: 'none',
                 transition: 'background-color 120ms',
               }}
             >

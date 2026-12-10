@@ -107,6 +107,8 @@ Playground page: **Components → 第二批预览 → 菜单**.
 - File: `web/GlassMenu.tsx`. The trigger is cloned to add `aria-haspopup`, `aria-expanded` and the
   click handler; the panel is `role="menu"` with `menuitem` rows.
 - Keyboard and outside-click handling are built in; focus returns to the trigger on close.
+- `focusOnOpen` (default `true`) moves focus to the first item. Set it to `false` when the menu is
+  rendered as a still, for example in a gallery, so opening it cannot steal focus on page load.
 - The panel is glass, the rows are not; one level only — no submenus.
 - Caveat: the panel is absolutely positioned inside the trigger's wrapper. Inside an
   `overflow: hidden` container it will clip; a product that needs menus in scroll containers should
