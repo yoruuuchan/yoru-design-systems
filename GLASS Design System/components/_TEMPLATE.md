@@ -3,7 +3,7 @@
 Copy this file to `<component>.md` and keep the nine headings. Delete the instructions once the
 section is written — a dossier with "TBD" in it is not a dossier.
 
-**Verdict:** `keep-system` | `glass-container` | `glass-native` · **Status:** draft / frozen ·
+**Treatment:** `dew` lens | `prism` lens | `veil` guardrail · **Status:** draft / frozen ·
 **Playground:** the Components page name in the glass-lab
 
 ## 1. Apple HIG
