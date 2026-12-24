@@ -48,6 +48,20 @@ Every screenshot below is a real page from that system's folder, rendered as is.
 
 Give the folder to your agent as a skill, or point the agent at its `SKILL.md`. Either way, the agent should read `SKILL.md` first: it is the entry point and tells the agent what to read next.
 
+## Local previews
+
+From the folder of **one system**, run `python -m http.server 8000 --bind 127.0.0.1`. Open [the local directory](http://127.0.0.1:8000/) and choose a page under `ui_kits/` or `templates/`. For example, GLASS has `ui_kits/showcase/` and PAPER has `templates/photo-essay/PhotoEssay.dc.html`. Keep the folder structure intact so relative imports resolve. For YORU Content exports, follow [the publishing guide](<YORU Content Design System/README.md>).
+
+To check previews in a Git checkout, reuse YORU Content’s pinned Playwright. From the repository root, run the following commands. The first two install the test dependencies once.
+
+```sh
+npm ci --prefix "YORU Content Design System"
+node "YORU Content Design System/node_modules/playwright/cli.js" install --only-shell chromium
+node tools/check-previews.mjs
+```
+
+The check only serves tracked files to the browser and reports empty previews, script failures, broken images and external requests. It skips the original `uploads/` and the font studies in `explorations/`. Stage any new assets before running it.
+
 ## What's in each folder
 
 - `SKILL.md`: the entry point for agents. Always read it first.
@@ -56,7 +70,7 @@ Give the folder to your agent as a skill, or point the agent at its `SKILL.md`. 
 - Themes: systems with two themes scope the second one to `[data-theme="..."]` on `<html>` (Aozora `yozora`, GLASS `daylight`, PAPER `midnight`, KUNLUN `snowline`, core `nightpool`). The default theme never changes. Kits, slides and templates have a floating toggle driven by `?theme=<name>` and `localStorage`. Each theme's approved proposal is kept in that system's `proposals/`.
 - Specimen cards (`foundations/`, `guidelines/`, `cards/` or `preview/`): one small HTML page per visual building block.
 - `components/`: React primitives, each with `<Name>.jsx` and `<Name>.prompt.md`, plus `.d.ts` where present.
-- `_ds_manifest.json`, `_ds_bundle.js`, `_adherence.oxlintrc.json`: tooling for the Claude Design platform. You can ignore them anywhere else.
+- Keep `_ds_bundle.js` and `assets/vendor/` where present. Many previews load these directly. `_ds_manifest.json` and `_adherence.oxlintrc.json` support Claude Design tooling.
 
 ## License
 

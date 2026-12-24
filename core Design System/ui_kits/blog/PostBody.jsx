@@ -10,9 +10,9 @@ const BlogPostBody = ({ post }) => {
     }}>
       <div style={{ position:'relative', border:'1px solid var(--line)', background:'var(--abyss-950, var(--ink))' }}>
         <img
-          src={`https://picsum.photos/seed/${post.bannerSeed}/780/280`}
+          src={`../../assets/photos/${post.bannerSeed}.webp`}
           alt=""
-          style={{ width:'100%', display:'block',
+          style={{ width:'100%', display:'block', aspectRatio:'780/280', objectFit:'cover',
                    filter:'var(--filter-overexposed)' }}
         />
         <GrainOverlay opacity={0.22} />
@@ -59,9 +59,9 @@ const BlogPostBody = ({ post }) => {
           <figure key={i} style={{ margin:'18px 0' }}>
             <div style={{ position:'relative', border:'1px solid var(--line)', background:'var(--abyss-950, var(--ink))' }}>
               <img
-                src={`https://picsum.photos/seed/${b.seed}/720/360`}
+                src={`../../assets/photos/${b.seed}.webp`}
                 alt={b.alt || ''}
-                style={{ width:'100%', display:'block', filter:'var(--filter-overexposed)' }}
+                style={{ width:'100%', display:'block', aspectRatio:'2/1', objectFit:'cover', filter:'var(--filter-overexposed)' }}
               />
               <GrainOverlay opacity={0.22} />
             </div>

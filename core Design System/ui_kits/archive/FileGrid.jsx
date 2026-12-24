@@ -32,7 +32,7 @@ const ArchiveFileGrid = ({ activeCat, selectedId, onSelect }) => {
                 background:'var(--tile-300)',
               }}>
               <img
-                src={window.previewUrlFor(item, 200, 150)}
+                src={window.previewUrlFor(item)}
                 alt=""
                 style={{ width:'100%', height:'100%', objectFit:'cover',
                          filter:'var(--filter-overexposed)' }}

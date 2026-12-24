@@ -1,12 +1,16 @@
 <!-- @dsCard group="16:9 Frames" viewport="1180x780" name="Landscape kit 16:9" subtitle="Title · Data · Before/After · Relations — native 1920×1080 layouts with locked motion" -->
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>KIHON 16:9 frames</title><link rel="stylesheet" href="../../styles.css">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KIHON 16:9 frames</title><link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../shared/kit-motion.css">
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="../../_ds_bundle.js"></script>
 <style>
 body{margin:0;background:var(--bg);font-family:var(--font-core);color:var(--ink)}
+@media(max-width:680px){
+  .k-plate:has(.kit-btn){justify-content:center}
+  .k-plate:has(.kit-btn)>:not(button){display:none !important}
+}
 .kit-btn{cursor:pointer;border:none;background:none;padding:0;font:inherit}
 .kit-btn:hover>span{background:var(--grad-control)}
 </style></head><body><div id="root"></div>
@@ -28,7 +32,7 @@ function App(){
       <div data-screen-label={FRAMES()[i][0]} className="k-plate" style={{padding:'10px'}}>
         <Frame key={i+'-'+theme+'-'+k} theme={theme}/>
       </div>
-      <div className="k-plate" style={{display:'flex',alignItems:'center',gap:'12px',padding:'12px 16px','--u':.48}}>
+      <div className="k-plate" style={{display:'flex',alignItems:'center',flexWrap:'wrap',gap:'12px',padding:'12px 16px','--u':.48}}>
         {FRAMES().map((f,j)=>(
           <button key={f[0]} className="kit-btn" onClick={()=>setI(j)}><Chip state={i===j?'selected':'neutral'}>{f[0]}</Chip></button>
         ))}

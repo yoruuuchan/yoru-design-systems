@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"YORUContentDesignSystem_a0b73e","components":[{"name":"Callout","sourcePath":"components/blocks/Callout.jsx"},{"name":"CodeBlock","sourcePath":"components/blocks/CodeBlock.jsx"},{"name":"CompareTable","sourcePath":"components/blocks/CompareTable.jsx"},{"name":"MarginNote","sourcePath":"components/blocks/MarginNote.jsx"},{"name":"PromptBlock","sourcePath":"components/blocks/PromptBlock.jsx"},{"name":"Quote","sourcePath":"components/blocks/Quote.jsx"},{"name":"ReferenceList","sourcePath":"components/blocks/ReferenceList.jsx"},{"name":"StepList","sourcePath":"components/blocks/StepList.jsx"},{"name":"CoverOverprint","sourcePath":"components/covers/CoverOverprint.jsx"},{"name":"CoverType","sourcePath":"components/covers/CoverType.jsx"},{"name":"EndCard","sourcePath":"components/covers/EndCard.jsx"},{"name":"Diagram","sourcePath":"components/diagram/Diagram.jsx"},{"name":"DiagramAnnotation","sourcePath":"components/diagram/DiagramAnnotation.jsx"},{"name":"DiagramEdge","sourcePath":"components/diagram/DiagramEdge.jsx"},{"name":"DiagramGroup","sourcePath":"components/diagram/DiagramGroup.jsx"},{"name":"DiagramLegend","sourcePath":"components/diagram/DiagramLegend.jsx"},{"name":"DiagramNode","sourcePath":"components/diagram/DiagramNode.jsx"},{"name":"GEO","sourcePath":"components/diagram/diagramLayout.js"},{"name":"GEO_COMPACT","sourcePath":"components/diagram/diagramLayout.js"},{"name":"SectionMark","sourcePath":"components/labels/SectionMark.jsx"},{"name":"StatusLabel","sourcePath":"components/labels/StatusLabel.jsx"},{"name":"Tag","sourcePath":"components/labels/Tag.jsx"},{"name":"Figure","sourcePath":"components/media/Figure.jsx"},{"name":"MoonPhases","sourcePath":"components/page/Masthead.jsx"},{"name":"Masthead","sourcePath":"components/page/Masthead.jsx"},{"name":"Page","sourcePath":"components/page/Page.jsx"},{"name":"PageFooter","sourcePath":"components/page/PageFooter.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Body","sourcePath":"components/typography/Body.jsx"},{"name":"Caption","sourcePath":"components/typography/Caption.jsx"},{"name":"Emphasis","sourcePath":"components/typography/Emphasis.jsx"},{"name":"Heading","sourcePath":"components/typography/Heading.jsx"},{"name":"Lede","sourcePath":"components/typography/Lede.jsx"},{"name":"Marker","sourcePath":"components/typography/Marker.jsx"}],"sourceHashes":{"components/blocks/Callout.jsx":"877408a9fdba","components/blocks/CodeBlock.jsx":"991d7bf56873","components/blocks/CompareTable.jsx":"2bfaf2e80d0b","components/blocks/MarginNote.jsx":"575736dd653a","components/blocks/PromptBlock.jsx":"1de407871afc","components/blocks/Quote.jsx":"7fbbb149f327","components/blocks/ReferenceList.jsx":"516569a11060","components/blocks/StepList.jsx":"af5451503125","components/covers/CoverOverprint.jsx":"ba4b692c0620","components/covers/CoverType.jsx":"babe3cea9591","components/covers/EndCard.jsx":"1fb07aa856ca","components/diagram/Diagram.jsx":"fc729584b718","components/diagram/DiagramAnnotation.jsx":"b1d65e4bfbd9","components/diagram/DiagramEdge.jsx":"cee0ecd7982a","components/diagram/DiagramGroup.jsx":"83ba8476cc86","components/diagram/DiagramLegend.jsx":"92aa5fbb69f9","components/diagram/DiagramNode.jsx":"324433eaea54","components/diagram/diagramLayout.js":"dab956bbdb2d","components/labels/SectionMark.jsx":"f5d04c380326","components/labels/StatusLabel.jsx":"c14a68468207","components/labels/Tag.jsx":"29941149869a","components/media/Figure.jsx":"70723bd2810a","components/page/Masthead.jsx":"b234a705d14d","components/page/Page.jsx":"663528140024","components/page/PageFooter.jsx":"3a8efc7c36a2","components/timeline/Timeline.jsx":"06d610e6f935","components/typography/Body.jsx":"06b6e0ecefbe","components/typography/Caption.jsx":"9c03531dd985","components/typography/Emphasis.jsx":"221fca9bd91a","components/typography/Heading.jsx":"276e63b78e0e","components/typography/Lede.jsx":"2155be167e3f","components/typography/Marker.jsx":"7414ec7cf404","ui_kits/diagrams/examples.js":"d7915d86c379","ui_kits/diagrams/gallery.jsx":"f7f044a156a5","ui_kits/wechat/article.jsx":"e1cd21e32963","ui_kits/xiaohongshu/blocks.jsx":"45cc018b623e","ui_kits/xiaohongshu/content.js":"8b7ffeffd293","ui_kits/xiaohongshu/paginate.jsx":"3fe30e0686b0","ui_kits/xiaohongshu/workbench.jsx":"be0220208afd"},"inlinedExternals":[],"unexposedExports":[{"name":"arrowPath","sourcePath":"components/diagram/diagramLayout.js"},{"name":"boxes","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellX","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellY","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cnDate","sourcePath":"components/page/Masthead.jsx"},{"name":"cnIssue","sourcePath":"components/page/Masthead.jsx"},{"name":"cnPage","sourcePath":"components/page/Masthead.jsx"},{"name":"grid","sourcePath":"components/diagram/diagramLayout.js"},{"name":"labelPoint","sourcePath":"components/diagram/diagramLayout.js"},{"name":"layered","sourcePath":"components/diagram/diagramLayout.js"},{"name":"routeEdge","sourcePath":"components/diagram/diagramLayout.js"},{"name":"runLayout","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanH","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanW","sourcePath":"components/diagram/diagramLayout.js"},{"name":"stack","sourcePath":"components/diagram/diagramLayout.js"},{"name":"tree","sourcePath":"components/diagram/diagramLayout.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"YORUContentDesignSystem_a0b73e","components":[{"name":"Callout","sourcePath":"components/blocks/Callout.jsx"},{"name":"CodeBlock","sourcePath":"components/blocks/CodeBlock.jsx"},{"name":"CompareTable","sourcePath":"components/blocks/CompareTable.jsx"},{"name":"MarginNote","sourcePath":"components/blocks/MarginNote.jsx"},{"name":"PromptBlock","sourcePath":"components/blocks/PromptBlock.jsx"},{"name":"Quote","sourcePath":"components/blocks/Quote.jsx"},{"name":"ReferenceList","sourcePath":"components/blocks/ReferenceList.jsx"},{"name":"StepList","sourcePath":"components/blocks/StepList.jsx"},{"name":"CoverOverprint","sourcePath":"components/covers/CoverOverprint.jsx"},{"name":"CoverType","sourcePath":"components/covers/CoverType.jsx"},{"name":"EndCard","sourcePath":"components/covers/EndCard.jsx"},{"name":"Diagram","sourcePath":"components/diagram/Diagram.jsx"},{"name":"DiagramAnnotation","sourcePath":"components/diagram/DiagramAnnotation.jsx"},{"name":"DiagramEdge","sourcePath":"components/diagram/DiagramEdge.jsx"},{"name":"DiagramGroup","sourcePath":"components/diagram/DiagramGroup.jsx"},{"name":"DiagramLegend","sourcePath":"components/diagram/DiagramLegend.jsx"},{"name":"DiagramNode","sourcePath":"components/diagram/DiagramNode.jsx"},{"name":"GEO","sourcePath":"components/diagram/diagramLayout.js"},{"name":"GEO_COMPACT","sourcePath":"components/diagram/diagramLayout.js"},{"name":"SectionMark","sourcePath":"components/labels/SectionMark.jsx"},{"name":"StatusLabel","sourcePath":"components/labels/StatusLabel.jsx"},{"name":"Tag","sourcePath":"components/labels/Tag.jsx"},{"name":"Figure","sourcePath":"components/media/Figure.jsx"},{"name":"MoonPhases","sourcePath":"components/page/Masthead.jsx"},{"name":"Masthead","sourcePath":"components/page/Masthead.jsx"},{"name":"Page","sourcePath":"components/page/Page.jsx"},{"name":"PageFooter","sourcePath":"components/page/PageFooter.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Body","sourcePath":"components/typography/Body.jsx"},{"name":"Caption","sourcePath":"components/typography/Caption.jsx"},{"name":"Emphasis","sourcePath":"components/typography/Emphasis.jsx"},{"name":"Heading","sourcePath":"components/typography/Heading.jsx"},{"name":"Lede","sourcePath":"components/typography/Lede.jsx"},{"name":"Marker","sourcePath":"components/typography/Marker.jsx"}],"sourceHashes":{"components/blocks/Callout.jsx":"877408a9fdba","components/blocks/CodeBlock.jsx":"991d7bf56873","components/blocks/CompareTable.jsx":"2bfaf2e80d0b","components/blocks/MarginNote.jsx":"575736dd653a","components/blocks/PromptBlock.jsx":"1de407871afc","components/blocks/Quote.jsx":"7fbbb149f327","components/blocks/ReferenceList.jsx":"516569a11060","components/blocks/StepList.jsx":"af5451503125","components/covers/CoverOverprint.jsx":"ba4b692c0620","components/covers/CoverType.jsx":"babe3cea9591","components/covers/EndCard.jsx":"1fb07aa856ca","components/diagram/Diagram.jsx":"fc729584b718","components/diagram/DiagramAnnotation.jsx":"b1d65e4bfbd9","components/diagram/DiagramEdge.jsx":"cee0ecd7982a","components/diagram/DiagramGroup.jsx":"83ba8476cc86","components/diagram/DiagramLegend.jsx":"92aa5fbb69f9","components/diagram/DiagramNode.jsx":"324433eaea54","components/diagram/diagramLayout.js":"dab956bbdb2d","components/labels/SectionMark.jsx":"f5d04c380326","components/labels/StatusLabel.jsx":"c14a68468207","components/labels/Tag.jsx":"29941149869a","components/media/Figure.jsx":"70723bd2810a","components/page/Masthead.jsx":"b234a705d14d","components/page/Page.jsx":"663528140024","components/page/PageFooter.jsx":"3a8efc7c36a2","components/timeline/Timeline.jsx":"06d610e6f935","components/typography/Body.jsx":"06b6e0ecefbe","components/typography/Caption.jsx":"9c03531dd985","components/typography/Emphasis.jsx":"221fca9bd91a","components/typography/Heading.jsx":"276e63b78e0e","components/typography/Lede.jsx":"2155be167e3f","components/typography/Marker.jsx":"7414ec7cf404","ui_kits/diagrams/examples.js":"d7915d86c379","ui_kits/diagrams/gallery.jsx":"f7f044a156a5","ui_kits/wechat/article.jsx":"e1cd21e32963","ui_kits/xiaohongshu/blocks.jsx":"45cc018b623e","ui_kits/xiaohongshu/content.js":"9c4033c6c584","ui_kits/xiaohongshu/paginate.jsx":"3fe30e0686b0","ui_kits/xiaohongshu/workbench.jsx":"be0220208afd"},"inlinedExternals":[],"unexposedExports":[{"name":"arrowPath","sourcePath":"components/diagram/diagramLayout.js"},{"name":"boxes","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellX","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellY","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cnDate","sourcePath":"components/page/Masthead.jsx"},{"name":"cnIssue","sourcePath":"components/page/Masthead.jsx"},{"name":"cnPage","sourcePath":"components/page/Masthead.jsx"},{"name":"grid","sourcePath":"components/diagram/diagramLayout.js"},{"name":"labelPoint","sourcePath":"components/diagram/diagramLayout.js"},{"name":"layered","sourcePath":"components/diagram/diagramLayout.js"},{"name":"routeEdge","sourcePath":"components/diagram/diagramLayout.js"},{"name":"runLayout","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanH","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanW","sourcePath":"components/diagram/diagramLayout.js"},{"name":"stack","sourcePath":"components/diagram/diagramLayout.js"},{"name":"tree","sourcePath":"components/diagram/diagramLayout.js"}]} */
 
 (() => {
 
@@ -4336,7 +4336,7 @@ Object.assign(window, {
 
 // ui_kits/xiaohongshu/content.js
 try { (() => {
-/* One real post, written as a linear block stream. This is the shape the pagination engine eats.
+/* One example post, written as a linear block stream. This is the shape the pagination engine eats.
 
    contentMode 决定系统能不能动这些字：
      "editable"  文案由系统一起产出 —— readme 的 CONTENT FUNDAMENTALS 全套生效
@@ -4367,12 +4367,12 @@ window.YORU_POST = {
     text: "三个月里我把这套流程跑了四十多遍，下面是留下来的部分。"
   }, {
     t: "body",
-    text: "一开始我也是把所有要求堆在一条提示词里。前十次都还行，第十一次改需求的时候就傻眼了 —— 不知道该动哪一句。"
+    text: "一开始我把所有要求都堆在一条提示词里。第十一次改需求时，我连该动哪一句都找不到了。"
   }, {
     t: "callout",
     kind: "warn",
     title: "先说清楚",
-    text: "这套流程依赖 Claude Code 的本地权限，云端 IDE 里跑不通。"
+    text: "先让 Claude Code 读到这次改动。它要是看不到文件，就把改动前后的两段代码直接贴给它。"
   }, {
     t: "heading",
     level: 2,
@@ -4392,25 +4392,32 @@ window.YORU_POST = {
     }]
   }, {
     t: "code",
-    filename: ".claude/skills/review.md",
+    filename: ".claude/skills/review/SKILL.md",
     lang: "md",
-    code: "---\nname: review\ndescription: 只在有 diff 的时候触发\n---\n\n1. 先读 diff，不要读整个文件\n2. 先说风险，再说风格\n3. 拿不准就问，不要猜"
+    code: "---\nname: review\ndescription: 审查当前代码改动，先列出风险\n---\n\n1. 先读 diff，不要读整个文件\n2. 先说风险，再说风格\n3. 拿不准就问，不要猜"
   }, {
     t: "heading",
     level: 2,
     text: "写完之后怎么验"
   }, {
     t: "body",
-    text: "把同一段需求分别丢给改之前和改之后的配置，比较两次输出。差异不明显就说明这个模块没起作用，删掉。"
+    text: "挑一段你知道哪里有错的代码，分别用原来的提示词和新模块审一遍。看它能不能指出同一个问题。"
   }, {
     t: "prompt",
-    model: "Claude Sonnet 4.5",
+    model: "Claude Code",
     text: "你是我的代码审查搭子。只看 diff，先说风险，再说风格。拿不准的地方直接问我，不要猜。"
   }, {
-    t: "figure",
-    ratio: "16 / 10",
-    index: 1,
-    caption: "左边是默认输出，右边加了模块约束之后的输出。"
+    t: "heading",
+    level: 2,
+    text: "先试一个边界条件"
+  }, {
+    t: "code",
+    filename: "cart.js",
+    lang: "diff",
+    code: "- const free = total >= 99\n+ const free = total > 99"
+  }, {
+    t: "body",
+    text: "假设满 99 元包邮。少了一个等号，购物车正好 99 元的那个人，就会多付一笔运费。"
   }, {
     t: "compare",
     highlight: 2,
@@ -4418,20 +4425,26 @@ window.YORU_POST = {
     rows: [["改需求", "整条重写", "改一层"], ["复用", "复制粘贴", "直接引用"], ["排错", "看不出哪句错", "定位到层"]],
     caption: "同一个任务，四十次之后的体感差异。"
   }, {
-    t: "quote",
-    text: "Skills 是给 Agent 的说明书，不是给人的文档。",
-    cite: "Anthropic",
-    source: "Claude Code docs"
+    t: "heading",
+    level: 2,
+    text: "下一轮，换一道题"
+  }, {
+    t: "body",
+    text: "把规则换成满 199 元包邮，代码也改成 total >= 199。再让它检查一遍。要是还在报漏写等号，就看看提示词里有没有把上道题的答案也写进去。"
+  }, {
+    t: "prompt",
+    model: "Claude Code",
+    text: "分别算一遍 198 元、199 元、200 元这三笔订单。把应该收运费的订单和代码实际收费的订单列出来，看看哪一笔对不上。"
   }, {
     t: "refs",
     items: [{
       title: "Claude Code 文档",
       source: "Anthropic",
-      url: "docs.anthropic.com/claude-code"
+      url: "code.claude.com/docs/en/skills"
     }, {
       title: "Agent Skills 规范",
-      source: "Anthropic",
-      url: "docs.anthropic.com/agent-skills"
+      source: "Agent Skills",
+      url: "agentskills.io/specification"
     }]
   }],
   end: {

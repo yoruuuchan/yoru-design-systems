@@ -48,6 +48,20 @@
 
 把文件夹作为 skill 交给你的 agent，或者直接让 agent 去读它的 `SKILL.md`。不管哪种方式，agent 都应该先读 `SKILL.md`：那是入口，会告诉它接下来读什么。
 
+## 本地预览
+
+进入**某一套设计系统的文件夹**，运行 `python -m http.server 8000 --bind 127.0.0.1`，打开[本地目录](http://127.0.0.1:8000/)，从 `ui_kits/` 或 `templates/` 里选页面。例如 GLASS 的 `ui_kits/showcase/` 和 PAPER 的 `templates/photo-essay/PhotoEssay.dc.html`。预览时保留完整目录结构，页面才能找到相对路径下的脚本、字体和图片。导出小红书卡片或微信文章请看 [YORU Content 使用说明](<YORU Content Design System/README.md>)。
+
+批量检查时，在 Git 仓库根目录运行下面的命令。前两行只需在首次安装测试环境时运行，沿用 YORU Content 的 Playwright 版本。
+
+```sh
+npm ci --prefix "YORU Content Design System"
+node "YORU Content Design System/node_modules/playwright/cli.js" install --only-shell chromium
+node tools/check-previews.mjs
+```
+
+检查时浏览器只能读取 Git 已跟踪的文件。脚本会报告白屏、脚本异常、图片加载失败和外部请求。`uploads/` 中的原始文件和 `explorations/` 中的字体实验保留原貌，跳过检查。新增素材要先加入 Git 暂存区。
+
 ## 每个文件夹里有什么
 
 - `SKILL.md`：agent 的入口，永远先读它。
@@ -56,7 +70,7 @@
 - 主题：有两套主题的系统，第二套挂在 `<html>` 的 `[data-theme="..."]` 上（Aozora `yozora`、GLASS `daylight`、PAPER `midnight`、KUNLUN `snowline`、core `nightpool`），默认主题不变。界面套件、幻灯片和模板带一个浮动的主题切换按钮，由 `?theme=<name>` 和 `localStorage` 控制。每个主题批准时的提案存在该系统的 `proposals/` 里。
 - 样张卡（`foundations/`、`guidelines/`、`cards/` 或 `preview/`）：每个视觉元素一个小 HTML 页面。
 - `components/`：React 基础组件，每个有 `<Name>.jsx` 和 `<Name>.prompt.md`，有的还带 `.d.ts`。
-- `_ds_manifest.json`、`_ds_bundle.js`、`_adherence.oxlintrc.json`：Claude Design 平台用的工具文件，在别的地方可以忽略。
+- 保留目录中的 `_ds_bundle.js` 和 `assets/vendor/`，不少预览会直接加载它们。`_ds_manifest.json` 和 `_adherence.oxlintrc.json` 供 Claude Design 工具使用。
 
 ## 许可证
 

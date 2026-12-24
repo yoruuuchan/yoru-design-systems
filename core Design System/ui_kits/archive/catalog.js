@@ -1,4 +1,4 @@
-// Sample catalog. Swap previewUrl with real photos when you have them.
+// Sample catalog. Keep each seed in sync with a file in assets/photos/.
 window.archiveCatalog = [
   { id:'pool_05',  title:'pool_05',  tag:'poolcore',   tone:'pool',   seed:'pool5',   note:'drained two summers ago. tile grout the color of old butter.',
     meta:{ size:'312 KB', date:'06.23.2026', dims:'1280×960' } },
@@ -27,6 +27,6 @@ window.archiveCategories = [
   { id:'wet',        label:'wet',           count: () => window.archiveCatalog.filter(x=>x.tag==='wet').length },
 ];
 
-window.previewUrlFor = function(item, w, h) {
-  return `https://picsum.photos/seed/${item.seed}/${w}/${h}`;
+window.previewUrlFor = function(item) {
+  return `../../assets/photos/${item.seed}.webp`;
 };

@@ -2,6 +2,12 @@
    The whole system is built on the contrast between
    crisp Y2K bevels and soft dreamcore halos. */
 
+/* Resolve texture URLs against this sheet, including when used in inline React styles. */
+@property --bg-tile-pattern { syntax: "<url>"; inherits: true; initial-value: url("../assets/tile.svg"); }
+@property --bg-warm-pattern { syntax: "<url>"; inherits: true; initial-value: url("../assets/tile-warm.svg"); }
+@property --bg-grain-pattern { syntax: "<url>"; inherits: true; initial-value: url("../assets/grain.svg"); }
+@property --bg-caustic-pattern { syntax: "<url>"; inherits: true; initial-value: url("../assets/caustic.svg"); }
+
 :root {
   /* ── Y2K bevels (sharp, 1px, no blur) ──────────────────────── */
   --bevel-out:
@@ -39,6 +45,7 @@
 
   /* ── Backgrounds (declared assets) ─────────────────────────── */
   --bg-tile-pattern:    url("../assets/tile.svg");
+  --bg-warm-pattern:    url("../assets/tile-warm.svg");
   --bg-grain-pattern:   url("../assets/grain.svg");
   --bg-caustic-pattern: url("../assets/caustic.svg");
 

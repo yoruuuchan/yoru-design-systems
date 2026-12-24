@@ -54,7 +54,10 @@
       box-shadow: var(--bevel-in);
     }
     .floating-toast {
-      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      position: fixed; right: 18px; bottom: 52px; z-index: 50;
+    }
+    @media (max-height: 860px) {
+      .floating-toast { left: 18px; right: auto; }
     }
     /* nightpool: the wallpaper stays, lights off (approved --tile-opacity) */
     [data-theme="nightpool"] body { background-image: none; }
@@ -110,7 +113,12 @@
 
           {/* sidebar */}
           <div style={{ gridColumn: '1', gridRow: '2' }}>
-            <window.ArchiveSidebar activeCat={activeCat} onPick={setActiveCat} />
+            <window.ArchiveSidebar activeCat={activeCat} onPick={(category) => {
+              setActiveCat(category);
+              if (!selected || (category !== 'all' && selected.tag !== category)) {
+                setSelectedId(window.archiveCatalog.find(item => category === 'all' || item.tag === category)?.id);
+              }
+            }} />
           </div>
 
           {/* file grid window */}

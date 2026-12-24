@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"CoreDesignSystem_61d596","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Divider","sourcePath":"components/core/Divider.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Glow","sourcePath":"components/dream/Glow.jsx"},{"name":"Marquee","sourcePath":"components/dream/Marquee.jsx"},{"name":"OverexposedText","sourcePath":"components/dream/OverexposedText.jsx"},{"name":"GrainOverlay","sourcePath":"components/texture/GrainOverlay.jsx"},{"name":"Halo","sourcePath":"components/texture/Halo.jsx"},{"name":"TilePattern","sourcePath":"components/texture/TilePattern.jsx"},{"name":"TabBar","sourcePath":"components/window/TabBar.jsx"},{"name":"Toast","sourcePath":"components/window/Toast.jsx"},{"name":"Window","sourcePath":"components/window/Window.jsx"}],"sourceHashes":{"components/core/Button.jsx":"f060822db8a5","components/core/Card.jsx":"8d20adc6b3b6","components/core/Checkbox.jsx":"f77fa2a3c756","components/core/Divider.jsx":"4fedca8b039d","components/core/IconButton.jsx":"76a04e403d58","components/core/Input.jsx":"434fd3c46c01","components/core/Tag.jsx":"3488649a7a8e","components/dream/Glow.jsx":"b26cf89bf1bb","components/dream/Marquee.jsx":"6e15f6139596","components/dream/OverexposedText.jsx":"998f0b34ce98","components/texture/GrainOverlay.jsx":"445c06af7921","components/texture/Halo.jsx":"6233fd1a8c33","components/texture/TilePattern.jsx":"839986f95c79","components/window/TabBar.jsx":"0ac3967248c4","components/window/Toast.jsx":"031875d935dd","components/window/Window.jsx":"292d97b39209","ui_kits/archive/DetailView.jsx":"b74397d8e78e","ui_kits/archive/FileGrid.jsx":"067b422b452b","ui_kits/archive/Sidebar.jsx":"cdc36b7cf219","ui_kits/archive/catalog.js":"05bc8d4ea656","ui_kits/blog/BlogFooter.jsx":"ce04e08dfe8c","ui_kits/blog/BlogHeader.jsx":"793797f67166","ui_kits/blog/BlogSidebar.jsx":"d6810849d2fa","ui_kits/blog/PostBody.jsx":"0cbceb744813","ui_kits/blog/posts.js":"28c3a94a9fd0"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"CoreDesignSystem_61d596","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Divider","sourcePath":"components/core/Divider.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Glow","sourcePath":"components/dream/Glow.jsx"},{"name":"Marquee","sourcePath":"components/dream/Marquee.jsx"},{"name":"OverexposedText","sourcePath":"components/dream/OverexposedText.jsx"},{"name":"GrainOverlay","sourcePath":"components/texture/GrainOverlay.jsx"},{"name":"Halo","sourcePath":"components/texture/Halo.jsx"},{"name":"TilePattern","sourcePath":"components/texture/TilePattern.jsx"},{"name":"TabBar","sourcePath":"components/window/TabBar.jsx"},{"name":"Toast","sourcePath":"components/window/Toast.jsx"},{"name":"Window","sourcePath":"components/window/Window.jsx"}],"sourceHashes":{"components/core/Button.jsx":"f060822db8a5","components/core/Card.jsx":"8d20adc6b3b6","components/core/Checkbox.jsx":"f77fa2a3c756","components/core/Divider.jsx":"4fedca8b039d","components/core/IconButton.jsx":"76a04e403d58","components/core/Input.jsx":"434fd3c46c01","components/core/Tag.jsx":"3488649a7a8e","components/dream/Glow.jsx":"b26cf89bf1bb","components/dream/Marquee.jsx":"6e15f6139596","components/dream/OverexposedText.jsx":"998f0b34ce98","components/texture/GrainOverlay.jsx":"56b5e09f6334","components/texture/Halo.jsx":"6233fd1a8c33","components/texture/TilePattern.jsx":"78e3e682f378","components/window/TabBar.jsx":"0ac3967248c4","components/window/Toast.jsx":"031875d935dd","components/window/Window.jsx":"292d97b39209","ui_kits/archive/DetailView.jsx":"1842a6512098","ui_kits/archive/FileGrid.jsx":"b0dce769bbcb","ui_kits/archive/Sidebar.jsx":"cdc36b7cf219","ui_kits/archive/catalog.js":"18ad3b72d889","ui_kits/blog/BlogFooter.jsx":"ce04e08dfe8c","ui_kits/blog/BlogHeader.jsx":"793797f67166","ui_kits/blog/BlogSidebar.jsx":"d6810849d2fa","ui_kits/blog/PostBody.jsx":"e1dd8f35ed53","ui_kits/blog/posts.js":"57b04a3e2c6c"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -586,7 +586,7 @@ Object.assign(__ds_scope, { OverexposedText });
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 function GrainOverlay({
-  src = '/assets/grain.svg',
+  src,
   opacity = 'var(--grain-opacity, 0.18)',
   blendMode = 'multiply',
   style,
@@ -598,7 +598,7 @@ function GrainOverlay({
       position: 'absolute',
       inset: 0,
       pointerEvents: 'none',
-      backgroundImage: `url(${src})`,
+      backgroundImage: src ? `url("${src}")` : 'var(--bg-grain-pattern)',
       backgroundSize: '200px 200px',
       opacity,
       mixBlendMode: blendMode,
@@ -676,11 +676,12 @@ Object.assign(__ds_scope, { Halo });
 try { (() => {
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const patterns = {
-  cool: 'url(/assets/tile.svg)',
-  warm: 'url(/assets/tile-warm.svg)',
-  caustic: 'url(/assets/caustic.svg)',
-  grain: 'url(/assets/grain.svg)'
+  cool: 'var(--bg-tile-pattern)',
+  warm: 'var(--bg-warm-pattern)',
+  caustic: 'var(--bg-caustic-pattern)',
+  grain: 'var(--bg-grain-pattern)'
 };
+
 /* wallpapers dim themselves at night — the nightpool tokens are only
    defined under [data-theme="nightpool"], so daylight falls back to 1. */
 const defaultOpacity = {
@@ -707,7 +708,7 @@ function TilePattern({
       backgroundRepeat: 'repeat',
       backgroundAttachment: fixed ? 'fixed' : 'scroll',
       imageRendering: 'pixelated',
-      opacity: opacity ?? (defaultOpacity[pattern] ?? defaultOpacity.cool),
+      opacity: opacity ?? defaultOpacity[pattern] ?? defaultOpacity.cool,
       mixBlendMode: blendMode,
       ...style
     }
@@ -1016,10 +1017,12 @@ const ArchiveDetail = ({
       background: 'var(--abyss-950, var(--ink))'
     }
   }, /*#__PURE__*/React.createElement("img", {
-    src: window.previewUrlFor(item, 380, 250),
+    src: window.previewUrlFor(item),
     alt: item.title,
     style: {
       width: '100%',
+      aspectRatio: '380/250',
+      objectFit: 'cover',
       display: 'block',
       filter: 'var(--filter-overexposed)'
     }
@@ -1112,7 +1115,7 @@ const ArchiveFileGrid = ({
         background: 'var(--tile-300)'
       }
     }, /*#__PURE__*/React.createElement("img", {
-      src: window.previewUrlFor(item, 200, 150),
+      src: window.previewUrlFor(item),
       alt: "",
       style: {
         width: '100%',
@@ -1215,7 +1218,7 @@ window.ArchiveSidebar = ArchiveSidebar;
 
 // ui_kits/archive/catalog.js
 try { (() => {
-// Sample catalog. Swap previewUrl with real photos when you have them.
+// Sample catalog. Keep each seed in sync with a file in assets/photos/.
 window.archiveCatalog = [{
   id: 'pool_05',
   title: 'pool_05',
@@ -1338,8 +1341,8 @@ window.archiveCategories = [{
   label: 'wet',
   count: () => window.archiveCatalog.filter(x => x.tag === 'wet').length
 }];
-window.previewUrlFor = function (item, w, h) {
-  return `https://picsum.photos/seed/${item.seed}/${w}/${h}`;
+window.previewUrlFor = function (item) {
+  return `../../assets/photos/${item.seed}.webp`;
 };
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/archive/catalog.js", error: String((e && e.message) || e) }); }
 
@@ -1647,11 +1650,13 @@ const BlogPostBody = ({
       background: 'var(--abyss-950, var(--ink))'
     }
   }, /*#__PURE__*/React.createElement("img", {
-    src: `https://picsum.photos/seed/${post.bannerSeed}/780/280`,
+    src: `../../assets/photos/${post.bannerSeed}.webp`,
     alt: "",
     style: {
       width: '100%',
       display: 'block',
+      aspectRatio: '780/280',
+      objectFit: 'cover',
       filter: 'var(--filter-overexposed)'
     }
   }), /*#__PURE__*/React.createElement(GrainOverlay, {
@@ -1729,11 +1734,13 @@ const BlogPostBody = ({
         background: 'var(--abyss-950, var(--ink))'
       }
     }, /*#__PURE__*/React.createElement("img", {
-      src: `https://picsum.photos/seed/${b.seed}/720/360`,
+      src: `../../assets/photos/${b.seed}.webp`,
       alt: b.alt || '',
       style: {
         width: '100%',
         display: 'block',
+        aspectRatio: '2/1',
+        objectFit: 'cover',
         filter: 'var(--filter-overexposed)'
       }
     }), /*#__PURE__*/React.createElement(GrainOverlay, {
@@ -1778,7 +1785,7 @@ window.blogPosts = [{
     text: "my neighbor used to swim at six in the morning. I would hear her from my window, the slap of the kickboard, the long pause between laps. she moved last fall."
   }, {
     kind: 'img',
-    seed: 'pool33',
+    seed: 'tiles30',
     alt: 'tile grout',
     caption: '(tile grout, the color of old butter)'
   }, {
@@ -1796,7 +1803,7 @@ window.blogPosts = [{
   title: 'fluorescent hallway · field notes',
   date: '05.11.2026',
   tags: ['backrooms', 'field-notes'],
-  bannerSeed: 'hall77',
+  bannerSeed: 'hall7',
   body: [{
     kind: 'p',
     text: "the hallway is in the basement of a building I used to work in. I don't work there anymore. the lights are the same kind I remember — the long tubes, the soft hum, the way they don't quite agree with each other on what color white is."
@@ -1816,7 +1823,7 @@ window.blogPosts = [{
   title: 'soft afternoon',
   date: '04.02.2026',
   tags: ['dreamcore'],
-  bannerSeed: 'dream44',
+  bannerSeed: 'dream11',
   body: [{
     kind: 'p',
     text: "I fell asleep with the window open. the light when I woke up was the color of a peach. I couldn't tell if I had been asleep for ten minutes or three hours."

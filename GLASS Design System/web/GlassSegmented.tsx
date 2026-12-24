@@ -12,7 +12,6 @@ import {
   reducedTransition,
   rubberBand,
   useReducedMotion,
-  useSyncedState,
   type GlassTone,
 } from './glass-controls'
 
@@ -30,7 +29,7 @@ export interface GlassSegmentedProps<T extends string = string> {
   name?: string
   tone?: GlassTone
   size?: 'sm' | 'md' | 'lg'
-  /** `pressed` lifts the selection pill into glass while the control is touched. */
+  /** Enable a subtle press deformation on the glass pill. */
   glass?: 'pressed' | 'never'
   'aria-label': string
   className?: string
@@ -44,10 +43,8 @@ const SIZES = {
 } as const
 
 /**
- * `<GlassSegmented>` — a segmented control on a solid track. Touching it lifts the selection pill
- * into a glass lens that follows the finger, then snaps to the nearest segment on release.
- *
- * The track never turns to glass: one lens is the point, two lenses are a smudge.
+ * A dew track and a travelling prism pill. A tap selects a segment,
+ * while a drag follows the finger and settles on release.
  */
 export function GlassSegmented<T extends string = string>({
   options,
@@ -67,14 +64,20 @@ export function GlassSegmented<T extends string = string>({
   const reduce = useReducedMotion()
   const pad = 2
 
-  const [current, setCurrent] = useSyncedState<T | undefined>(value ?? defaultValue ?? options[0]?.value, onValueChange)
-  const index = Math.max(0, options.findIndex((option) => option.value === current))
+  const [localValue, setLocalValue] = useState(defaultValue)
+  const index = Math.max(0, options.findIndex((option) => option.value === (value ?? localValue)))
+  const current = options[index]?.value
+  const select = (next: T) => {
+    if (next === current) return
+    if (value === undefined) setLocalValue(next)
+    onValueChange?.(next)
+  }
 
   const groupRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   // The measured width includes the 2px inset on both sides; items share the inner box.
   const innerWidth = Math.max(0, width - pad * 2)
-  const itemWidth = innerWidth ? innerWidth / options.length : 0
+  const itemWidth = options.length ? innerWidth / options.length : 0
   const travel = itemWidth * (options.length - 1)
 
   const x = useMotionValue(index * itemWidth)
@@ -94,7 +97,7 @@ export function GlassSegmented<T extends string = string>({
   useEffect(() => {
     const element = groupRef.current
     if (!element) return
-    const update = () => setWidth(element.getBoundingClientRect().width)
+    const update = () => setWidth(element.clientWidth)
     update()
     const observer = new ResizeObserver(update)
     observer.observe(element)
@@ -103,10 +106,11 @@ export function GlassSegmented<T extends string = string>({
 
   useEffect(() => {
     if (dragging || !itemWidth) return
-    animate(x, index * itemWidth, reduce ? reducedTransition() : CONTROL_SPRINGS.settle)
-  }, [index, itemWidth, dragging, x])
+    const animation = animate(x, index * itemWidth, reduce ? reducedTransition() : CONTROL_SPRINGS.settle)
+    return () => animation.stop()
+  }, [index, itemWidth, dragging, x, reduce])
 
-  const glassActive = glass === 'pressed' && active
+  const glassActive = !reduce && glass === 'pressed' && active
 
   const endDrag = (cancelled: boolean) => {
     const d = drag.current
@@ -121,17 +125,9 @@ export function GlassSegmented<T extends string = string>({
       let target = Math.round(raw / itemWidth)
       if (Math.abs(d.velocity) > 0.5) target += Math.sign(d.velocity)
       target = clamp(target, 0, options.length - 1)
-      animate(x, target * itemWidth, reduce ? reducedTransition() : { ...CONTROL_SPRINGS.settle, velocity: d.velocity * itemWidth })
       const next = options[target]?.value
-      if (next !== undefined && next !== current) setCurrent(next)
-      return
+      if (next !== undefined) select(next)
     }
-    animate(x, index * itemWidth, reduce ? reducedTransition() : CONTROL_SPRINGS.settle)
-  }
-
-  const move = <T extends string>(nextIndex: number) => {
-    const next = options[clamp(nextIndex, 0, options.length - 1)]?.value
-    if (next !== undefined) setCurrent(next)
   }
 
   return (
@@ -148,7 +144,8 @@ export function GlassSegmented<T extends string = string>({
         role="radiogroup"
         aria-label={ariaLabel}
         onPointerDown={(event) => {
-          if (event.button !== 0) return
+          if (event.button !== 0 || !itemWidth) return
+          suppressClick.current = false
           // No capture yet: a plain tap must still reach the segment button and select it.
           drag.current = {
             startX: event.clientX,
@@ -181,8 +178,11 @@ export function GlassSegmented<T extends string = string>({
         }}
         onPointerUp={() => endDrag(false)}
         onPointerCancel={() => endDrag(true)}
+        onPointerLeave={() => {
+          if (drag.current && !drag.current.moved) endDrag(true)
+        }}
         onClickCapture={(event) => {
-          if (!suppressClick.current) return
+          if (!suppressClick.current || event.detail === 0) return
           event.preventDefault()
           event.stopPropagation()
           suppressClick.current = false
@@ -212,13 +212,14 @@ export function GlassSegmented<T extends string = string>({
               top: pad,
               bottom: pad,
               borderRadius: radius - pad,
-              width: itemWidth - pad * 2,
+              left: pad,
+              width: itemWidth,
               x,
               ...glassThumb(tone, true),
               transition: 'background-color 160ms, border-color 160ms',
             }}
-            animate={{ scaleX: dragging ? 1.06 : active ? 1.02 : 1 }}
-            transition={CONTROL_SPRINGS.press}
+            animate={{ scaleX: glassActive ? (dragging ? 1.06 : 1.02) : 1 }}
+            transition={reduce ? reducedTransition() : CONTROL_SPRINGS.press}
           />
         )}
 
@@ -231,11 +232,15 @@ export function GlassSegmented<T extends string = string>({
               role="radio"
               aria-checked={selected}
               aria-label={option['aria-label']}
-              onClick={() => setCurrent(option.value)}
+              tabIndex={selected ? 0 : -1}
+              onClick={() => select(option.value)}
               onKeyDown={(event) => {
-                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+                const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+                if (!forward && event.key !== 'ArrowLeft' && event.key !== 'ArrowUp') return
                 event.preventDefault()
-                setCurrent(options[clamp(optionIndex + (event.key === 'ArrowRight' ? 1 : -1), 0, options.length - 1)].value)
+                const next = (optionIndex + (forward ? 1 : -1) + options.length) % options.length
+                groupRef.current?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus()
+                select(options[next].value)
               }}
               style={{
                 position: 'relative',

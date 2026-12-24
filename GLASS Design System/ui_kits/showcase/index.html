@@ -221,6 +221,9 @@
       .glass-piece {
         position: fixed;
         z-index: 20;
+        /* The vendor's non-GPU fallback otherwise adds a 12px blur. */
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
         color: var(--ink-1);
         text-shadow: var(--ink-shadow);
         border: 1px solid rgba(255, 255, 255, 0.26);
@@ -486,6 +489,52 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+
+      /* Only the optical layer ignores pointer input. Keep the theme button live. */
+      .theme-switch { pointer-events: auto; min-height: 36px; white-space: nowrap; }
+      @media (max-width: 960px) {
+        .hero-prism { left: 24px; width: calc(54vw - 36px); }
+        .music-dew, .metric-dew { right: 24px; width: calc(46vw - 36px); }
+      }
+      @media (max-width: 740px) {
+        .glass-piece { width: min(490px, calc(100% - 32px)); left: 0; right: 0; margin-inline: auto; }
+        .top-capsule, .bottom-dock { transform: none; }
+        .top-capsule { top: 16px; }
+        .top-bar-inner { padding: 0 12px 0 18px; }
+        .nav-links { gap: 12px; white-space: nowrap; }
+        .theme-switch { padding-inline: 10px; }
+        .hero-prism { top: 84px; height: 210px; }
+        .hero-inner { padding: 22px 24px; }
+        .hero-title { font-size: clamp(24px, 7vw, 30px); }
+        .hero-copy { margin-top: 10px; color: var(--ink-1); }
+        .hud-strip { padding-top: 12px; font-size: 12px; }
+        .music-dew { top: 310px; height: 146px; }
+        .music-inner { padding: 18px 22px; }
+        .metric-dew { top: 472px; height: 98px; }
+        .metric-inner { padding: 14px 20px; }
+        .orb-cool, .day-orb-cool { left: 60%; }
+        .orb-warm, .day-orb-warm { right: -8%; bottom: 9%; }
+        .metric-block .v { font-size: 21px; }
+        .bottom-dock { bottom: max(16px, env(safe-area-inset-bottom)); }
+        .dock-inner { padding: 0 6px; }
+        .dock-item { gap: 5px; padding: 10px 8px; white-space: nowrap; }
+        .bg-headline { left: 6vw; bottom: 13%; font-size: min(12vw, 56px); white-space: nowrap; }
+      }
+      @media (max-width: 470px) {
+        .nav-links { display: none; }
+        .dock-item { padding-inline: 6px; gap: 4px; }
+      }
+      @media (max-width: 740px) and (max-height: 750px), (max-height: 580px) {
+        .bg-headline { display: none; }
+      }
+      @media (max-width: 740px) and (max-height: 680px), (max-height: 510px) {
+        html { overflow-y: auto; }
+        body { position: relative; min-height: 510px; }
+        .glass-piece { position: absolute; }
+      }
+      @media (max-width: 740px) and (max-height: 680px) {
+        body { min-height: 680px; }
+      }
     </style>
   </head>
   <body>
@@ -534,7 +583,7 @@
         <div>
           <div class="hero-title">零模糊光学玻璃</div>
           <p class="hero-copy">
-            中心保持水晶般通透，只借厚倒角折射、棱镜色散与清脆弹簧建立秩序。
+            拖动卡片，看光线在边缘折射。
           </p>
         </div>
         <div class="hud-strip">
@@ -610,26 +659,32 @@
     <script>
       const root = document.documentElement;
       const queryTheme = new URLSearchParams(location.search).get('theme');
-      const initialTheme = queryTheme || localStorage.getItem('glass-ds-theme') || 'nocturne';
-      root.setAttribute('data-theme', initialTheme);
+      const themeKey = 'glass-ds-theme';
+      const button = document.getElementById('theme-btn');
+      function applyTheme(theme) {
+        const light = theme === 'daylight';
+        root.dataset.theme = light ? 'daylight' : 'nocturne';
+        button.textContent = light ? '切到暗夜' : '切到日间';
+        try { localStorage.setItem(themeKey, root.dataset.theme); } catch {}
+      }
+      let savedTheme;
+      try { savedTheme = localStorage.getItem(themeKey); } catch {}
+      applyTheme(['nocturne', 'daylight'].includes(queryTheme) ? queryTheme : savedTheme);
 
-      let activeLenses = [];
+      let lenses = [];
+      function lensTint(capsule) {
+        if (root.dataset.theme === 'daylight') return capsule ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.06)';
+        return capsule ? 'rgba(8,13,28,0.06)' : 'rgba(8,13,28,0.08)';
+      }
       function initOpticalGlass() {
-        activeLenses.forEach((inst) => { try { inst && inst.destroy && inst.destroy(); } catch {} });
-        activeLenses = [];
-        document.querySelectorAll('canvas[data-liquidgl], .liquidgl-shadow').forEach((el) => el.remove());
         if (!window.liquidGL) return;
-
-        const isLight = root.getAttribute('data-theme') === 'daylight';
-        const dewTint = isLight ? 'rgba(255,255,255,0.06)' : 'rgba(8,13,28,0.08)';
-        const capsuleTint = isLight ? 'rgba(255,255,255,0.05)' : 'rgba(8,13,28,0.06)';
-
+        const resolution = Math.min(window.devicePixelRatio, 1.5);
         const capsule = window.liquidGL({
           engine: 'auto',
           snapshot: '#optical-stage',
           target: '.lg-capsule',
           zIndex: 20,
-          resolution: 2.0,
+          resolution,
           frost: 0,
           refraction: 0.010,
           aberration: 0.16,
@@ -639,7 +694,7 @@
           shadow: false,
           draggable: false,
           magnify: 1.02,
-          tint: capsuleTint,
+          tint: lensTint(true),
         });
 
         const dew = window.liquidGL({
@@ -647,7 +702,7 @@
           snapshot: '#optical-stage',
           target: '.lg-dew',
           zIndex: 20,
-          resolution: 2.0,
+          resolution,
           frost: 0,
           refraction: 0.014,
           aberration: 0.18,
@@ -657,7 +712,7 @@
           shadow: false,
           draggable: true,
           magnify: 1.04,
-          tint: dewTint,
+          tint: lensTint(false),
         });
 
         const prism = window.liquidGL({
@@ -665,7 +720,7 @@
           snapshot: '#optical-stage',
           target: '.lg-prism',
           zIndex: 20,
-          resolution: 2.0,
+          resolution,
           frost: 0,
           refraction: 0.016,
           aberration: 0.28,
@@ -678,17 +733,24 @@
           tint: null,
         });
 
-        activeLenses = [capsule, dew, prism].flat().filter(Boolean);
+        lenses = [capsule, dew, prism].flat().filter(Boolean);
       }
 
-      document.getElementById('theme-btn').addEventListener('click', () => {
-        const next = root.getAttribute('data-theme') === 'daylight' ? 'nocturne' : 'daylight';
-        root.setAttribute('data-theme', next);
-        localStorage.setItem('glass-ds-theme', next);
-        setTimeout(initOpticalGlass, 60);
+      button.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'daylight' ? 'nocturne' : 'daylight');
+        // A theme change replaces the scene behind the lenses. Keep their drag offsets.
+        const renderers = new Set();
+        for (const lens of lenses) {
+          if (!lens.el.classList.contains('lg-prism')) {
+            const tint = lensTint(lens.el.classList.contains('lg-capsule'));
+            if (lens.renderer) lens.setTint(tint);
+            else lens.el.style.background = tint;
+          }
+          if (lens.renderer) renderers.add(lens.renderer);
+        }
+        for (const renderer of renderers) renderer.captureSnapshot();
       });
-
-      window.addEventListener('load', () => setTimeout(initOpticalGlass, 100));
+      window.addEventListener('load', initOpticalGlass);
     </script>
   </body>
 </html>

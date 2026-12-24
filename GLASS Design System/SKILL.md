@@ -1,3 +1,9 @@
+---
+name: glass-design
+description: Build clear optical glass controls, surfaces and gestures with GLASS for React 19 and Android Compose. Use the dew, prism and veil tiers and the nocturne and daylight themes.
+user-invocable: true
+---
+
 # GLASS Design System
 
 Zero-blur optical clear glass for web (`React 19` + `WebGL2` / `CSS`) and Android (`Jetpack Compose` / `WebView`). Every visual parameter flows from a single source of truth ([`tokens/optics.json`](tokens/optics.json)).

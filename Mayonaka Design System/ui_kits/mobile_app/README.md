@@ -1,8 +1,8 @@
 # Midnight FM — Mobile
 
-Two phone screens side-by-side: a Browse screen (greeting + on-air strip + mixtape grid) and a Now-Playing screen (album art with sun+grid motif, transport, like, queue).
+Browse and Now Playing appear side by side on desktop. On narrow screens, select a mix to open the player and use the back arrow to return. The transport controls and favorites demonstrate local UI state. Audio playback and streaming are outside the kit.
 
-- `index.html` — entry, renders two phone frames
+- `index.html` — responsive preview entry
 - `Screens.jsx` — `PhoneFrame`, `StatusBar`, `BrowseScreen`, `PlayerScreen`
 
-Icons via Lucide CDN.
+Lucide icons load from the local vendor directory.

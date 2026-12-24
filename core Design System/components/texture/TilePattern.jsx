@@ -1,10 +1,10 @@
 import React from 'react';
 
 const patterns = {
-  cool:    'url(/assets/tile.svg)',
-  warm:    'url(/assets/tile-warm.svg)',
-  caustic: 'url(/assets/caustic.svg)',
-  grain:   'url(/assets/grain.svg)',
+  cool:    'var(--bg-tile-pattern)',
+  warm:    'var(--bg-warm-pattern)',
+  caustic: 'var(--bg-caustic-pattern)',
+  grain:   'var(--bg-grain-pattern)',
 };
 
 /* wallpapers dim themselves at night — the nightpool tokens are only

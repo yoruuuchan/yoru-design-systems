@@ -132,7 +132,7 @@ If you later supply a real codebase, brand guide, or photographic library, this 
 ## Caveats
 
 - **Fonts are self-hosted substitutes.** Pixelify Sans + VT323 + Tinos ship as `woff2` under `assets/fonts/` (was Google Fonts CDN), imported via `@import` in `tokens/fonts.css`. To swap in bespoke binaries, replace the `woff2` files under `assets/fonts/files/`.
-- **No real photography.** UI Kits will use Unsplash URLs with intentional search terms (empty pools, suburban interiors, etc) — swap in your own when you have them.
+- **Sample images** in `assets/photos/` are original AI-generated scenes for the archive, blog and image slide. Replace them with your own photographs for publication. The `seed` and `bannerSeed` fields select local WebP filenames.
 - **No icon set yet** — added in the components batch.
 
 ---

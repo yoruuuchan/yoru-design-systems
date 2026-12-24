@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"MayonakaDesignSystem_645233","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"GlitchText","sourcePath":"components/core/GlitchText.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"ScanlineOverlay","sourcePath":"components/core/ScanlineOverlay.jsx"},{"name":"Tabs","sourcePath":"components/core/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"190ccf5b2ecd","components/core/Button.jsx":"61bb4dffd8db","components/core/Card.jsx":"978de696e809","components/core/GlitchText.jsx":"711b64bc1c72","components/core/Input.jsx":"028f868c64c5","components/core/Progress.jsx":"f2d47f520de4","components/core/ScanlineOverlay.jsx":"7dca1ba0aab3","components/core/Tabs.jsx":"903abd5ffb16","ui_kits/mobile_app/Screens.jsx":"5afd98e8acd0","ui_kits/web_app/NowPlaying.jsx":"54c043d0618f","ui_kits/web_app/Sidebar.jsx":"147f8dd8818b"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"MayonakaDesignSystem_645233","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"GlitchText","sourcePath":"components/core/GlitchText.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"ScanlineOverlay","sourcePath":"components/core/ScanlineOverlay.jsx"},{"name":"Tabs","sourcePath":"components/core/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"190ccf5b2ecd","components/core/Button.jsx":"61bb4dffd8db","components/core/Card.jsx":"978de696e809","components/core/GlitchText.jsx":"711b64bc1c72","components/core/Input.jsx":"028f868c64c5","components/core/Progress.jsx":"f2d47f520de4","components/core/ScanlineOverlay.jsx":"7dca1ba0aab3","components/core/Tabs.jsx":"903abd5ffb16","ui_kits/mobile_app/Screens.jsx":"e3679f4e3c49","ui_kits/web_app/NowPlaying.jsx":"54c043d0618f","ui_kits/web_app/Sidebar.jsx":"147f8dd8818b"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -548,13 +548,39 @@ Object.assign(__ds_scope, { Tabs });
 try { (() => {
 // Mobile Midnight FM — phone frame + screens
 
+const mobileMixes = [{
+  jp: "夜の高速",
+  en: "NIGHT HIGHWAY",
+  artist: "Mariya Takeuchi",
+  duration: "04:30",
+  grad: "linear-gradient(135deg,#0a1654,#2d6cff,#ff2bd6)"
+}, {
+  jp: "雨と街",
+  en: "RAIN + CITY",
+  artist: "Toshiki Sugiyama",
+  duration: "03:48",
+  grad: "linear-gradient(135deg,#0a1654,#00b3ff,#ff71ce)"
+}, {
+  jp: "プラスチック・ラブ",
+  en: "PLASTIC LOVE",
+  artist: "Mariya Takeuchi",
+  duration: "04:52",
+  grad: "linear-gradient(135deg,#2d6cff,#ff2bd6,#ff71ce)"
+}, {
+  jp: "真夜中のドア",
+  en: "MIDNIGHT DOOR",
+  artist: "Miki Matsubara",
+  duration: "04:31",
+  grad: "linear-gradient(135deg,#07000f,#3a1a8a,#ff2bd6)"
+}];
 function PhoneFrame({
   children
 }) {
   return /*#__PURE__*/React.createElement("div", {
+    className: "phone",
     style: {
-      width: 390,
-      height: 844,
+      width: "min(390px, 100vw)",
+      height: "min(844px, 100dvh)",
       background: "#000",
       borderRadius: 48,
       border: "4px solid #1a1a1a",
@@ -575,6 +601,7 @@ function PhoneFrame({
       zIndex: 5
     }
   }), /*#__PURE__*/React.createElement("div", {
+    className: "screen",
     style: {
       width: "100%",
       height: "100%",
@@ -631,11 +658,15 @@ function StatusBar() {
   })));
 }
 function PlayerScreen({
-  onMenu
+  onMenu,
+  track = 0,
+  onTrack
 }) {
+  const mix = mobileMixes[track];
   const [playing, setPlaying] = React.useState(true);
-  const [progress, setProgress] = React.useState(42);
-  const [liked, setLiked] = React.useState(false);
+  const [likes, setLikes] = React.useState({});
+  const liked = !!likes[track];
+  const progress = track === 0 ? 42 : 0;
   React.useEffect(() => {
     window.lucide && window.lucide.createIcons();
   });
@@ -645,9 +676,9 @@ function PlayerScreen({
       padding: "60px 22px 22px",
       display: "flex",
       flexDirection: "column",
-      gap: 20,
+      gap: 18,
       position: "relative",
-      overflow: "hidden"
+      overflowY: "auto"
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -665,6 +696,7 @@ function PlayerScreen({
       alignItems: "center"
     }
   }, /*#__PURE__*/React.createElement("button", {
+    "aria-label": "Back to mixes",
     onClick: onMenu,
     style: {
       all: "unset",
@@ -694,7 +726,7 @@ function PlayerScreen({
       fontSize: 14,
       color: "var(--text-primary)"
     }
-  }, "\u591C\u306E\u9AD8\u901F\u30DF\u30C3\u30AF\u30B9")), /*#__PURE__*/React.createElement("button", {
+  }, mix.jp)), /*#__PURE__*/React.createElement("button", {
     style: {
       all: "unset",
       cursor: "pointer",
@@ -710,9 +742,10 @@ function PlayerScreen({
     style: {
       width: "100%",
       aspectRatio: "1/1",
+      flexShrink: 0,
       border: "2px solid var(--magenta)",
       animation: "mnk-pulse-magenta 3.2s ease-in-out infinite",
-      background: "linear-gradient(180deg, #0a1654 0%, #2d6cff 35%, #ff2bd6 75%, #ff71ce 100%)",
+      background: track ? mix.grad : "linear-gradient(180deg, #0a1654 0%, #2d6cff 35%, #ff2bd6 75%, #ff71ce 100%)",
       position: "relative",
       overflow: "hidden"
     }
@@ -734,7 +767,7 @@ function PlayerScreen({
       letterSpacing: ".2em",
       textShadow: "0 0 6px rgba(0,0,0,.8)"
     }
-  }, "SIDE A \xB7 01"), /*#__PURE__*/React.createElement("div", {
+  }, "SIDE A \xB7 0", track + 1), /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
       right: 14,
@@ -787,7 +820,7 @@ function PlayerScreen({
       color: "var(--text-primary)",
       lineHeight: 1.1
     }
-  }, "\u591C\u306E\u9AD8\u901F"), /*#__PURE__*/React.createElement("div", {
+  }, mix.jp), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: "var(--font-display)",
       fontSize: 10,
@@ -796,14 +829,19 @@ function PlayerScreen({
       textShadow: "var(--text-glow-cyan)",
       marginTop: 6
     }
-  }, "NIGHT HIGHWAY"), /*#__PURE__*/React.createElement("div", {
+  }, mix.en), /*#__PURE__*/React.createElement("div", {
     style: {
       fontSize: 15,
       color: "var(--text-secondary)",
       marginTop: 6
     }
-  }, "Mariya Takeuchi  \uFF0F  VARIETY")), /*#__PURE__*/React.createElement("button", {
-    onClick: () => setLiked(!liked),
+  }, mix.artist)), /*#__PURE__*/React.createElement("button", {
+    "aria-label": "Favorite",
+    "aria-pressed": liked,
+    onClick: () => setLikes({
+      ...likes,
+      [track]: !liked
+    }),
     style: {
       all: "unset",
       cursor: "pointer",
@@ -811,11 +849,10 @@ function PlayerScreen({
       padding: 6
     }
   }, /*#__PURE__*/React.createElement("i", {
-    "data-lucide": liked ? "heart" : "heart",
+    "data-lucide": "heart",
     style: {
       width: 24,
-      height: 24,
-      fill: liked ? "var(--magenta)" : "none"
+      height: 24
     }
   })))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -842,7 +879,7 @@ function PlayerScreen({
       color: "var(--text-muted)",
       letterSpacing: ".1em"
     }
-  }, /*#__PURE__*/React.createElement("span", null, "01:53"), /*#__PURE__*/React.createElement("span", null, "04:30"))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, track === 0 ? "01:53" : "00:00"), /*#__PURE__*/React.createElement("span", null, mix.duration))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       justifyContent: "space-between",
@@ -858,6 +895,8 @@ function PlayerScreen({
       height: 18
     }
   })), /*#__PURE__*/React.createElement("button", {
+    "aria-label": "Previous mix",
+    onClick: () => onTrack?.((track - 1 + mobileMixes.length) % mobileMixes.length),
     style: tBtn()
   }, /*#__PURE__*/React.createElement("i", {
     "data-lucide": "skip-back",
@@ -866,6 +905,7 @@ function PlayerScreen({
       height: 24
     }
   })), /*#__PURE__*/React.createElement("button", {
+    "aria-label": playing ? "Pause" : "Play",
     onClick: () => setPlaying(p => !p),
     style: {
       width: 68,
@@ -878,13 +918,25 @@ function PlayerScreen({
       display: "grid",
       placeItems: "center"
     }
+  }, /*#__PURE__*/React.createElement("span", {
+    hidden: !playing
   }, /*#__PURE__*/React.createElement("i", {
-    "data-lucide": playing ? "pause" : "play",
+    "data-lucide": "pause",
     style: {
       width: 28,
       height: 28
     }
-  })), /*#__PURE__*/React.createElement("button", {
+  })), /*#__PURE__*/React.createElement("span", {
+    hidden: playing
+  }, /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "play",
+    style: {
+      width: 28,
+      height: 28
+    }
+  }))), /*#__PURE__*/React.createElement("button", {
+    "aria-label": "Next mix",
+    onClick: () => onTrack?.((track + 1) % mobileMixes.length),
     style: tBtn()
   }, /*#__PURE__*/React.createElement("i", {
     "data-lucide": "skip-forward",
@@ -930,23 +982,6 @@ function BrowseScreen({
   React.useEffect(() => {
     window.lucide && window.lucide.createIcons();
   });
-  const mixes = [{
-    jp: "夜の高速",
-    en: "NIGHT HIGHWAY",
-    grad: "linear-gradient(135deg,#0a1654,#2d6cff,#ff2bd6)"
-  }, {
-    jp: "雨と街",
-    en: "RAIN + CITY",
-    grad: "linear-gradient(135deg,#0a1654,#00b3ff,#ff71ce)"
-  }, {
-    jp: "プラスチック・ラブ",
-    en: "PLASTIC LOVE",
-    grad: "linear-gradient(135deg,#2d6cff,#ff2bd6,#ff71ce)"
-  }, {
-    jp: "真夜中のドア",
-    en: "MIDNIGHT DOOR",
-    grad: "linear-gradient(135deg,#07000f,#3a1a8a,#ff2bd6)"
-  }];
   return /*#__PURE__*/React.createElement("div", {
     style: {
       height: "100%",
@@ -1011,7 +1046,7 @@ function BrowseScreen({
       marginTop: 2
     }
   }, "2,049 listeners")), /*#__PURE__*/React.createElement("button", {
-    onClick: onOpen,
+    onClick: () => onOpen(0),
     style: {
       all: "unset",
       cursor: "pointer",
@@ -1038,10 +1073,14 @@ function BrowseScreen({
       gridTemplateColumns: "1fr 1fr",
       gap: 12
     }
-  }, mixes.map((m, i) => /*#__PURE__*/React.createElement("div", {
+  }, mobileMixes.map((m, i) => /*#__PURE__*/React.createElement("button", {
     key: i,
-    onClick: onOpen,
+    onClick: () => onOpen(i),
     style: {
+      textAlign: "left",
+      padding: 0,
+      background: "none",
+      minWidth: 0,
       cursor: "pointer",
       border: "2px solid var(--border-default)"
     }
@@ -1063,7 +1102,8 @@ function BrowseScreen({
       left: 8,
       bottom: 6,
       fontFamily: "var(--font-jp)",
-      fontSize: 18,
+      fontSize: "clamp(14px, 4vw, 16px)",
+      textWrap: "balance",
       color: "#fff",
       textShadow: "0 0 6px rgba(0,0,0,.7)"
     }

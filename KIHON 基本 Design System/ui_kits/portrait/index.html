@@ -1,14 +1,21 @@
 <!-- @dsCard group="9:16 Frames" viewport="640x700" name="Portrait kit 9:16" subtitle="The same content as native 1080×1920 layouts — never a reflow" -->
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>KIHON 9:16 frames</title><link rel="stylesheet" href="../../styles.css">
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KIHON 9:16 frames</title><link rel="stylesheet" href="../../styles.css">
 <link rel="stylesheet" href="../shared/kit-motion.css">
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="../../assets/vendor/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <script src="../../_ds_bundle.js"></script>
 <style>
 body{margin:0;background:var(--bg);font-family:var(--font-core);color:var(--ink)}
+.kit-controls{flex-direction:column}
 .kit-btn{cursor:pointer;border:none;background:none;padding:0;font:inherit;text-align:left}
 .kit-btn:hover>span{background:var(--grad-control)}
+@media(max-width:580px){
+  .kit-portrait{flex-direction:column;align-items:center}
+  .kit-portrait .k-plate{max-width:100%;box-sizing:border-box}
+  .kit-portrait .kit-controls{flex-flow:row wrap;justify-content:center;align-items:center}
+  .kit-controls>div{display:none}
+}
 </style></head><body><div id="root"></div>
 <script type="text/babel" src="../shared/kit-motion.jsx"></script>
 <script type="text/babel" src="TitleFrameP.jsx"></script>
@@ -24,11 +31,11 @@ function App(){
   const [k,setK]=React.useState(0);
   const Frame=FRAMES()[i][1];
   return (
-    <div style={{padding:'16px',display:'flex',gap:'14px',justifyContent:'center'}}>
+    <div className="kit-portrait" style={{padding:'16px',display:'flex',gap:'14px',justifyContent:'center'}}>
       <div data-screen-label={FRAMES()[i][0]} className="k-plate" style={{padding:'10px',width:'386px',flex:'none'}}>
         <Frame key={i+'-'+theme+'-'+k} theme={theme}/>
       </div>
-      <div className="k-plate" style={{display:'flex',flexDirection:'column',gap:'12px',padding:'16px','--u':.48,alignSelf:'flex-start'}}>
+      <div className="k-plate kit-controls" style={{display:'flex',gap:'12px',padding:'16px','--u':.48,alignSelf:'flex-start'}}>
         {FRAMES().map((f,j)=>(
           <button key={f[0]} className="kit-btn" onClick={()=>setI(j)}><Chip state={i===j?'selected':'neutral'}>{f[0]}</Chip></button>
         ))}

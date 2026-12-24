@@ -13,6 +13,10 @@ function In({f=0,role='text',style,children}){
 function Count({to,f=0,decimals=0,children}){
   const [v,setV]=React.useState(0);
   React.useEffect(()=>{
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setV(to);
+      return;
+    }
     const start=performance.now()+f*1000/30, dur=800, from=0;
     let raf;
     const tick=(now)=>{

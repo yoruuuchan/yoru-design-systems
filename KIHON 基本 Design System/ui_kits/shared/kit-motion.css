@@ -12,3 +12,7 @@
 .ke-rule{animation:keRule var(--k-draw) var(--k-ease-text) both;transform-origin:left}
 .ke-grow-y{animation:keGrowY var(--k-pop-ms) var(--k-ease-pop-css) both;transform-origin:bottom}
 .ke-grow-x{animation:keGrowX var(--k-pop-ms) var(--k-ease-pop-css) both;transform-origin:left}
+
+@media (prefers-reduced-motion: reduce) {
+  .ke-text, .ke-panel, .ke-solid, .ke-rule, .ke-grow-y, .ke-grow-x { animation: none; }
+}

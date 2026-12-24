@@ -12,6 +12,10 @@ Every component in `web/` separates **interaction & accessibility semantics** fr
 
 ## Quick Start
 
+Copy `web/` into your app, then import its `index.ts` by relative path or map the `@glass-ds` alias below to it.
+The full entry point expects `react` and `react-dom` 19, `motion`, `vaul` and `@number-flow/react`.
+To try the CSS fallback, render `GlassSurface` directly. The provider example assumes an engine adapter supplied by the host.
+
 ```tsx
 import {
   GlassOpticalProvider,

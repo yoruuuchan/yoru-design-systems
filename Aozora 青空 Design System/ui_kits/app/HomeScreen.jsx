@@ -1,5 +1,4 @@
-// Home screen — gradient sky background with a hero card, a row of flavor
-// tiles, and a "today" promo. Uses the design system's Button, Card, Tag, Badge.
+// Home screen with a featured soda and a filterable flavor grid.
 
 function HomeScreen({ onOpenDetail, onOpenSettings }) {
   const { Card, Tag, Badge, Button, IconButton } = window.AozoraDesignSystem_e61996;
@@ -7,9 +6,9 @@ function HomeScreen({ onOpenDetail, onOpenSettings }) {
 
   const flavors = [
     { id:'soda',    name:'Soda',    jp:'蒼い空',    price: 280, hue:'linear-gradient(135deg,#0A84FF,#66B7FF)', tag:'Signature' },
-    { id:'citrus',  name:'Citrus',  jp:'柚の朝',    price: 320, hue:'linear-gradient(135deg,#FFE34D,#FFB199)', tag:'New' },
-    { id:'mint',    name:'Mint',    jp:'青葉の風',  price: 300, hue:'linear-gradient(135deg,#5FE3CC,#9DD2FF)' },
-    { id:'peach',   name:'Peach',   jp:'桃の昼',    price: 320, hue:'linear-gradient(135deg,#FFB199,#FF6B6B)' },
+    { id:'citrus',  name:'Citrus',  description:'Yuzu juice and sparkling water with a little grated peel. Bright, sharp and lightly bitter.',  jp:'柚の朝',    price: 320, hue:'linear-gradient(135deg,#FFE34D,#FFB199)', tag:'New' },
+    { id:'mint',    name:'Mint',    description:'Fresh mint leaves steeped in ice water, topped with a splash of soda.',    jp:'青葉の風',  price: 300, hue:'linear-gradient(135deg,#5FE3CC,#9DD2FF)' },
+    { id:'peach',   name:'Peach',   description:'White peach juice stirred into chilled soda, with a hint of lemon.',   jp:'桃の昼',    price: 320, hue:'linear-gradient(135deg,#FFB199,#FF6B6B)' },
   ];
 
   return (
@@ -35,7 +34,7 @@ function HomeScreen({ onOpenDetail, onOpenSettings }) {
 
       {/* Hero card */}
       <div style={{ padding: '4px 20px 16px', position:'relative', zIndex: 5 }}>
-        <Card tier="thick" tint="clear" padding="lg" radius="2xl" onClick={onOpenDetail}>
+        <Card tier="thick" tint="clear" padding="lg" radius="2xl" onClick={() => onOpenDetail?.(flavors[0])}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
             <div>
               <Badge tone="accent" variant="solid">LIMITED</Badge>
@@ -62,8 +61,8 @@ function HomeScreen({ onOpenDetail, onOpenSettings }) {
 
       {/* Flavor grid */}
       <div style={{ padding: '4px 20px 24px', display:'grid', gridTemplateColumns:'1fr 1fr', gap: 12, position:'relative', zIndex: 5 }}>
-        {flavors.map(f => (
-          <Card key={f.id} tier="regular" padding="none" radius="lg" onClick={onOpenDetail}
+        {flavors.filter(f => tab === 'all' || f.id === tab).map(f => (
+          <Card key={f.id} tier="regular" padding="none" radius="lg" onClick={() => onOpenDetail?.(f)}
                 style={{ overflow:'hidden', padding: 0, textAlign:'left' }}>
             <div style={{ height: 110, background: f.hue, position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
               <img src="../../assets/liquid-drop.svg" alt="" style={{ height: 80, opacity: 0.9 }}/>

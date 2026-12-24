@@ -1,7 +1,7 @@
 <!-- @dsCard group="Mobile App" viewport="900x900" name="Midnight FM — Mobile" subtitle="Phone frame: browse + player" -->
 <!-- @startingPoint section="Mobile App" subtitle="Midnight FM — vaporwave mobile player" viewport="900x900" -->
 <!doctype html><html><head>
-<meta charset="utf-8"><title>Midnight FM — Mobile</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Midnight FM — Mobile</title>
 <link rel="stylesheet" href="../../styles.css">
 <script src="../../assets/vendor/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
 <script src="../../assets/vendor/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
@@ -16,23 +16,38 @@
     font-family:var(--font-body);color:var(--text-primary);}
   .stage{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:48px;padding:32px;flex-wrap:wrap;}
   .caption{font-family:var(--font-display);font-size:10px;letter-spacing:.18em;color:var(--text-muted);margin-top:14px;text-align:center;}
+  .stage, .stage * { box-sizing: border-box; }
+  .stage button:focus-visible { outline: 2px solid var(--cyan) !important; outline-offset: 2px !important; }
+  @media (max-width: 900px) {
+    .stage { padding: 0; }
+    .stage[data-screen="browse"] .player, .stage[data-screen="player"] .browse, .caption { display: none; }
+  }
+  @media (max-width: 420px) {
+    .stage .phone { padding: 0 !important; border: 0 !important; border-radius: 0 !important; }
+    .stage .screen { border-radius: 0 !important; }
+  }
 </style></head><body>
 <div id="root"></div>
 <script type="text/babel" src="./Screens.jsx"></script>
 <script type="text/babel">
 function App(){
   const [screen, setScreen] = React.useState("browse");
+  const [track, setTrack] = React.useState(0);
+  function openTrack(i) {
+    setTrack(i);
+    setScreen("player");
+  }
   return (
-    <div className="stage">
-      <div>
+    <div className="stage" data-screen={screen}>
+      <div className="browse">
         <MNK_PhoneFrame>
-          <MNK_BrowseScreen onOpen={()=>setScreen("player")} />
+          <MNK_BrowseScreen onOpen={openTrack} />
         </MNK_PhoneFrame>
         <div className="caption">// 01 — BROWSE_</div>
       </div>
-      <div>
+      <div className="player">
         <MNK_PhoneFrame>
-          <MNK_PlayerScreen onMenu={()=>setScreen("browse")} />
+          <MNK_PlayerScreen track={track} onTrack={setTrack} onMenu={()=>setScreen("browse")} />
         </MNK_PhoneFrame>
         <div className="caption">// 02 — NOW PLAYING_</div>
       </div>

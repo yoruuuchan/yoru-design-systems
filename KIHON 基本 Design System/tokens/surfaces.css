@@ -70,7 +70,8 @@
 .k-control{background:var(--grad-control);border:1px solid var(--line);border-radius:var(--radius-control);box-shadow:var(--edge-raised),var(--shadow-control)}
 .k-well{background:var(--grad-well);border:1px solid var(--line);border-radius:var(--radius-control);box-shadow:var(--shadow-well)}
 .k-grain{position:relative}
-.k-grain::after{content:"";position:absolute;inset:0;background:var(--grain-url);background-size:280px;opacity:var(--grain-opacity);filter:var(--grain-invert);pointer-events:none;border-radius:inherit}
+.k-grain::after{content:""}
+.k-stage-grain,.k-grain::after{position:absolute;inset:0;background:var(--grain-url);background-size:280px;opacity:var(--grain-opacity);filter:var(--grain-invert);pointer-events:none;border-radius:inherit}
 .k-knurl{height:var(--knurl-h);background:var(--knurl);color:var(--line)}
 .k-pressed{box-shadow:var(--edge-pressed)}
 .k-engraved{text-shadow:var(--engrave)}

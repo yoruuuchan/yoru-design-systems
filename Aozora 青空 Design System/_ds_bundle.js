@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"AozoraDesignSystem_e61996","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Badge","sourcePath":"components/surface/Badge.jsx"},{"name":"Card","sourcePath":"components/surface/Card.jsx"},{"name":"Tag","sourcePath":"components/surface/Tag.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"416b97869a3d","components/buttons/IconButton.jsx":"e7f5e1017feb","components/feedback/Dialog.jsx":"af5d22f2d5c7","components/forms/Input.jsx":"b61b289ecfac","components/forms/Switch.jsx":"cfcd0fb9d326","components/navigation/Tabs.jsx":"a988e19e1ec2","components/surface/Badge.jsx":"1c7315e48e23","components/surface/Card.jsx":"2239d76af219","components/surface/Tag.jsx":"2dff74051d84","ui_kits/app/DetailScreen.jsx":"28cfb38843a1","ui_kits/app/HomeScreen.jsx":"79b2e8984586","ui_kits/app/SettingsScreen.jsx":"ca3d6bba0ed7","ui_kits/app/app-bundle.jsx":"0ce3f81dfad8","ui_kits/app/icons.jsx":"4a7db344c130","ui_kits/app/phone.jsx":"5297e6edc4d0"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"AozoraDesignSystem_e61996","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Badge","sourcePath":"components/surface/Badge.jsx"},{"name":"Card","sourcePath":"components/surface/Card.jsx"},{"name":"Tag","sourcePath":"components/surface/Tag.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"416b97869a3d","components/buttons/IconButton.jsx":"e7f5e1017feb","components/feedback/Dialog.jsx":"af5d22f2d5c7","components/forms/Input.jsx":"b61b289ecfac","components/forms/Switch.jsx":"cfcd0fb9d326","components/navigation/Tabs.jsx":"a988e19e1ec2","components/surface/Badge.jsx":"1c7315e48e23","components/surface/Card.jsx":"2239d76af219","components/surface/Tag.jsx":"2dff74051d84","ui_kits/app/DetailScreen.jsx":"520037b552ab","ui_kits/app/HomeScreen.jsx":"c03ac696f7f9","ui_kits/app/SettingsScreen.jsx":"ca3d6bba0ed7","ui_kits/app/app-bundle.jsx":"7d047c7ff8eb","ui_kits/app/icons.jsx":"4a7db344c130","ui_kits/app/phone.jsx":"5297e6edc4d0"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -981,8 +981,22 @@ try { (() => {
 // Detail screen — full-bleed colored hero with a glass info sheet underneath.
 
 function DetailScreen({
-  onBack
+  onBack,
+  flavor
 }) {
+  const {
+    id,
+    name,
+    jp,
+    price,
+    hue,
+    description
+  } = flavor ?? {
+    id: 'soda',
+    name: 'Soda',
+    jp: '蒼い空',
+    price: 280
+  };
   const {
     Card,
     Tag,
@@ -992,6 +1006,20 @@ function DetailScreen({
   } = window.AozoraDesignSystem_e61996;
   const [size, setSize] = React.useState('m');
   const [qty, setQty] = React.useState(1);
+  const sizes = [{
+    k: 's',
+    l: 'S · 350ml',
+    p: price
+  }, {
+    k: 'm',
+    l: 'M · 500ml',
+    p: price + 100
+  }, {
+    k: 'l',
+    l: 'L · 1L',
+    p: price + 300
+  }];
+  const total = sizes.find(option => option.k === size).p * qty;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
@@ -1003,7 +1031,7 @@ function DetailScreen({
     style: {
       height: 380,
       position: 'relative',
-      background: 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)',
+      background: id === 'soda' ? 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)' : hue,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -1067,7 +1095,7 @@ function DetailScreen({
       textTransform: 'uppercase',
       zIndex: 5
     }
-  }, "NO.0825 \xB7 \u84BC\u3044\u7A7A")), /*#__PURE__*/React.createElement("div", {
+  }, jp)), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       marginTop: -30,
@@ -1089,14 +1117,14 @@ function DetailScreen({
       lineHeight: 1,
       color: 'var(--aoz-kit-ink, var(--neutral-900))'
     }
-  }, "SODA"), /*#__PURE__*/React.createElement("div", {
+  }, name.toUpperCase()), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--font-sans)',
       fontSize: 13,
       color: 'var(--text-muted)',
       letterSpacing: '0.12em'
     }
-  }, "\u84BC\u3044\u7A7A\u3001\u51B7\u305F\u3044\u4E00\u676F\u3002"), /*#__PURE__*/React.createElement("div", {
+  }, jp, "\u3001\u51B7\u305F\u3044\u4E00\u676F\u3002"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -1127,7 +1155,7 @@ function DetailScreen({
       lineHeight: 1.55,
       color: 'var(--text-body)'
     }
-  }, "A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon \u2014 cool, clear, blue."), /*#__PURE__*/React.createElement("div", {
+  }, description ?? 'A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon — cool, clear, blue.'), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20
     }
@@ -1145,19 +1173,7 @@ function DetailScreen({
       display: 'flex',
       gap: 8
     }
-  }, [{
-    k: 's',
-    l: 'S · 350ml',
-    p: 280
-  }, {
-    k: 'm',
-    l: 'M · 500ml',
-    p: 380
-  }, {
-    k: 'l',
-    l: 'L · 1L',
-    p: 580
-  }].map(o => /*#__PURE__*/React.createElement("button", {
+  }, sizes.map(o => /*#__PURE__*/React.createElement("button", {
     key: o.k,
     onClick: () => setSize(o.k),
     style: {
@@ -1192,12 +1208,12 @@ function DetailScreen({
       gap: 6,
       flexWrap: 'wrap'
     }
-  }, /*#__PURE__*/React.createElement(Tag, null, "Sugar-free"), /*#__PURE__*/React.createElement(Tag, null, "0 kcal"), /*#__PURE__*/React.createElement(Tag, null, "Cold-fill"), /*#__PURE__*/React.createElement(Tag, null, "Recyclable")), /*#__PURE__*/React.createElement("div", {
+  }, id === 'soda' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Tag, null, "Sugar-free"), /*#__PURE__*/React.createElement(Tag, null, "0 kcal")), /*#__PURE__*/React.createElement(Tag, null, "Cold-fill"), /*#__PURE__*/React.createElement(Tag, null, "Recyclable")), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
       left: 12,
       right: 12,
-      bottom: 90,
+      bottom: 40,
       background: 'var(--aoz-kit-cta-bg, rgba(255,255,255,0.78))',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
@@ -1253,15 +1269,14 @@ function DetailScreen({
     leadingIcon: /*#__PURE__*/React.createElement(IcCart, {
       size: 16
     })
-  }, "Add \xB7 \xA5380"))));
+  }, "Add \xB7 \xA5", total))));
 }
 window.DetailScreen = DetailScreen;
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/app/DetailScreen.jsx", error: String((e && e.message) || e) }); }
 
 // ui_kits/app/HomeScreen.jsx
 try { (() => {
-// Home screen — gradient sky background with a hero card, a row of flavor
-// tiles, and a "today" promo. Uses the design system's Button, Card, Tag, Badge.
+// Home screen with a featured soda and a filterable flavor grid.
 
 function HomeScreen({
   onOpenDetail,
@@ -1285,6 +1300,7 @@ function HomeScreen({
   }, {
     id: 'citrus',
     name: 'Citrus',
+    description: 'Yuzu juice and sparkling water with a little grated peel. Bright, sharp and lightly bitter.',
     jp: '柚の朝',
     price: 320,
     hue: 'linear-gradient(135deg,#FFE34D,#FFB199)',
@@ -1292,12 +1308,14 @@ function HomeScreen({
   }, {
     id: 'mint',
     name: 'Mint',
+    description: 'Fresh mint leaves steeped in ice water, topped with a splash of soda.',
     jp: '青葉の風',
     price: 300,
     hue: 'linear-gradient(135deg,#5FE3CC,#9DD2FF)'
   }, {
     id: 'peach',
     name: 'Peach',
+    description: 'White peach juice stirred into chilled soda, with a hint of lemon.',
     jp: '桃の昼',
     price: 320,
     hue: 'linear-gradient(135deg,#FFB199,#FF6B6B)'
@@ -1376,7 +1394,7 @@ function HomeScreen({
     tint: "clear",
     padding: "lg",
     radius: "2xl",
-    onClick: onOpenDetail
+    onClick: () => onOpenDetail?.(flavors[0])
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -1456,12 +1474,12 @@ function HomeScreen({
       position: 'relative',
       zIndex: 5
     }
-  }, flavors.map(f => /*#__PURE__*/React.createElement(Card, {
+  }, flavors.filter(f => tab === 'all' || f.id === tab).map(f => /*#__PURE__*/React.createElement(Card, {
     key: f.id,
     tier: "regular",
     padding: "none",
     radius: "lg",
-    onClick: onOpenDetail,
+    onClick: () => onOpenDetail?.(f),
     style: {
       overflow: 'hidden',
       padding: 0,
@@ -2082,8 +2100,7 @@ Object.assign(window, {
 });
 
 // ─── HomeScreen.jsx ───
-// Home screen — gradient sky background with a hero card, a row of flavor
-// tiles, and a "today" promo. Uses the design system's Button, Card, Tag, Badge.
+// Home screen with a featured soda and a filterable flavor grid.
 
 function HomeScreen({
   onOpenDetail,
@@ -2107,6 +2124,7 @@ function HomeScreen({
   }, {
     id: 'citrus',
     name: 'Citrus',
+    description: 'Yuzu juice and sparkling water with a little grated peel. Bright, sharp and lightly bitter.',
     jp: '柚の朝',
     price: 320,
     hue: 'linear-gradient(135deg,#FFE34D,#FFB199)',
@@ -2114,12 +2132,14 @@ function HomeScreen({
   }, {
     id: 'mint',
     name: 'Mint',
+    description: 'Fresh mint leaves steeped in ice water, topped with a splash of soda.',
     jp: '青葉の風',
     price: 300,
     hue: 'linear-gradient(135deg,#5FE3CC,#9DD2FF)'
   }, {
     id: 'peach',
     name: 'Peach',
+    description: 'White peach juice stirred into chilled soda, with a hint of lemon.',
     jp: '桃の昼',
     price: 320,
     hue: 'linear-gradient(135deg,#FFB199,#FF6B6B)'
@@ -2198,7 +2218,7 @@ function HomeScreen({
     tint: "clear",
     padding: "lg",
     radius: "2xl",
-    onClick: onOpenDetail
+    onClick: () => onOpenDetail?.(flavors[0])
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -2278,12 +2298,12 @@ function HomeScreen({
       position: 'relative',
       zIndex: 5
     }
-  }, flavors.map(f => /*#__PURE__*/React.createElement(Card, {
+  }, flavors.filter(f => tab === 'all' || f.id === tab).map(f => /*#__PURE__*/React.createElement(Card, {
     key: f.id,
     tier: "regular",
     padding: "none",
     radius: "lg",
-    onClick: onOpenDetail,
+    onClick: () => onOpenDetail?.(f),
     style: {
       overflow: 'hidden',
       padding: 0,
@@ -2362,8 +2382,22 @@ window.HomeScreen = HomeScreen;
 // Detail screen — full-bleed colored hero with a glass info sheet underneath.
 
 function DetailScreen({
-  onBack
+  onBack,
+  flavor
 }) {
+  const {
+    id,
+    name,
+    jp,
+    price,
+    hue,
+    description
+  } = flavor ?? {
+    id: 'soda',
+    name: 'Soda',
+    jp: '蒼い空',
+    price: 280
+  };
   const {
     Card,
     Tag,
@@ -2373,6 +2407,20 @@ function DetailScreen({
   } = window.AozoraDesignSystem_e61996;
   const [size, setSize] = React.useState('m');
   const [qty, setQty] = React.useState(1);
+  const sizes = [{
+    k: 's',
+    l: 'S · 350ml',
+    p: price
+  }, {
+    k: 'm',
+    l: 'M · 500ml',
+    p: price + 100
+  }, {
+    k: 'l',
+    l: 'L · 1L',
+    p: price + 300
+  }];
+  const total = sizes.find(option => option.k === size).p * qty;
   return /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
@@ -2384,7 +2432,7 @@ function DetailScreen({
     style: {
       height: 380,
       position: 'relative',
-      background: 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)',
+      background: id === 'soda' ? 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)' : hue,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -2448,7 +2496,7 @@ function DetailScreen({
       textTransform: 'uppercase',
       zIndex: 5
     }
-  }, "NO.0825 \xB7 \u84BC\u3044\u7A7A")), /*#__PURE__*/React.createElement("div", {
+  }, jp)), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'relative',
       marginTop: -30,
@@ -2470,14 +2518,14 @@ function DetailScreen({
       lineHeight: 1,
       color: 'var(--aoz-kit-ink, var(--neutral-900))'
     }
-  }, "SODA"), /*#__PURE__*/React.createElement("div", {
+  }, name.toUpperCase()), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--font-sans)',
       fontSize: 13,
       color: 'var(--text-muted)',
       letterSpacing: '0.12em'
     }
-  }, "\u84BC\u3044\u7A7A\u3001\u51B7\u305F\u3044\u4E00\u676F\u3002"), /*#__PURE__*/React.createElement("div", {
+  }, jp, "\u3001\u51B7\u305F\u3044\u4E00\u676F\u3002"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
       alignItems: 'center',
@@ -2508,7 +2556,7 @@ function DetailScreen({
       lineHeight: 1.55,
       color: 'var(--text-body)'
     }
-  }, "A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon \u2014 cool, clear, blue."), /*#__PURE__*/React.createElement("div", {
+  }, description ?? 'A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon — cool, clear, blue.'), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 20
     }
@@ -2526,19 +2574,7 @@ function DetailScreen({
       display: 'flex',
       gap: 8
     }
-  }, [{
-    k: 's',
-    l: 'S · 350ml',
-    p: 280
-  }, {
-    k: 'm',
-    l: 'M · 500ml',
-    p: 380
-  }, {
-    k: 'l',
-    l: 'L · 1L',
-    p: 580
-  }].map(o => /*#__PURE__*/React.createElement("button", {
+  }, sizes.map(o => /*#__PURE__*/React.createElement("button", {
     key: o.k,
     onClick: () => setSize(o.k),
     style: {
@@ -2573,12 +2609,12 @@ function DetailScreen({
       gap: 6,
       flexWrap: 'wrap'
     }
-  }, /*#__PURE__*/React.createElement(Tag, null, "Sugar-free"), /*#__PURE__*/React.createElement(Tag, null, "0 kcal"), /*#__PURE__*/React.createElement(Tag, null, "Cold-fill"), /*#__PURE__*/React.createElement(Tag, null, "Recyclable")), /*#__PURE__*/React.createElement("div", {
+  }, id === 'soda' && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Tag, null, "Sugar-free"), /*#__PURE__*/React.createElement(Tag, null, "0 kcal")), /*#__PURE__*/React.createElement(Tag, null, "Cold-fill"), /*#__PURE__*/React.createElement(Tag, null, "Recyclable")), /*#__PURE__*/React.createElement("div", {
     style: {
       position: 'absolute',
       left: 12,
       right: 12,
-      bottom: 90,
+      bottom: 40,
       background: 'var(--aoz-kit-cta-bg, rgba(255,255,255,0.78))',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
@@ -2634,7 +2670,7 @@ function DetailScreen({
     leadingIcon: /*#__PURE__*/React.createElement(IcCart, {
       size: 16
     })
-  }, "Add \xB7 \xA5380"))));
+  }, "Add \xB7 \xA5", total))));
 }
 window.DetailScreen = DetailScreen;
 

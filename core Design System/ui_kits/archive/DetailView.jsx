@@ -13,9 +13,9 @@ const ArchiveDetail = ({ item, onClose }) => {
     >
       <div style={{ position:'relative', border:'1px solid var(--line)', background:'var(--abyss-950, var(--ink))' }}>
         <img
-          src={window.previewUrlFor(item, 380, 250)}
+          src={window.previewUrlFor(item)}
           alt={item.title}
-          style={{ width:'100%', display:'block', filter:'var(--filter-overexposed)' }}
+          style={{ width:'100%', aspectRatio:'380/250', objectFit:'cover', display:'block', filter:'var(--filter-overexposed)' }}
         />
         <GrainOverlay opacity={0.2} />
       </div>

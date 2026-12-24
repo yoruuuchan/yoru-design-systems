@@ -1,16 +1,23 @@
 // Detail screen — full-bleed colored hero with a glass info sheet underneath.
 
-function DetailScreen({ onBack }) {
+function DetailScreen({ onBack, flavor }) {
+  const { id, name, jp, price, hue, description } = flavor ?? { id:'soda', name:'Soda', jp:'蒼い空', price:280 };
   const { Card, Tag, Badge, Button, IconButton } = window.AozoraDesignSystem_e61996;
   const [size, setSize] = React.useState('m');
   const [qty, setQty]   = React.useState(1);
+  const sizes = [
+    { k: 's', l: 'S · 350ml', p: price },
+    { k: 'm', l: 'M · 500ml', p: price + 100 },
+    { k: 'l', l: 'L · 1L', p: price + 300 },
+  ];
+  const total = sizes.find(option => option.k === size).p * qty;
 
   return (
     <div style={{ position:'absolute', inset: 0, background:'var(--aoz-kit-screen-base, #fff)', overflowY:'auto' }}>
       {/* Hero */}
       <div style={{
         height: 380, position:'relative',
-        background: 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)',
+        background: id === 'soda' ? 'linear-gradient(135deg,#0A84FF 0%, #66B7FF 50%, #CFE8FF 100%)' : hue,
         display:'flex', alignItems:'center', justifyContent:'center',
         overflow:'hidden',
       }}>
@@ -29,7 +36,7 @@ function DetailScreen({ onBack }) {
                       writingMode: 'vertical-rl', textOrientation: 'mixed',
                       fontFamily:'var(--font-mono)', fontSize: 10, letterSpacing:'0.32em',
                       color: 'rgba(255,255,255,0.85)', textTransform:'uppercase', zIndex: 5 }}>
-          NO.0825 · 蒼い空
+          {jp}
         </div>
       </div>
 
@@ -43,9 +50,9 @@ function DetailScreen({ onBack }) {
 
         <h1 style={{ margin:'10px 0 4px', fontFamily:'var(--font-display)',
                      fontSize: 48, fontWeight: 900, letterSpacing:'-0.035em',
-                     lineHeight: 1, color:'var(--aoz-kit-ink, var(--neutral-900))' }}>SODA</h1>
+                     lineHeight: 1, color:'var(--aoz-kit-ink, var(--neutral-900))' }}>{name.toUpperCase()}</h1>
         <div style={{ fontFamily:'var(--font-sans)', fontSize: 13, color:'var(--text-muted)', letterSpacing:'0.12em' }}>
-          蒼い空、冷たい一杯。
+          {jp}、冷たい一杯。
         </div>
 
         <div style={{ display:'flex', alignItems:'center', gap: 8, marginTop: 14 }}>
@@ -55,14 +62,14 @@ function DetailScreen({ onBack }) {
         </div>
 
         <p style={{ marginTop: 16, fontFamily:'var(--font-sans)', fontSize: 14, lineHeight: 1.55, color:'var(--text-body)' }}>
-          A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon — cool, clear, blue.
+          {description ?? 'A clear sparkling soda with a hint of citrus salt. Refreshing on a hot afternoon — cool, clear, blue.'}
         </p>
 
         {/* Size picker */}
         <div style={{ marginTop: 20 }}>
           <div style={{ fontFamily:'var(--font-mono)', fontSize: 10, letterSpacing:'0.18em', color:'var(--text-muted)', textTransform:'uppercase', marginBottom: 8 }}>SIZE · サイズ</div>
           <div style={{ display:'flex', gap: 8 }}>
-            {[{k:'s',l:'S · 350ml',p:280},{k:'m',l:'M · 500ml',p:380},{k:'l',l:'L · 1L',p:580}].map(o => (
+            {sizes.map(o => (
               <button key={o.k} onClick={() => setSize(o.k)} style={{
                 flex: 1, padding: '12px 8px', border:'1.4px solid',
                 borderColor: size===o.k ? 'var(--blue-500)' : 'var(--stroke-subtle)',
@@ -79,15 +86,14 @@ function DetailScreen({ onBack }) {
 
         {/* Notes */}
         <div style={{ marginTop: 20, display:'flex', gap: 6, flexWrap:'wrap' }}>
-          <Tag>Sugar-free</Tag>
-          <Tag>0 kcal</Tag>
+          {id === 'soda' && <><Tag>Sugar-free</Tag><Tag>0 kcal</Tag></>}
           <Tag>Cold-fill</Tag>
           <Tag>Recyclable</Tag>
         </div>
 
-        {/* Sticky CTA */}
+        {/* Order summary */}
         <div style={{
-          position:'absolute', left: 12, right: 12, bottom: 90,
+          position:'absolute', left: 12, right: 12, bottom: 40,
           background: 'var(--aoz-kit-cta-bg, rgba(255,255,255,0.78))',
           backdropFilter: 'blur(24px) saturate(180%)',
           WebkitBackdropFilter: 'blur(24px) saturate(180%)',
@@ -101,7 +107,7 @@ function DetailScreen({ onBack }) {
             <span style={{ fontFamily:'var(--font-mono)', fontWeight: 700, width: 20, textAlign:'center', color:'var(--aoz-kit-ink, var(--neutral-900))' }}>{qty}</span>
             <button onClick={() => setQty(qty+1)} style={{ border:'none', background:'none', width: 32, height: 36, cursor:'pointer', color:'var(--aoz-kit-stepper-ink, var(--neutral-700))', fontSize: 18 }}>+</button>
           </div>
-          <Button block tone="brand" size="lg" leadingIcon={<IcCart size={16}/>}>Add · ¥380</Button>
+          <Button block tone="brand" size="lg" leadingIcon={<IcCart size={16}/>}>Add · ¥{total}</Button>
         </div>
       </div>
     </div>

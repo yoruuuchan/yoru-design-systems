@@ -122,10 +122,11 @@ lens. Apple supplies the selection model, arrow keys and snap.
 />
 ```
 
-- File: `web/GlassSegmented.tsx`. `role="radiogroup"`; every segment is a `radio`; arrow keys move
-  the selection; a hidden input carries `name`.
-- The track never turns to glass. One lens is the point, two lenses are a smudge.
-- Touching the control sets the pill to glass; dragging moves it 1:1 with rubber-band ends and
+- In `web/GlassSegmented.tsx` the selected radio is the only Tab stop. Arrow keys wrap and move
+  focus with the selection, following the [radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
+  A hidden input carries `name`. Pass `defaultValue` for local state, or update `value` in `onValueChange`.
+- The track and pill keep their material at rest. The `glass` prop controls press deformation.
+- Dragging moves the pill 1:1 with rubber-band ends and
   snaps to the nearest segment on release, with a velocity override of one segment.
 - Taps are handled by the segment buttons themselves (no pointer capture until a real drag), so
   click and drag never fight.

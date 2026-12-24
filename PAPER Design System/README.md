@@ -8,6 +8,8 @@ It is typography-first and photography-first. The grid does the thinking; the ma
 
 ---
 
+The photo essay includes six AI-generated winter studies in `assets/winter/`. Replace the images in the editor or change each image slot’s `src` and accessible label. Saved replacements take precedence over the sample images.
+
 ## The two modes
 
 The system has one type scale, one colour ramp, one 24-column page. What changes between modes is the *stock*, not the structure.
