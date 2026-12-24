@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"KIHONDesignSystem_bc9292","components":[{"name":"Arc","sourcePath":"components/data/Arc.jsx"},{"name":"Bar","sourcePath":"components/data/Bar.jsx"},{"name":"Ramp","sourcePath":"components/data/Ramp.jsx"},{"name":"Knurl","sourcePath":"components/frame/Knurl.jsx"},{"name":"Placeholder","sourcePath":"components/frame/Placeholder.jsx"},{"name":"Rule","sourcePath":"components/frame/Rule.jsx"},{"name":"Stage","sourcePath":"components/frame/Stage.jsx"},{"name":"Surface","sourcePath":"components/frame/Surface.jsx"},{"name":"Chip","sourcePath":"components/type/Chip.jsx"},{"name":"Label","sourcePath":"components/type/Label.jsx"},{"name":"Numeral","sourcePath":"components/type/Numeral.jsx"},{"name":"Text","sourcePath":"components/type/Text.jsx"}],"sourceHashes":{"components/data/Arc.jsx":"bfe2ee772658","components/data/Bar.jsx":"e194d4a895fe","components/data/Ramp.jsx":"4cec8e1f7169","components/frame/Knurl.jsx":"d01e6ade4ee6","components/frame/Placeholder.jsx":"b09439407fab","components/frame/Rule.jsx":"bf6ee0ef50e3","components/frame/Stage.jsx":"dc2cad362e2d","components/frame/Surface.jsx":"51de8c56ef6e","components/type/Chip.jsx":"d1ee9c389d64","components/type/Label.jsx":"49c147e7a3db","components/type/Numeral.jsx":"9c9686fa9d10","components/type/Text.jsx":"c7392404eb96","ui_kits/landscape/CompareFrame.jsx":"c206cf86e8f8","ui_kits/landscape/DataFrame.jsx":"54597210a2a4","ui_kits/landscape/StepFrame.jsx":"9040bf1e901e","ui_kits/landscape/TitleFrame.jsx":"3cee2a763129","ui_kits/portrait/CompareFrameP.jsx":"f4b08ff2196a","ui_kits/portrait/DataFrameP.jsx":"3ca2bd1079e5","ui_kits/portrait/StepFrameP.jsx":"62908297807e","ui_kits/portrait/TitleFrameP.jsx":"6c61f4e229e6","ui_kits/shared/kit-motion.jsx":"491850b2229d"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"KIHONDesignSystem_bc9292","components":[{"name":"Arc","sourcePath":"components/data/Arc.jsx"},{"name":"Bar","sourcePath":"components/data/Bar.jsx"},{"name":"Ramp","sourcePath":"components/data/Ramp.jsx"},{"name":"Knurl","sourcePath":"components/frame/Knurl.jsx"},{"name":"Placeholder","sourcePath":"components/frame/Placeholder.jsx"},{"name":"Rule","sourcePath":"components/frame/Rule.jsx"},{"name":"Stage","sourcePath":"components/frame/Stage.jsx"},{"name":"Surface","sourcePath":"components/frame/Surface.jsx"},{"name":"Chip","sourcePath":"components/type/Chip.jsx"},{"name":"Label","sourcePath":"components/type/Label.jsx"},{"name":"Numeral","sourcePath":"components/type/Numeral.jsx"},{"name":"Text","sourcePath":"components/type/Text.jsx"}],"sourceHashes":{"components/data/Arc.jsx":"bfe2ee772658","components/data/Bar.jsx":"e194d4a895fe","components/data/Ramp.jsx":"4cec8e1f7169","components/frame/Knurl.jsx":"d01e6ade4ee6","components/frame/Placeholder.jsx":"b09439407fab","components/frame/Rule.jsx":"bf6ee0ef50e3","components/frame/Stage.jsx":"dc2cad362e2d","components/frame/Surface.jsx":"51de8c56ef6e","components/type/Chip.jsx":"d1ee9c389d64","components/type/Label.jsx":"49c147e7a3db","components/type/Numeral.jsx":"9c9686fa9d10","components/type/Text.jsx":"c7392404eb96","ui_kits/landscape/CompareFrame.jsx":"c206cf86e8f8","ui_kits/landscape/DataFrame.jsx":"54597210a2a4","ui_kits/landscape/StepFrame.jsx":"9040bf1e901e","ui_kits/landscape/TitleFrame.jsx":"40275fb7723d","ui_kits/portrait/CompareFrameP.jsx":"f4b08ff2196a","ui_kits/portrait/DataFrameP.jsx":"3ca2bd1079e5","ui_kits/portrait/StepFrameP.jsx":"62908297807e","ui_kits/portrait/TitleFrameP.jsx":"41cebb3f5c4e","ui_kits/shared/kit-motion.jsx":"491850b2229d"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -990,22 +990,22 @@ function TitleFrame({
       flex: 1,
       display: 'flex',
       flexDirection: 'column',
-      gap: 'calc(30px * var(--u))'
+      gap: 'calc(42px * var(--u))'
     }
   }, /*#__PURE__*/React.createElement(In, {
     f: 4
   }, /*#__PURE__*/React.createElement(Text, {
     role: "display"
-  }, "\u8BA9\u65F6\u957F\u4ECE\u5185\u5BB9\u957F\u51FA\u6765")), /*#__PURE__*/React.createElement(In, {
+  }, "\u7ED9\u8FD9\u516B\u4E2A\u5B57", /*#__PURE__*/React.createElement("br", null), "\u4E24\u79D2\u949F")), /*#__PURE__*/React.createElement(In, {
     f: 12
   }, /*#__PURE__*/React.createElement(Text, {
     role: "subtitle",
     color: "muted"
-  }, "\u9605\u8BFB\u9884\u7B97 hold = max(26, \u6C49\u5B57\u6570 \xD7 7.5) \u5E27\u2014\u2014\u52A0\u4E00\u884C\u5B57\uFF0C\u7247\u5B50\u81EA\u5DF1\u53D8\u957F\u3002"))), /*#__PURE__*/React.createElement(In, {
+  }, "\u6BCF\u4E2A\u6C49\u5B57\u7559 7.5 \u5E27\uFF0C\u6700\u5C11\u505C\u7559 26 \u5E27\u3002"))), /*#__PURE__*/React.createElement(In, {
     f: 16,
     role: "panel",
     style: {
-      flex: '0 0 calc(430px * var(--u))'
+      flex: '0 0 calc(450px * var(--u))'
     }
   }, /*#__PURE__*/React.createElement(Surface, {
     level: "plate",
@@ -1016,10 +1016,10 @@ function TitleFrame({
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "k-label"
-  }, "Spec"), /*#__PURE__*/React.createElement(In, {
+  }, "\u9605\u8BFB\u65F6\u95F4"), /*#__PURE__*/React.createElement(In, {
     f: 20,
     role: "rule"
-  }, /*#__PURE__*/React.createElement(Rule, null)), [['fade', '8f'], ['stagger', '8f'], ['phase', '18f'], ['hold', '26f +']].map(([k, v]) => /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Rule, null)), [['字数', '8'], ['帧率', '30 fps'], ['停留', '60 f'], ['时长', '2.0 s']].map(([k, v]) => /*#__PURE__*/React.createElement("div", {
     key: k,
     style: {
       display: 'flex',
@@ -1027,14 +1027,15 @@ function TitleFrame({
       gap: 'calc(14px * var(--u))'
     }
   }, /*#__PURE__*/React.createElement("span", {
-    className: "k-data-tick",
+    className: "k-data-label",
     style: {
       flex: 1
     }
   }, k), /*#__PURE__*/React.createElement("span", {
     className: "k-data-tick",
     style: {
-      color: 'var(--accent)'
+      color: 'var(--ink)',
+      fontWeight: 700
     }
   }, v)))))));
 }
@@ -1373,21 +1374,21 @@ function TitleFrameP({
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'center',
-      gap: 'calc(34px * var(--u))'
+      gap: 'calc(52px * var(--u))'
     }
   }, /*#__PURE__*/React.createElement(In, {
     f: 4
   }, /*#__PURE__*/React.createElement(Text, {
     role: "display",
     style: {
-      fontSize: 'calc(var(--type-display-portrait) * var(--u))'
+      fontSize: 'calc(var(--type-display-portrait) * 1.22 * var(--u))'
     }
-  }, "\u8BA9\u65F6\u957F", /*#__PURE__*/React.createElement("br", null), "\u4ECE\u5185\u5BB9", /*#__PURE__*/React.createElement("br", null), "\u957F\u51FA\u6765")), /*#__PURE__*/React.createElement(In, {
+  }, "\u7ED9\u8FD9\u516B\u4E2A\u5B57", /*#__PURE__*/React.createElement("br", null), "\u4E24\u79D2\u949F")), /*#__PURE__*/React.createElement(In, {
     f: 12
   }, /*#__PURE__*/React.createElement(Text, {
     role: "subtitle",
     color: "muted"
-  }, "\u9605\u8BFB\u9884\u7B97\u4ECE\u5B57\u6570\u957F\u51FA\u6765\uFF0C", /*#__PURE__*/React.createElement("br", null), "\u52A0\u4E00\u884C\u5B57\uFF0C\u7247\u5B50\u81EA\u5DF1\u53D8\u957F\u3002"))));
+  }, "\u6BCF\u5B57\u7559 7.5 \u5E27\u3002", /*#__PURE__*/React.createElement("br", null), "\u6BCF\u79D2 30 \u5E27\uFF0C\u516B\u4E2A\u5B57\u6B63\u597D\u4E24\u79D2\u3002"))));
 }
 window.TitleFrameP = TitleFrameP;
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/portrait/TitleFrameP.jsx", error: String((e && e.message) || e) }); }

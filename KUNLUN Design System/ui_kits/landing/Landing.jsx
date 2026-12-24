@@ -44,26 +44,22 @@ const landingStyles = {
     fontFamily: '"Noto Sans SC", sans-serif', fontSize: 12, color: "var(--text-signal)",
     letterSpacing: "0.3em",
   },
-  navLinks: { display: "flex", gap: 28, fontSize: 11, fontWeight: 600,
+  navLinks: { display: "flex", gap: 28, fontSize: 13, fontWeight: 600,
     textTransform: "uppercase", letterSpacing: "var(--tracking-widest)", color: "var(--text-tertiary)" },
   hero: {
     position: "relative", zIndex: 1,
-    maxWidth: 1280, margin: "0 auto", padding: "72px 48px 56px",
+    maxWidth: 1280, margin: "0 auto", padding: "64px 48px 60px",
     display: "grid", gridTemplateColumns: "1.05fr 1fr", gap: 56, alignItems: "center",
   },
   eyebrow: {
     display: "inline-flex", alignItems: "center", gap: 10, marginBottom: 24,
-    fontSize: 11, fontWeight: 600, letterSpacing: "var(--tracking-widest)",
+    fontSize: 13, fontWeight: 600, letterSpacing: "var(--tracking-widest)",
     textTransform: "uppercase", color: "var(--text-signal)",
-    textShadow: "var(--text-glow-cyan)",
   },
-  eyebrowTick: { color: "var(--cyan-500)", animation: "kl-blink 1.6s steps(2, end) infinite" },
   title: {
-    fontFamily: "var(--font-display)", fontWeight: 900, fontSize: 80, lineHeight: 0.95,
+    fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "clamp(48px, 5.6vw, 80px)", lineHeight: 1.01,
     letterSpacing: "-0.01em", margin: 0,
-    background: "linear-gradient(180deg, var(--text-primary) 30%, var(--accent) 110%)",
-    WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent",
-    textShadow: "var(--text-glow-cyan)",
+    color: "var(--text-primary)",
   },
   subtitle: {
     marginTop: 28, fontSize: 16, lineHeight: 1.6,
@@ -71,10 +67,9 @@ const landingStyles = {
   },
   cjkTitle: {
     fontFamily: '"Noto Sans SC", sans-serif', fontSize: 18,
-    color: "var(--text-signal)", letterSpacing: "0.5em", marginTop: 16,
+    color: "var(--text-signal)", letterSpacing: "0.16em", marginTop: 16,
   },
   ctaRow: { display: "flex", gap: 14, marginTop: 36, alignItems: "center" },
-  ctaMeta: { fontSize: 10, color: "var(--text-tertiary)", letterSpacing: "var(--tracking-wide)" },
   statStrip: {
     position: "relative", zIndex: 1,
     maxWidth: 1280, margin: "0 auto", padding: "0 48px 64px",
@@ -143,7 +138,7 @@ function BootTerminal() {
     return () => clearInterval(id);
   }, []);
 
-  return <Terminal title="kunlun://core-9" lines={lines} showInput={false} height={420} />;
+  return <Terminal title="kunlun://core-9" lines={lines} showInput={false} height={344} />;
 }
 
 function Landing() {
@@ -159,10 +154,10 @@ function Landing() {
           <span style={landingStyles.navCjk}>昆 仑</span>
         </div>
         <div style={landingStyles.navLinks}>
-          <span>// PRODUCT</span>
-          <span>// SYSTEMS</span>
-          <span>// DOCS</span>
-          <span>// PRICING</span>
+          <span>PRODUCT</span>
+          <span>SYSTEMS</span>
+          <span>DOCS</span>
+          <span>PRICING</span>
         </div>
         <div style={{ display: "flex", gap: 10 }}>
           <Button variant="ghost" size="sm">SIGN IN</Button>
@@ -173,20 +168,16 @@ function Landing() {
       <section style={landingStyles.hero}>
         <div>
           <div style={landingStyles.eyebrow}>
-            <span style={landingStyles.eyebrowTick}>▮</span>
-            // CORE-9 ONLINE · v0.1.0 · BUILD 0xA7F3
+            CORE-9 ONLINE
           </div>
-          <h1 style={landingStyles.title}>OPERATIONS<br/>COMPUTE,<br/>RECLAIMED.</h1>
-          <div style={landingStyles.cjkTitle}>运 维 计 算 · 重 新 接 管</div>
+          <h1 style={landingStyles.title}>OPERATIONS<br/>COMPUTE,<br/><span style={{color: "var(--text-signal)"}}>RECLAIMED.</span></h1>
+          <div style={landingStyles.cjkTitle}>运维计算，重新接管</div>
           <p style={landingStyles.subtitle}>
-            KUNLUN is the industrial-grade ops layer for autonomous infrastructure.
-            Run reactors, fleets, and data planes from one chamfered, glowing,
-            uncompromising terminal.
+            Track reactor output, inspect a network spike and isolate a failing node from one terminal.
           </p>
           <div style={landingStyles.ctaRow}>
             <Button size="lg" iconRight={<span>▸</span>}>BOOT THE CORE</Button>
             <Button size="lg" variant="secondary">READ THE WHITEPAPER</Button>
-            <span style={landingStyles.ctaMeta}>· no credit card · sector-A access</span>
           </div>
         </div>
         <div>
@@ -195,23 +186,20 @@ function Landing() {
       </section>
 
       <section style={landingStyles.statStrip}>
-        <ChartCard label="// CORE OUTPUT" value="142.3" unit="MW" delta="+12.4%"
+        <ChartCard label="CORE OUTPUT" value="142.3" unit="MW" delta="+12.4%"
                    deltaDirection="up" series={[100,110,105,120,132,128,142]}
                    badge={<StatusPill status="online">LIVE</StatusPill>} />
-        <ChartCard label="// EDGE LATENCY" value="08.4" unit="ms" delta="-1.2"
+        <ChartCard label="EDGE LATENCY" value="8.4" unit="ms" delta="-1.2"
                    deltaDirection="down" series={[14,12,13,11,10,9,8.4]} />
-        <ChartCard label="// NODES UP" value="218" unit="/ 224" delta="97.3%"
+        <ChartCard label="NODES UP" value="218" unit="/ 224" delta="97.3%"
                    deltaDirection="flat" series={[210,215,218,219,217,220,218]} />
-        <ChartCard label="// INCIDENTS · 24H" value="03" delta="-2 from yesterday"
+        <ChartCard label="INCIDENTS · 24H" value="3" delta="-2 from yesterday"
                    deltaDirection="down" badge={<Badge variant="warn">REVIEW</Badge>} />
       </section>
 
       <section style={landingStyles.features}>
         <header style={landingStyles.featuresHead}>
-          <h2 style={landingStyles.featuresTitle}>// CAPABILITIES</h2>
-          <span style={{ fontSize: 11, color: "var(--text-tertiary)", letterSpacing: "var(--tracking-wide)" }}>
-            ── 04 of 12 surfaced
-          </span>
+          <h2 style={landingStyles.featuresTitle}>CAPABILITIES</h2>
         </header>
         <div style={landingStyles.featGrid}>
           {[
@@ -230,8 +218,7 @@ function Landing() {
           ].map(f => (
             <article key={f.idx} style={landingStyles.feat}>
               <div style={landingStyles.featIdx}>
-                <span>// {f.idx} · {f.id}</span>
-                <span style={{color:"var(--cyan-700)"}}>[+]</span>
+                <span>{f.id}</span>
               </div>
               <h3 style={landingStyles.featTitle}>{f.title}</h3>
               <p style={landingStyles.featBody}>{f.body}</p>
@@ -241,9 +228,8 @@ function Landing() {
       </section>
 
       <footer style={landingStyles.footer}>
-        <span>// KUNLUN · 昆仑 · DESIGN SYSTEM v0.1.0</span>
-        <span>// 37.5414° N · 112.9180° E · SECTOR-A</span>
-        <span>// © 2026 · NODE-07</span>
+        <span>KUNLUN · 昆仑</span>
+        <span>© 2026</span>
       </footer>
     </div>
   );

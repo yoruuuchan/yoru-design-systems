@@ -9,24 +9,22 @@ const ArchiveDetail = ({ item, onClose }) => {
       size="lg"
       onClose={onClose}
       status={`${item.meta.size} · ${item.meta.dims} · ${item.meta.date}`}
-      style={{ width: 380 }}
+      style={{ width: '100%' }}
     >
       <div style={{ position:'relative', border:'1px solid var(--line)', background:'var(--abyss-950, var(--ink))' }}>
         <img
           src={window.previewUrlFor(item)}
           alt={item.title}
-          style={{ width:'100%', aspectRatio:'380/250', objectFit:'cover', display:'block', filter:'var(--filter-overexposed)' }}
+          style={{ width:'100%', aspectRatio:'4/3', objectFit:'cover', display:'block', filter:'var(--filter-overexposed)' }}
         />
-        <GrainOverlay opacity={0.2} />
+        <GrainOverlay opacity={0.13} />
       </div>
       <div style={{ marginTop: 8, display:'flex', gap:6, flexWrap:'wrap' }}>
         <Tag variant={item.tone} bracketed>{item.tag}</Tag>
-        <Tag variant="default" bracketed>{item.meta.dims}</Tag>
-        <Tag variant="ink" bracketed>archived</Tag>
       </div>
       <p style={{
           margin:'10px 0 0',
-          fontFamily:'var(--font-body-serif)', fontSize:14, lineHeight:1.55,
+          fontFamily:'var(--font-body-serif)', fontSize:16, lineHeight:1.55,
           color:'var(--ink)',
         }}>
         <em>"{item.note}"</em>

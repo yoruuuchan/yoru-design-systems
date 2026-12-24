@@ -17,6 +17,8 @@ Read these in order depending on your task:
 4. **Component dossiers & HIG ground truth:** [`components/README.md`](components/README.md) & [`references/apple/component-index.md`](references/apple/component-index.md).
 5. **Key reference implementations:** [`references/open-source/INDEX.md`](references/open-source/INDEX.md) — anchored by **`bilalgursen/liquid-glass`** (WebGL2 SDF / DOM snapshot / UBO controls / Distortion Waves, MIT) alongside `Kyant0/AndroidLiquidGlass` (Compose AGSL) and `9und30/glassy-liquid`.
 
+In the showcase, pass a single high-contrast shape behind the lens rim to reveal refraction. Place small measurements on a quiet tint. Skip crosshairs and extra rings that compete with the optical edge.
+
 ## Six Non-Negotiable Rules
 
 1. **GLASS owns the material:** `dew` and `prism` stay at **`0 px` backdrop blur**; never substitute frosted blur where clear refraction belongs.

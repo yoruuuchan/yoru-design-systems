@@ -17,9 +17,9 @@ User-confirmed direction:
 - **Purpose**: real product UI (App + website), not just poster art.
 - **Vibe**: blue-sky + bottle-droplet cool; abstract 3D glass/liquid imagery, no real photos.
 - **Palette**: bright iOS blue + near-white + sun-yellow accent.
-- **Glass intensity**: ~70% — full liquid-glass cards/buttons/dialogs.
+- **Glass intensity.** Give the main drop and its colored backdrop room to show through. Use glass for the hero, floating navigation and overlays. Rest repeated names and prices on solid sheets.
 - **Type**: Chinese-primary (PingFang SC / 思源黑体) with Japanese-Latin mix (Noto Sans JP / Inter).
-- **Layout voice**: huge headline + tiny caption, strong contrast (poster grammar).
+- **Layout voice.** One large headline with a concise, legible Japanese caption.
 
 If you re-attach a real codebase or Figma later, point me at it and I'll fold its components in.
 
@@ -29,7 +29,7 @@ If you re-attach a real codebase or Figma later, point me at it and I'll fold it
 
 Short. Clear. A little bit poetic. Not corporate, not jokey.
 
-- **Casing.** Title Case for product names (Aozora Pro, Citrus Spark); Sentence case elsewhere. ALL-CAPS reserved for tiny letter-spaced eyebrows (`SUMMER · 2026`, `VOL.05`).
+- **Casing.** Use title case for product names, sentence case for supporting copy and capitals for the hero wordmark. A single seasonal badge can carry the offer.
 - **Person.** Speaks to *you*, never *we / our*. "Stay clear" beats "We help you stay hydrated."
 - **Punctuation.** Em-dashes ( — ) and middle dots ( · ) carry rhythm. No exclamation marks except in promo banners.
 - **Mixed scripts.** Headlines pair Latin + CJK gloss: `SODA / 蒼い空`, `Refill / 補充`. One is big, the other rides as a 60–70% smaller subline.
@@ -51,7 +51,7 @@ Tone samples (good vs not):
 
 **Colors.** Primary `--blue-500` (`#0A84FF`), accent `--sun-400` (`#FFE34D`), neutrals biased slightly blue so white reads as sky-lit paper, never screen-gray. Semantic green/orange/red borrowed from iOS-system palettes. Supporting hues (mint, coral, peach, lilac) appear only in illustration and badges.
 
-**Type.** Inter for Latin, Noto Sans JP for Japanese, PingFang SC / 思源黑体 for Chinese (system stack). Display sizes go BIG — `--text-display-xl` is 200px; body stays calm at 14–16px. Huge gap between `--text-2xl` (28) and `--text-display-xs` (48): the voice is either headline or caption, almost nothing in between. Tracking is tight on display (`-0.03em`), wide on tiny all-caps (`0.16em`).
+**Type.** Inter for Latin, Noto Sans JP for Japanese, PingFang SC / 思源黑体 for Chinese. Use the large display scale for the hero, 14–16px for body text and natural tracking for Japanese. Keep product names and prices prominent at phone width.
 
 **Spacing.** 4px base. Generous — when in doubt, double it.
 
@@ -69,7 +69,7 @@ Tone samples (good vs not):
 
 **Borders.** Hairline strokes (`--stroke-hairline`, 8% blue) are the default. Glass strokes (`--glass-stroke`, 55% white) for translucent surfaces. Brand blue at full strength only on focus.
 
-**Layout.** Fixed top nav (thin glass) and optional bottom tab bar (thin glass) on mobile. Big hero, then bento-style content cards. Posters use a vertical eyebrow (vertical-rl writing) + huge centered roman headline + tiny corner caption.
+**Layout.** Use thin glass for navigation with enough tint to mask moving text. Pair a large drop with one headline. Keep product cards simple and put the essential offer next to the product.
 
 **Imagery.** Pure abstract — 3D glass blobs, liquid drops, droplet scatters, soft suns. All SVG, all in the palette. Never real photos. Never iconographic illustration.
 

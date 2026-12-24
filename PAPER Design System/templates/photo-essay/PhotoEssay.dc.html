@@ -14,11 +14,15 @@
 <script src="./ds-base.js"></script>
 <script src="../../assets/image-slot.js"></script>
 <style>body{margin:0;background:var(--surface-page)}body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;background-image:var(--tex-grain);opacity:var(--grain,.035);mix-blend-mode:multiply}
+@media (min-width: 801px) and (max-width: 1110px) {
+  .pe-story h1 { font-size: 5.9vw !important; }
+  .pe-story .pe-pair { gap: 5vw !important; }
+}
 @media (max-width: 800px) {
   .pe-story { padding: 24px 6vw 64px !important; }
   .pe-story header, .pe-story footer { flex-wrap: wrap; gap: 16px !important; }
   .pe-story nav { flex-wrap: wrap; gap: 14px !important; }
-  .pe-story h1 { font-size: clamp(44px, 14vw, 72px) !important; }
+  .pe-story h1 { font-size: clamp(42px, 15.5vw, 76px) !important; }
   .pe-story .pe-pair { grid-template-columns: minmax(0, 1fr) !important; gap: 32px !important; margin-top: 40px !important; }
   .pe-story .pe-meta { display: grid !important; grid-template-columns: 1fr 1fr; gap: 18px !important; margin-top: 24px !important; }
   .pe-story figure { margin-top: 40px !important; }
@@ -27,32 +31,32 @@
 </helmet>
 <article class="pe-story" style="max-width:1180px;margin:0 auto;padding:40px 64px 80px;font-family:var(--font-serif);color:var(--text-body)">
 <header style="display:flex;align-items:baseline;justify-content:space-between;gap:32px;padding-bottom:12px">
-<span style="font-family:var(--font-display);font-size:19px;letter-spacing:.42em;text-transform:uppercase;color:var(--text-display)">Paper</span>
-<nav style="display:flex;gap:24px;font-family:var(--font-sans);font-size:12.5px;letter-spacing:.08em;color:var(--text-secondary)"><a href="#" style="border-bottom:0">Essays</a><a href="#" style="border-bottom:0">Portfolio</a><a href="#" style="border-bottom:0">Archive</a><a href="#" style="border-bottom:0">Colophon</a></nav>
+<span style="font-family:var(--font-display);font-size:28px;letter-spacing:.25em;text-transform:uppercase;color:var(--text-display)">Paper</span>
+<nav style="display:flex;gap:24px;font-family:var(--font-sans);font-size:14px;letter-spacing:.045em;color:var(--text-secondary)"><a href="#" style="border-bottom:0">Essays</a><a href="#" style="border-bottom:0">Portfolio</a><a href="#" style="border-bottom:0">Archive</a><a href="#" style="border-bottom:0">Colophon</a></nav>
 </header>
 <div style="height:1px;background:var(--rule-hair)"></div>
-<div style="display:flex;justify-content:space-between;padding-top:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)"><span>Issue Nº 04 — Northern Light</span><span>Photo Essay</span></div>
+<div style="display:flex;justify-content:space-between;padding-top:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)"><span>Issue Nº 04</span><span>Northern Light</span></div>
 
-<div class="pe-pair" style="display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;margin-top:96px">
+<div class="pe-pair" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:60px">
 <div>
-<div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-accent)">Photo Essay</div>
-<h1 style="font-family:var(--font-display);font-weight:400;font-size:88px;line-height:.98;letter-spacing:-.014em;color:var(--text-display);margin:16px 0 0;max-width:11ch">The Slow Return of <em style="font-style:italic">Winter Light</em></h1>
-<p style="font-family:var(--font-serif);font-style:italic;font-size:19px;line-height:1.55;color:var(--text-secondary);margin:24px 0 0;max-width:44ch">A study of a Baltic winter in six images, from the first frost to the thaw.</p>
+<div style="font-family:var(--font-sans);font-size:14px;letter-spacing:.04em;color:var(--text-accent)">Photo Essay</div>
+<h1 style="font-family:var(--font-display);font-weight:400;font-size:clamp(68px,7.2vw,104px);line-height:.94;letter-spacing:-.036em;color:var(--text-display);margin:20px 0 0;max-width:11ch">The Slow<br>Return of<br><em style="font-style:italic">Winter Light</em></h1>
+<p style="font-family:var(--font-serif);font-style:italic;font-size:21px;line-height:1.5;color:var(--text-secondary);margin:32px 0 0;max-width:34ch">A study of a Baltic winter in six images, from the first frost to the thaw.</p>
 </div>
 <div style="position:relative;aspect-ratio:4/5;background:var(--placeholder-tone);box-shadow:inset 0 0 0 1px var(--frame-edge);overflow:hidden;filter:var(--photo-filter,none)"><image-slot id="pe-hero" src="../../assets/winter/hero.webp" role="img" aria-label="A red hut above snow-covered dunes" shape="rect" placeholder="Opening plate — 4:5"></image-slot></div>
 </div>
 
-<div class="pe-meta" style="display:flex;gap:48px;flex-wrap:wrap;margin-top:64px;padding:12px 0;border-top:1px solid var(--rule-hair)">
-<div><div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)">Words</div><div style="font-size:15px;margin-top:5px">PAPER studio</div></div>
-<div><div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)">Images</div><div style="font-size:15px;margin-top:5px">AI-generated studies</div></div>
-<div><div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)">Published</div><div style="font-size:15px;margin-top:5px">March 2026</div></div>
-<div><div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint)">Reading</div><div style="font-size:15px;margin-top:5px">2 min</div></div>
+<div class="pe-meta" style="display:flex;gap:48px;flex-wrap:wrap;margin-top:36px;padding:12px 0;border-top:1px solid var(--rule-hair)">
+<div><div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary)">Words</div><div style="font-size:15px;margin-top:5px">PAPER studio</div></div>
+<div><div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary)">Images</div><div style="font-size:15px;margin-top:5px">AI-generated studies</div></div>
+<div><div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary)">Published</div><div style="font-size:15px;margin-top:5px">March 2026</div></div>
+<div><div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary)">Reading</div><div style="font-size:15px;margin-top:5px">2 min</div></div>
 </div>
 
 <div class="pe-pair" style="display:grid;grid-template-columns:3fr 2fr;gap:64px;margin-top:64px;align-items:start">
 <div>
-<p style="font-size:17px;line-height:1.68;margin:0"><span style="float:left;font-family:var(--font-display);font-size:58px;line-height:.84;padding:4px 9px 0 0;color:var(--text-display)">T</span>he road north empties in November. What remains is a particular quality of light that arrives late, stays low, and leaves early — an hour, then two, then a whole afternoon of it by February.<sup style="font-size:.62em;line-height:0;vertical-align:super;font-family:var(--font-mono);color:var(--text-accent)">1</sup></p>
-<p style="font-size:17px;line-height:1.68;margin:0;text-indent:1.5em">We kept a notebook of the returns. Sunrise times, film stock, the temperature at the moment of exposure. The record is unremarkable on its own and becomes something else entirely when read in sequence.</p>
+<p style="font-size:19px;line-height:1.65;margin:0"><span style="float:left;font-family:var(--font-display);font-size:66px;line-height:.84;padding:4px 9px 0 0;color:var(--text-display)">T</span>he road north empties in November. What remains is a particular quality of light that arrives late, stays low, and leaves early — an hour, then two, then a whole afternoon of it by February.<sup style="font-size:.62em;line-height:0;vertical-align:super;font-family:var(--font-mono);color:var(--text-accent)">1</sup></p>
+<p style="font-size:19px;line-height:1.65;margin:0;text-indent:1.5em">We kept a notebook of the returns. Sunrise times, film stock, the temperature at the moment of exposure. The record is unremarkable on its own and becomes something else entirely when read in sequence.</p>
 <p lang="zh" style="font-family:var(--font-serif);font-size:15.5px;line-height:1.9;color:var(--text-secondary);margin:20px 0 0">光线回来的那几周，我们几乎不说话，只记录时间和温度。</p>
 </div>
 <div>
@@ -78,11 +82,11 @@
 <sc-if value="{{ showNotes }}" hint-placeholder-val="{{ true }}">
 <div class="pe-pair" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px">
 <div style="border-top:1px solid var(--rule-hair);padding-top:12px">
-<div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);margin-bottom:12px">Notes</div>
+<div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary);margin-bottom:12px">Notes</div>
 <div style="display:grid;grid-template-columns:22px 1fr;gap:4px;font-family:var(--font-sans);font-size:12.5px;line-height:1.55;color:var(--text-muted)"><span style="font-family:var(--font-mono);color:var(--text-accent)">1.</span><span>The six plates follow an imagined winter on the Baltic coast.</span><span style="font-family:var(--font-mono);color:var(--text-accent)">2.</span><span>The opening plate and the final three share a 4 × 5 frame.</span></div>
 </div>
 <div style="border-top:1px solid var(--rule-hair);padding-top:12px">
-<div style="font-family:var(--font-sans);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-faint);margin-bottom:12px">Credits</div>
+<div style="font-family:var(--font-sans);font-size:12px;letter-spacing:.06em;color:var(--text-secondary);margin-bottom:12px">Credits</div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--rule-hair);font-family:var(--font-sans);font-size:12.5px;color:var(--text-muted)"><span>Images</span><span style="font-family:var(--font-serif);font-size:15px;color:var(--text-body)">AI-generated studies</span></div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--rule-hair);font-family:var(--font-sans);font-size:12.5px;color:var(--text-muted)"><span>Words</span><span style="font-family:var(--font-serif);font-size:15px;color:var(--text-body)">PAPER studio</span></div>
 <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--rule-hair);font-family:var(--font-sans);font-size:12.5px;color:var(--text-muted)"><span>Series</span><span style="font-family:var(--font-serif);font-size:15px;color:var(--text-body)">Northern Light</span></div>

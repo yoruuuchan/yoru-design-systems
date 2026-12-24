@@ -5,6 +5,8 @@ user-invocable: true
 ---
 
 Read the README.md file within this skill, and explore the other available files.
+Keep the moon phases, paired masthead rules and overprinted closing character. Set cover asides level. Balance the closing headline with spacing and line breaks, leaving off decorative strokes and dash bullets.
+
 For Xiaohongshu card sets there is a fixed production loop and it is not optional:
 `blocks[]` → `usePagination()` → **selftest** → real headless render → contact sheet → look at it → fix → re-render → PNG.
 Run `node ui_kits/xiaohongshu/export_cards.mjs --check` before claiming a card set is finished (it runs a golden-geometry selftest first, so a rendering environment that silently drifts still gets caught);

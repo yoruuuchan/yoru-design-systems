@@ -224,11 +224,11 @@ function Chat() {
           <Input prefix="⌕" placeholder="search threads..." size="sm" />
         </div>
         <div style={chatStyles.convo}>
-          <div style={chatStyles.convoLabel}>// TODAY</div>
+          <div style={chatStyles.convoLabel}>TODAY</div>
           {convos.slice(0, 3).map(c => (
             <ConvoItem key={c.id} c={c} active={activeId === c.id} onClick={() => setActiveId(c.id)} />
           ))}
-          <div style={chatStyles.convoLabel}>// EARLIER</div>
+          <div style={chatStyles.convoLabel}>EARLIER</div>
           {convos.slice(3).map(c => (
             <ConvoItem key={c.id} c={c} active={activeId === c.id} onClick={() => setActiveId(c.id)} />
           ))}
@@ -246,7 +246,7 @@ function Chat() {
       <main style={chatStyles.main}>
         <header style={chatStyles.topbar}>
           <div style={chatStyles.thread}>
-            <span style={chatStyles.threadTitle}>// Reactor anomaly · NODE-07 coolant</span>
+            <span style={chatStyles.threadTitle}>Reactor anomaly · NODE-07 coolant</span>
             <span style={chatStyles.threadMeta}>
               MOSS-CLASS AGENT · v0.1.0 · 24 MESSAGES · STARTED 19:54:01
             </span>
@@ -268,7 +268,7 @@ function Chat() {
                   <span style={{...chatStyles.msgWho, color: "var(--text-warn)", textShadow:"var(--text-glow-amber)"}}>MOSS · v0.1.0</span>
                   <span>thinking...</span>
                 </div>
-                <Loading label="// PROCESSING TELEMETRY" />
+                <Loading label="PROCESSING TELEMETRY" />
               </div>
             </div>
           )}
@@ -280,7 +280,7 @@ function Chat() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) send(e); }}
-            placeholder="// MESSAGE MOSS · Enter to send · Shift+Enter for newline"
+            placeholder="Message MOSS"
             rows={2}
             autoFocus
           />

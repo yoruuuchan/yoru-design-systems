@@ -48,9 +48,9 @@
       .ribbon-a {
         position: absolute;
         left: -10%;
-        top: 26%;
+        top: 30%;
         width: 122%;
-        height: 126px;
+        height: 108px;
         transform: rotate(-11deg);
         background: linear-gradient(
           90deg,
@@ -62,32 +62,15 @@
         );
         border-radius: 999px;
       }
-      .ribbon-b {
-        position: absolute;
-        left: 8%;
-        top: 56%;
-        width: 105%;
-        height: 58px;
-        transform: rotate(9deg);
-        background: linear-gradient(
-          90deg,
-          rgba(45, 212, 191, 0) 0%,
-          rgba(52, 211, 153, 0.78) 26%,
-          rgba(56, 189, 248, 0.85) 60%,
-          rgba(251, 146, 60, 0.82) 86%,
-          rgba(251, 146, 60, 0) 100%
-        );
-        border-radius: 999px;
-      }
       .orb-cool {
         position: absolute;
-        left: 29%;
+        left: 33%;
         top: 12%;
         width: 240px;
         height: 240px;
         border-radius: 999px;
         background: radial-gradient(circle at 34% 32%, #e0f7ff 0%, #38bdf8 34%, #1d4ed8 72%, rgba(15, 23, 42, 0) 100%);
-        opacity: 0.9;
+        opacity: 0.83;
       }
       .orb-warm {
         position: absolute;
@@ -118,22 +101,6 @@
         );
         border-radius: 999px;
       }
-      .day-ribbon-b {
-        position: absolute;
-        left: 12%;
-        top: 60%;
-        width: 96%;
-        height: 46px;
-        transform: rotate(8deg);
-        background: linear-gradient(
-          90deg,
-          rgba(14, 165, 233, 0) 0%,
-          rgba(45, 212, 191, 0.45) 30%,
-          rgba(99, 102, 241, 0.36) 68%,
-          rgba(244, 114, 182, 0) 100%
-        );
-        border-radius: 999px;
-      }
       .day-orb-cool {
         position: absolute;
         left: 31%;
@@ -155,59 +122,12 @@
         opacity: 0.76;
       }
 
-      /* Crisp optical geometry rings & architectural hairlines to showcase zero-blur bevel bending */
-      .opt-ring-lg {
-        position: absolute;
-        left: 24%;
-        top: -8%;
-        width: 560px;
-        height: 560px;
-        border-radius: 999px;
-        border: 1.5px solid rgba(255, 255, 255, 0.34);
-      }
-      .opt-ring-sm {
-        position: absolute;
-        left: 34%;
-        top: 8%;
-        width: 368px;
-        height: 368px;
-        border-radius: 999px;
-        border: 1px solid rgba(125, 211, 252, 0.34);
-      }
-      [data-theme="daylight"] .opt-ring-lg {
-        border-color: rgba(15, 23, 42, 0.22);
-      }
-      [data-theme="daylight"] .opt-ring-sm {
-        border-color: rgba(29, 78, 216, 0.26);
-      }
-
-      .hair-h {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
-        height: 1px;
-        background: rgba(255, 255, 255, 0.14);
-      }
-      .hair-v {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.14);
-      }
-      [data-theme="daylight"] .hair-h,
-      [data-theme="daylight"] .hair-v {
-        background: rgba(15, 23, 42, 0.11);
-      }
-
-      /* Bold display typography tucked partly behind the lower edge of the prism card */
+      /* The wordmark sits on the optical stage, behind movable lenses. */
       .bg-headline {
         position: absolute;
         left: 40px;
         bottom: 102px;
-        font-size: 86px;
+        font-size: clamp(86px, 10.5vw, 158px);
         font-weight: 700;
         letter-spacing: -0.045em;
         line-height: 0.92;
@@ -326,7 +246,7 @@
         justify-content: space-between;
       }
       .hero-title {
-        font-size: 34px;
+        font-size: clamp(30px, 3.4vw, 42px);
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.15;
@@ -372,7 +292,7 @@
         gap: 12px;
       }
       .track-name {
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 700;
         letter-spacing: -0.015em;
       }
@@ -431,8 +351,9 @@
         justify-content: space-between;
       }
       .metric-block .k {
-        font-size: 11px;
-        color: var(--ink-2);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink-1);
       }
       .metric-block .v {
         margin-top: 5px;
@@ -490,6 +411,19 @@
         stroke-linejoin: round;
       }
 
+      /* Local backing protects readings without frosting the lens. */
+      .metric-inner, .music-inner, .hero-inner { border-radius: inherit; }
+      .metric-inner { background: rgba(6, 15, 35, .38); }
+      .music-inner, .hero-inner { background: linear-gradient(125deg, rgba(7, 16, 36, .36), transparent 72%); }
+      [data-theme="daylight"] .metric-inner { background: rgba(247, 251, 255, .54); }
+      [data-theme="daylight"] .music-inner, [data-theme="daylight"] .hero-inner {
+        background: linear-gradient(125deg, rgba(255, 255, 255, .55), transparent 76%);
+      }
+      .track-sub, .hero-copy { color: var(--ink-1); }
+      @media (max-width: 360px) {
+        .metric-block .k { font-size: 12px; }
+        .metric-block .v { letter-spacing: -.045em; }
+      }
       /* Only the optical layer ignores pointer input. Keep the theme button live. */
       .theme-switch { pointer-events: auto; min-height: 36px; white-space: nowrap; }
       @media (max-width: 960px) {
@@ -513,18 +447,18 @@
         .metric-dew { top: 472px; height: 98px; }
         .metric-inner { padding: 14px 20px; }
         .orb-cool, .day-orb-cool { left: 60%; }
-        .orb-warm, .day-orb-warm { right: -8%; bottom: 9%; }
+        .orb-warm, .day-orb-warm { right: -12%; bottom: 8%; }
         .metric-block .v { font-size: 21px; }
         .bottom-dock { bottom: max(16px, env(safe-area-inset-bottom)); }
         .dock-inner { padding: 0 6px; }
         .dock-item { gap: 5px; padding: 10px 8px; white-space: nowrap; }
-        .bg-headline { left: 6vw; bottom: 13%; font-size: min(12vw, 56px); white-space: nowrap; }
+        .bg-headline { left: 6vw; bottom: 13%; font-size: min(17vw, 74px); white-space: nowrap; }
       }
       @media (max-width: 470px) {
         .nav-links { display: none; }
         .dock-item { padding-inline: 6px; gap: 4px; }
       }
-      @media (max-width: 740px) and (max-height: 750px), (max-height: 580px) {
+      @media (max-width: 740px) and (max-height: 750px), (max-height: 608px) {
         .bg-headline { display: none; }
       }
       @media (max-width: 740px) and (max-height: 680px), (max-height: 510px) {
@@ -544,7 +478,6 @@
         <div class="orb-cool"></div>
         <div class="orb-warm"></div>
         <div class="ribbon-a"></div>
-        <div class="ribbon-b"></div>
       </div>
 
       <!-- Daylight optical sculpture -->
@@ -552,15 +485,10 @@
         <div class="day-orb-cool"></div>
         <div class="day-orb-warm"></div>
         <div class="day-ribbon-a"></div>
-        <div class="day-ribbon-b"></div>
       </div>
 
-      <div class="opt-ring-lg"></div>
-      <div class="opt-ring-sm"></div>
-      <div class="hair-h"></div>
-      <div class="hair-v"></div>
 
-      <div class="bg-headline">GLASS · 1.52</div>
+      <div class="bg-headline">GLASS</div>
     </div>
 
     <!-- Top floating clear bar -->
@@ -617,7 +545,7 @@
     <div class="glass-piece metric-dew lg-dew">
       <div class="glass-inner metric-inner">
         <div class="metric-block">
-          <div class="k">折射率 IOR</div>
+          <div class="k">折射率</div>
           <div class="v">1.52</div>
         </div>
         <div class="divider-v"></div>
@@ -628,7 +556,7 @@
         <div class="divider-v"></div>
         <div class="metric-block">
           <div class="k">模糊度</div>
-          <div class="v">0px</div>
+          <div class="v">0 px</div>
         </div>
       </div>
     </div>

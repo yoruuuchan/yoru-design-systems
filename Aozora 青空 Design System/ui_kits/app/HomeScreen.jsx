@@ -20,32 +20,33 @@ function HomeScreen({ onOpenDetail, onOpenSettings }) {
       <StatusBar tint="light"/>
 
       {/* Floating decorations */}
-      <img src="../../assets/glass-blob.svg" alt="" style={{ position:'absolute', top: 60, right:-60, width: 220, opacity: 0.55, pointerEvents:'none' }}/>
+      <img src="../../assets/glass-blob.svg" alt="" style={{ position:'absolute', top: 60, right:-60, width: 205, opacity: 0.34, pointerEvents:'none' }}/>
       <img src="../../assets/droplets.svg"   alt="" style={{ position:'absolute', top: 140, left:-30, width: 220, opacity: 0.5, pointerEvents:'none' }}/>
 
       {/* Header */}
       <div style={{ padding: '60px 20px 16px', display:'flex', justifyContent:'space-between', alignItems:'center', position:'relative', zIndex: 5 }}>
         <div>
-          <div style={{ fontFamily:'var(--font-mono)', fontSize: 10, letterSpacing:'0.24em', color:'rgba(255,255,255,0.85)', textTransform:'uppercase' }}>夏 · SUMMER 2026</div>
-          <div style={{ fontFamily:'var(--font-display)', fontSize: 28, fontWeight: 900, letterSpacing:'-0.025em', color:'#fff', marginTop: 2 }}>こんにちは, Yuna</div>
+          <div style={{ fontFamily:'var(--font-display)', fontSize: 26, fontWeight: 800, letterSpacing:'-0.025em', color:'#fff', marginTop: 2 }}>こんにちは, Yuna</div>
         </div>
         <IconButton variant="glass" shape="circle" aria-label="Notifications"><IcBell size={18}/></IconButton>
       </div>
 
       {/* Hero card */}
       <div style={{ padding: '4px 20px 16px', position:'relative', zIndex: 5 }}>
-        <Card tier="thick" tint="clear" padding="lg" radius="2xl" onClick={() => onOpenDetail?.(flavors[0])}>
+        <Card tier="thick" tint="clear" padding="md" radius="2xl"
+              style={{ display:'block', width:'100%', position:'relative', textAlign:'left', padding:'24px 22px', overflow:'hidden' }}
+              onClick={() => onOpenDetail?.(flavors[0])}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
             <div>
-              <Badge tone="accent" variant="solid">LIMITED</Badge>
-              <div style={{ fontFamily:'var(--font-display)', fontSize: 44, fontWeight: 900, letterSpacing:'-0.035em', lineHeight: 1, marginTop: 10, color:'var(--aoz-kit-ink, var(--neutral-900))' }}>SODA</div>
+              <Badge tone="accent" variant="solid">夏限定</Badge>
+              <div style={{ fontFamily:'var(--font-display)', fontSize: 48, marginTop: 10, fontWeight: 900, letterSpacing:'-0.035em', lineHeight: 1, color:'var(--aoz-kit-ink, var(--neutral-900))' }}>SODA</div>
               <div style={{ fontFamily:'var(--font-sans)', fontSize: 12, fontWeight: 500, color:'var(--text-muted)', marginTop: 2, letterSpacing:'0.12em' }}>蒼い空、冷たい一杯</div>
               <div style={{ display:'flex', alignItems:'baseline', gap: 8, marginTop: 14 }}>
                 <span style={{ fontFamily:'var(--font-mono)', fontWeight: 700, fontSize: 22, color:'var(--aoz-kit-ink, var(--neutral-900))' }}>¥280</span>
                 <span style={{ fontFamily:'var(--font-mono)', fontSize: 11, color:'var(--text-muted)', textDecoration:'line-through' }}>¥320</span>
               </div>
             </div>
-            <img src="../../assets/liquid-drop.svg" alt="" style={{ width: 90, marginTop: -10 }}/>
+            <img src="../../assets/liquid-drop.svg" alt="" style={{ position:'absolute', width:'43%', right:'-1%', top:'50%', transform:'translateY(-50%)', pointerEvents:'none' }}/>
           </div>
         </Card>
       </div>
@@ -63,9 +64,10 @@ function HomeScreen({ onOpenDetail, onOpenSettings }) {
       <div style={{ padding: '4px 20px 24px', display:'grid', gridTemplateColumns:'1fr 1fr', gap: 12, position:'relative', zIndex: 5 }}>
         {flavors.filter(f => tab === 'all' || f.id === tab).map(f => (
           <Card key={f.id} tier="regular" padding="none" radius="lg" onClick={() => onOpenDetail?.(f)}
-                style={{ overflow:'hidden', padding: 0, textAlign:'left' }}>
-            <div style={{ height: 110, background: f.hue, position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
-              <img src="../../assets/liquid-drop.svg" alt="" style={{ height: 80, opacity: 0.9 }}/>
+                style={{ overflow:'hidden', padding: 0, textAlign:'left', background:'var(--aoz-kit-sheet-bg, #fff)',
+                         backdropFilter:'none', WebkitBackdropFilter:'none', boxShadow:'var(--shadow-sm)' }}>
+            <div style={{ height: 104, background: f.hue, position:'relative', display:'flex', alignItems:'center', justifyContent:'center' }}>
+              <img src="../../assets/liquid-drop.svg" alt="" style={{ height: 90, opacity: 0.96 }}/>
               {f.tag && (
                 <div style={{ position:'absolute', top: 8, left: 8 }}>
                   <Badge tone={f.tag === 'New' ? 'accent' : 'brand'} variant="solid">{f.tag}</Badge>

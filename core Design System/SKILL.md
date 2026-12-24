@@ -14,6 +14,8 @@ Read `README.md` at the root of this skill first — it has the brand concept, c
 - `ui_kits/blog/` — long-form personal blog (`index.html`).
 - `slides/` — six 1280×720 slide templates.
 
+Keep the pool tiles, title-bar stripes and pixel marquee. Give photographs the full file pane and invert the selected filename. Set blog titles in the theme ink against the paper so they stay readable in both palettes.
+
 When making **visual artifacts** (slides, mocks, throwaway prototypes), copy needed assets out (logo, tile SVGs, grain) and write static HTML that links `styles.css`. Honor the system: warm paper, warm ink, Tinos body + Pixelify Sans display + system UI sans, 1px ink borders, no rounded cards, lowercase voice, no emoji.
 
 When working on **production code**, copy assets and build with React components matching the same conventions. Use the `.d.ts` files as the props contract.

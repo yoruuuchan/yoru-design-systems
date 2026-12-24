@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"CoreDesignSystem_61d596","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Divider","sourcePath":"components/core/Divider.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Glow","sourcePath":"components/dream/Glow.jsx"},{"name":"Marquee","sourcePath":"components/dream/Marquee.jsx"},{"name":"OverexposedText","sourcePath":"components/dream/OverexposedText.jsx"},{"name":"GrainOverlay","sourcePath":"components/texture/GrainOverlay.jsx"},{"name":"Halo","sourcePath":"components/texture/Halo.jsx"},{"name":"TilePattern","sourcePath":"components/texture/TilePattern.jsx"},{"name":"TabBar","sourcePath":"components/window/TabBar.jsx"},{"name":"Toast","sourcePath":"components/window/Toast.jsx"},{"name":"Window","sourcePath":"components/window/Window.jsx"}],"sourceHashes":{"components/core/Button.jsx":"f060822db8a5","components/core/Card.jsx":"8d20adc6b3b6","components/core/Checkbox.jsx":"f77fa2a3c756","components/core/Divider.jsx":"4fedca8b039d","components/core/IconButton.jsx":"76a04e403d58","components/core/Input.jsx":"434fd3c46c01","components/core/Tag.jsx":"3488649a7a8e","components/dream/Glow.jsx":"b26cf89bf1bb","components/dream/Marquee.jsx":"6e15f6139596","components/dream/OverexposedText.jsx":"998f0b34ce98","components/texture/GrainOverlay.jsx":"56b5e09f6334","components/texture/Halo.jsx":"6233fd1a8c33","components/texture/TilePattern.jsx":"78e3e682f378","components/window/TabBar.jsx":"0ac3967248c4","components/window/Toast.jsx":"031875d935dd","components/window/Window.jsx":"292d97b39209","ui_kits/archive/DetailView.jsx":"1842a6512098","ui_kits/archive/FileGrid.jsx":"b0dce769bbcb","ui_kits/archive/Sidebar.jsx":"cdc36b7cf219","ui_kits/archive/catalog.js":"18ad3b72d889","ui_kits/blog/BlogFooter.jsx":"ce04e08dfe8c","ui_kits/blog/BlogHeader.jsx":"793797f67166","ui_kits/blog/BlogSidebar.jsx":"d6810849d2fa","ui_kits/blog/PostBody.jsx":"e1dd8f35ed53","ui_kits/blog/posts.js":"57b04a3e2c6c"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"CoreDesignSystem_61d596","components":[{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"Checkbox","sourcePath":"components/core/Checkbox.jsx"},{"name":"Divider","sourcePath":"components/core/Divider.jsx"},{"name":"IconButton","sourcePath":"components/core/IconButton.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Tag","sourcePath":"components/core/Tag.jsx"},{"name":"Glow","sourcePath":"components/dream/Glow.jsx"},{"name":"Marquee","sourcePath":"components/dream/Marquee.jsx"},{"name":"OverexposedText","sourcePath":"components/dream/OverexposedText.jsx"},{"name":"GrainOverlay","sourcePath":"components/texture/GrainOverlay.jsx"},{"name":"Halo","sourcePath":"components/texture/Halo.jsx"},{"name":"TilePattern","sourcePath":"components/texture/TilePattern.jsx"},{"name":"TabBar","sourcePath":"components/window/TabBar.jsx"},{"name":"Toast","sourcePath":"components/window/Toast.jsx"},{"name":"Window","sourcePath":"components/window/Window.jsx"}],"sourceHashes":{"components/core/Button.jsx":"f060822db8a5","components/core/Card.jsx":"8d20adc6b3b6","components/core/Checkbox.jsx":"f77fa2a3c756","components/core/Divider.jsx":"4fedca8b039d","components/core/IconButton.jsx":"76a04e403d58","components/core/Input.jsx":"434fd3c46c01","components/core/Tag.jsx":"3488649a7a8e","components/dream/Glow.jsx":"b26cf89bf1bb","components/dream/Marquee.jsx":"6e15f6139596","components/dream/OverexposedText.jsx":"998f0b34ce98","components/texture/GrainOverlay.jsx":"56b5e09f6334","components/texture/Halo.jsx":"6233fd1a8c33","components/texture/TilePattern.jsx":"78e3e682f378","components/window/TabBar.jsx":"0ac3967248c4","components/window/Toast.jsx":"031875d935dd","components/window/Window.jsx":"292d97b39209","ui_kits/archive/DetailView.jsx":"b960b9ab022b","ui_kits/archive/FileGrid.jsx":"26dee9139af1","ui_kits/archive/Sidebar.jsx":"cdc36b7cf219","ui_kits/archive/catalog.js":"18ad3b72d889","ui_kits/blog/BlogFooter.jsx":"ce04e08dfe8c","ui_kits/blog/BlogHeader.jsx":"277d504fffe7","ui_kits/blog/BlogSidebar.jsx":"d6810849d2fa","ui_kits/blog/PostBody.jsx":"5c6bed9c06eb","ui_kits/blog/posts.js":"57b04a3e2c6c"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -1008,7 +1008,7 @@ const ArchiveDetail = ({
     onClose: onClose,
     status: `${item.meta.size} · ${item.meta.dims} · ${item.meta.date}`,
     style: {
-      width: 380
+      width: '100%'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1021,13 +1021,13 @@ const ArchiveDetail = ({
     alt: item.title,
     style: {
       width: '100%',
-      aspectRatio: '380/250',
+      aspectRatio: '4/3',
       objectFit: 'cover',
       display: 'block',
       filter: 'var(--filter-overexposed)'
     }
   }), /*#__PURE__*/React.createElement(GrainOverlay, {
-    opacity: 0.2
+    opacity: 0.13
   })), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: 8,
@@ -1038,17 +1038,11 @@ const ArchiveDetail = ({
   }, /*#__PURE__*/React.createElement(Tag, {
     variant: item.tone,
     bracketed: true
-  }, item.tag), /*#__PURE__*/React.createElement(Tag, {
-    variant: "default",
-    bracketed: true
-  }, item.meta.dims), /*#__PURE__*/React.createElement(Tag, {
-    variant: "ink",
-    bracketed: true
-  }, "archived")), /*#__PURE__*/React.createElement("p", {
+  }, item.tag)), /*#__PURE__*/React.createElement("p", {
     style: {
       margin: '10px 0 0',
       fontFamily: 'var(--font-body-serif)',
-      fontSize: 14,
+      fontSize: 16,
       lineHeight: 1.55,
       color: 'var(--ink)'
     }
@@ -1087,20 +1081,21 @@ const ArchiveFileGrid = ({
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      gap: 8
+      gridTemplateColumns: 'repeat(auto-fill, minmax(min(138px, 100%), 1fr))',
+      gap: 12
     }
   }, items.map(item => {
     const isSel = item.id === selectedId;
     return /*#__PURE__*/React.createElement("button", {
       key: item.id,
+      "aria-pressed": isSel,
       onClick: () => onSelect(item.id),
       style: {
-        padding: 0,
+        padding: 4,
         cursor: 'pointer',
         display: 'block',
         textAlign: 'left',
-        background: 'var(--paper-stained)',
+        background: isSel ? 'var(--paper-stained)' : 'var(--paper)',
         border: '1px solid var(--line)',
         boxShadow: isSel ? 'var(--bevel-in), var(--glow-peach)' : 'var(--bevel-out)',
         fontFamily: 'inherit',
@@ -1110,7 +1105,7 @@ const ArchiveFileGrid = ({
       style: {
         position: 'relative',
         width: '100%',
-        aspectRatio: '4/3',
+        aspectRatio: '5/4',
         overflow: 'hidden',
         background: 'var(--tile-300)'
       }
@@ -1124,19 +1119,22 @@ const ArchiveFileGrid = ({
         filter: 'var(--filter-overexposed)'
       }
     }), /*#__PURE__*/React.createElement(GrainOverlay, {
-      opacity: 0.22
+      opacity: 0.12
     })), /*#__PURE__*/React.createElement("div", {
       style: {
-        padding: '4px 6px',
+        padding: '6px 4px 3px',
         display: 'flex',
         flexDirection: 'column',
-        gap: 2
+        gap: 5
       }
     }, /*#__PURE__*/React.createElement("div", {
       style: {
         fontFamily: 'var(--font-pixel-mono)',
-        fontSize: 13,
-        color: 'var(--ink)'
+        fontSize: 15,
+        alignSelf: 'flex-start',
+        padding: '1px 3px',
+        color: isSel ? 'var(--paper)' : 'var(--ink)',
+        background: isSel ? 'var(--ink)' : 'transparent'
       }
     }, item.title, ".jpg"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Tag, {
       variant: item.tone
@@ -1467,6 +1465,8 @@ const BlogHeader = ({
     glow: "bondi",
     style: {
       margin: 0,
+      color: 'var(--ink)',
+      textShadow: '2px 2px 0 var(--tile-300)',
       display: 'inline-block'
     }
   }, "mostly empty"), /*#__PURE__*/React.createElement("div", {
@@ -1477,7 +1477,7 @@ const BlogHeader = ({
       color: 'var(--text-muted)',
       letterSpacing: '0.06em'
     }
-  }, "est. 1999 \xB7 curated by hand \xB7 last touched 06.23.2026")), /*#__PURE__*/React.createElement("div", {
+  }, "curated by hand since 1999")), /*#__PURE__*/React.createElement("div", {
     style: {
       marginLeft: 'auto',
       display: 'flex',
@@ -1639,7 +1639,7 @@ const BlogPostBody = ({
   return /*#__PURE__*/React.createElement("article", {
     style: {
       fontFamily: 'var(--font-body-serif)',
-      fontSize: 16,
+      fontSize: 18,
       lineHeight: 1.65,
       color: 'var(--ink)'
     }
@@ -1655,7 +1655,7 @@ const BlogPostBody = ({
     style: {
       width: '100%',
       display: 'block',
-      aspectRatio: '780/280',
+      aspectRatio: '2.35/1',
       objectFit: 'cover',
       filter: 'var(--filter-overexposed)'
     }
@@ -1678,7 +1678,7 @@ const BlogPostBody = ({
     style: {
       marginTop: 8,
       fontFamily: 'var(--font-pixel-mono)',
-      fontSize: 12,
+      fontSize: 14,
       color: 'var(--text-muted)',
       letterSpacing: '0.05em',
       display: 'flex',

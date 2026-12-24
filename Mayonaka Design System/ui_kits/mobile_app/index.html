@@ -43,13 +43,13 @@ function App(){
         <MNK_PhoneFrame>
           <MNK_BrowseScreen onOpen={openTrack} />
         </MNK_PhoneFrame>
-        <div className="caption">// 01 — BROWSE_</div>
+        <div className="caption">BROWSE</div>
       </div>
       <div className="player">
         <MNK_PhoneFrame>
           <MNK_PlayerScreen track={track} onTrack={setTrack} onMenu={()=>setScreen("browse")} />
         </MNK_PhoneFrame>
-        <div className="caption">// 02 — NOW PLAYING_</div>
+        <div className="caption">NOW PLAYING</div>
       </div>
     </div>
   );

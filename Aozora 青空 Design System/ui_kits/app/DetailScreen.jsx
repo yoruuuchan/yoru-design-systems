@@ -46,7 +46,7 @@ function DetailScreen({ onBack, flavor }) {
         borderRadius: '28px 28px 0 0', padding: '24px 22px 140px',
         boxShadow: '0 -10px 40px rgba(10,68,140,0.10)',
       }}>
-        <Badge tone="accent" variant="solid">LIMITED · SUMMER</Badge>
+        <Badge tone="accent" variant="solid">夏限定</Badge>
 
         <h1 style={{ margin:'10px 0 4px', fontFamily:'var(--font-display)',
                      fontSize: 48, fontWeight: 900, letterSpacing:'-0.035em',

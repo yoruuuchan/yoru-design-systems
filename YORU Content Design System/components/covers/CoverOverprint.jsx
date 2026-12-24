@@ -108,8 +108,7 @@ export function CoverOverprint({
             {aside && (
               <span style={{
                 fontFamily:"var(--font-body)",fontSize:"var(--fs-small)",lineHeight:1.5,
-                transform:"rotate(-1.2deg)",borderBottom:"var(--hair) solid var(--border-rule)",
-                paddingBottom:"var(--sp-1)",color:"var(--text-muted)"
+              color:"var(--text-muted)"
               }}>{aside}</span>
             )}
           </div>

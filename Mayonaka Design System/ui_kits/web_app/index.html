@@ -13,7 +13,7 @@
 <style>
   html,body{margin:0;background:var(--bg-base);color:var(--text-primary);font-family:var(--font-body);min-height:100vh;}
   *{box-sizing:border-box;}
-  .scanlines::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--scanlines);opacity:.55;z-index:9;animation:mnk-scanline-drift 1.2s linear infinite;}
+  .scanlines::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--scanlines);opacity:.28;z-index:9;animation:mnk-scanline-drift 1.2s linear infinite;}
 </style>
 </head><body>
 <div id="root"></div>
@@ -37,22 +37,19 @@ function Hero(){
     <div className="scanlines" style={{
       position:"relative", margin:"24px 32px 0", padding:"36px 36px",
       background:"var(--grad-cyber)",
-      border:"2px solid var(--magenta)", boxShadow:"var(--glow-magenta-sm)", overflow:"hidden",
+      border:"1px solid var(--magenta)", boxShadow:"var(--shadow-pixel)", overflow:"hidden",
     }}>
       <div style={{position:"absolute", right:-40, top:-20, fontFamily:"var(--font-jp)", fontSize:140, color:"rgba(255,255,255,.08)", letterSpacing:".05em", lineHeight:1}}>真夜中</div>
       <div style={{display:"flex", alignItems:"center", gap:10, marginBottom:14}}>
-        <Badge variant="magenta" style={{animation:"mnk-flicker 3.6s linear infinite"}}>● LIVE</Badge>
-        <Badge variant="blue">FM 88.3</Badge>
-        <Badge variant="cyan">BLUE LINE</Badge>
-        <span style={{fontFamily:"var(--font-body)", color:"#fff", fontSize:15, opacity:.85}}>// signal received_ 03:42 JST</span>
+        <Badge variant="magenta">● LIVE</Badge>
       </div>
-      <div style={{animation:"mnk-glitch-shake 5s infinite"}}>
-        <GlitchText size={56} as="h1" style={{color:"#fff", display:"block", margin:"0 0 6px"}}>MIDNIGHT WAVE</GlitchText>
+      <div style={{position:"relative"}}>
+        <GlitchText size={54} as="h1" style={{color:"#fff", display:"block", lineHeight:1.16, margin:"0 0 12px"}}>MIDNIGHT WAVE</GlitchText>
       </div>
-      <div style={{fontFamily:"var(--font-jp)", fontSize:22, color:"#fff", opacity:.85, marginBottom:18}}>真夜中の波長 ／ city pop after dark</div>
+      <div style={{fontFamily:"var(--font-jp)", fontSize:22, color:"#fff", opacity:1, marginBottom:24}}>真夜中の波長 ／ city pop after dark</div>
       <div style={{display:"flex", gap:12}}>
         <Button variant="primary" size="lg" glow>TUNE IN</Button>
-        <Button variant="blue-outline" size="lg">▸ EXPLORE MIXTAPES</Button>
+        <Button variant="ghost" size="lg" style={{color:"#fff",background:"var(--bg-void)"}}>EXPLORE MIXTAPES</Button>
       </div>
     </div>
   );
@@ -62,8 +59,7 @@ function TrackTable({ tracks, currentIdx, onPlay }){
   return (
     <div style={{margin:"24px 32px"}}>
       <div style={{display:"flex", justifyContent:"space-between", alignItems:"baseline", marginBottom:14}}>
-        <div style={{fontFamily:"var(--font-display)", fontSize:12, letterSpacing:".18em", color:"var(--magenta)", textShadow:"var(--text-glow-magenta)"}}>// HEAVY ROTATION_</div>
-        <div style={{fontFamily:"var(--font-body)", fontSize:15, color:"var(--text-muted)"}}>updated 03:42 JST · 47 tracks</div>
+        <div style={{fontFamily:"var(--font-body)", fontSize:15, color:"var(--text-muted)"}}>updated 03:42 JST</div>
       </div>
       <table style={{width:"100%", borderCollapse:"collapse", fontFamily:"var(--font-body)"}}>
         <thead>
@@ -83,8 +79,8 @@ function TrackTable({ tracks, currentIdx, onPlay }){
               }}>
                 <td style={{padding:"10px", color:"var(--text-muted)", fontFamily:"var(--font-display)", fontSize:9, width:50}}>{on ? <span style={{color:"var(--magenta)"}}>▶</span> : t.n}</td>
                 <td style={{padding:"10px"}}>
-                  <div style={{fontFamily:"var(--font-jp)", fontSize:17, color: on ? "var(--magenta)" : "var(--text-primary)", textShadow: on ? "var(--text-glow-magenta)" : "none"}}>{t.titleJp}</div>
-                  <div style={{fontFamily:"var(--font-display)", fontSize:9, letterSpacing:".14em", color:"var(--text-muted)", marginTop:2}}>{t.title}</div>
+                  <div style={{fontFamily:"var(--font-jp)", fontSize:20, color: on ? "var(--magenta)" : "var(--text-primary)", lineHeight:1.4}}>{t.titleJp}</div>
+                  <div style={{fontFamily:"var(--font-display)", fontSize:9, letterSpacing:".06em", color:"var(--text-secondary)", marginTop:2}}>{t.title}</div>
                 </td>
                 <td style={{padding:"10px", color:"var(--text-secondary)", fontSize:15}}>{t.artist}</td>
                 <td style={{padding:"10px", color:"var(--text-muted)", fontSize:15}}>{t.album}</td>
@@ -126,9 +122,8 @@ function App(){
             <Input prefix="▸" placeholder="search artists, tracks, mixes…" value={q} onChange={e=>setQ(e.target.value)} />
           </div>
           <div style={{marginLeft:"auto", display:"flex", gap:10, alignItems:"center"}}>
-            <Badge variant="success" style={{animation:"mnk-pulse-blue 2s ease-in-out infinite"}}>● ONLINE</Badge>
             <Button variant="ghost" size="sm">▸ UPLOAD MIX</Button>
-            <Button variant="blue" size="sm" glow>88.3 LIVE</Button>
+            <Button variant="blue" size="sm">88.3 FM</Button>
           </div>
         </div>
 
@@ -142,14 +137,14 @@ function App(){
           <TrackTable tracks={TRACKS} currentIdx={idx} onPlay={i=>{setIdx(i); setPlaying(true);}}/>
 
           <div style={{margin:"8px 32px 32px", display:"grid", gridTemplateColumns:"1fr 1fr", gap:16}}>
-            <Card variant="blue" title="STATION STATS" meta="this week" glow>
+            <Card variant="blue" title="STATION STATS" meta="this week">
               <div style={{display:"grid", gridTemplateColumns:"repeat(3,1fr)", gap:12, marginTop:6}}>
                 <Stat label="LISTENERS" value="2,049" />
                 <Stat label="SPINS" value="14.7K" />
                 <Stat label="UPTIME" value="100%" />
               </div>
             </Card>
-            <Card variant="default" title="DJ NOTES" meta="// 03:42_">
+            <Card variant="default" title="DJ NOTES">
               <div style={{fontFamily:"var(--font-body)", fontSize:16, lineHeight:1.5, color:"var(--text-secondary)"}}>
                 tonight's set leans into the rain. heavy on Mariya, light on bass.<br/>
                 <span style={{fontFamily:"var(--font-jp)", color:"var(--text-primary)"}}>雨の夜にぴったり。窓を開けて、音量を上げて。</span>

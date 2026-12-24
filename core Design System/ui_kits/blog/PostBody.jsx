@@ -4,7 +4,7 @@ const BlogPostBody = ({ post }) => {
   return (
     <article style={{
       fontFamily:'var(--font-body-serif)',
-      fontSize: 16,
+      fontSize: 18,
       lineHeight: 1.65,
       color: 'var(--ink)',
     }}>
@@ -12,7 +12,7 @@ const BlogPostBody = ({ post }) => {
         <img
           src={`../../assets/photos/${post.bannerSeed}.webp`}
           alt=""
-          style={{ width:'100%', display:'block', aspectRatio:'780/280', objectFit:'cover',
+          style={{ width:'100%', display:'block', aspectRatio:'2.35/1', objectFit:'cover',
                    filter:'var(--filter-overexposed)' }}
         />
         <GrainOverlay opacity={0.22} />
@@ -29,7 +29,7 @@ const BlogPostBody = ({ post }) => {
         <div style={{
           marginTop: 8,
           fontFamily:'var(--font-pixel-mono)',
-          fontSize: 12,
+          fontSize: 14,
           color:'var(--text-muted)',
           letterSpacing: '0.05em',
           display:'flex', gap:8, alignItems:'center', flexWrap:'wrap',

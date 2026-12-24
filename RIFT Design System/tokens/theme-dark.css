@@ -6,7 +6,7 @@
   color-scheme: dark;
 
   --canvas: radial-gradient(125% 90% at 50% -10%, #1A2F58 0%, #0A1633 46%, #050A1C 100%); /* @kind other */
-  --grid: rgba(184, 220, 255, 0.05);
+  --grid: rgba(184, 220, 255, 0.032);
 
   /* Surfaces */
   --bg-base:     #070C1B;
@@ -17,7 +17,7 @@
   /* Ink (text) */
   --ink-1: #EDF2FF;
   --ink-2: #A7B4D2;
-  --ink-3: #6B7896;
+  --ink-3: #96A6C9;
   --ink-4: #3E4866;
 
   /* Glass */

@@ -15,6 +15,8 @@ Read the `README.md` file in this skill, and explore the other available files:
 - `templates/` holds starting-point templates — `console/`, `marketing/`, `auth/`.
 - `cards/` holds foundation specimen cards (colors, type, spacing, brand). Skim these to see tokens in context.
 
+Keep the blue split edge on the wordmark and let the gradient show through the rounded shell. Align timestamps, states and messages in the feed. Leave scan lines, corner frames and background glyphs out of working views.
+
 When in doubt about brand voice, casing, motifs, or what to do with iconography, see the "Content fundamentals", "Visual foundations", and "Iconography" sections of `README.md`.
 
 If creating visual artifacts (slides, mocks, throwaway prototypes), copy assets out (`styles.css`, `tokens/*.css`, anything under `assets/`) and write static HTML files for the user to view. If working on production code, copy assets in and read the rules to become an expert in designing with this brand.

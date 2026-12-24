@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"AozoraDesignSystem_e61996","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Badge","sourcePath":"components/surface/Badge.jsx"},{"name":"Card","sourcePath":"components/surface/Card.jsx"},{"name":"Tag","sourcePath":"components/surface/Tag.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"416b97869a3d","components/buttons/IconButton.jsx":"e7f5e1017feb","components/feedback/Dialog.jsx":"af5d22f2d5c7","components/forms/Input.jsx":"b61b289ecfac","components/forms/Switch.jsx":"cfcd0fb9d326","components/navigation/Tabs.jsx":"a988e19e1ec2","components/surface/Badge.jsx":"1c7315e48e23","components/surface/Card.jsx":"2239d76af219","components/surface/Tag.jsx":"2dff74051d84","ui_kits/app/DetailScreen.jsx":"520037b552ab","ui_kits/app/HomeScreen.jsx":"c03ac696f7f9","ui_kits/app/SettingsScreen.jsx":"ca3d6bba0ed7","ui_kits/app/app-bundle.jsx":"7d047c7ff8eb","ui_kits/app/icons.jsx":"4a7db344c130","ui_kits/app/phone.jsx":"5297e6edc4d0"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"AozoraDesignSystem_e61996","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Badge","sourcePath":"components/surface/Badge.jsx"},{"name":"Card","sourcePath":"components/surface/Card.jsx"},{"name":"Tag","sourcePath":"components/surface/Tag.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"416b97869a3d","components/buttons/IconButton.jsx":"e7f5e1017feb","components/feedback/Dialog.jsx":"af5d22f2d5c7","components/forms/Input.jsx":"b61b289ecfac","components/forms/Switch.jsx":"cfcd0fb9d326","components/navigation/Tabs.jsx":"a988e19e1ec2","components/surface/Badge.jsx":"1c7315e48e23","components/surface/Card.jsx":"2239d76af219","components/surface/Tag.jsx":"2dff74051d84","ui_kits/app/DetailScreen.jsx":"ab4d8693bdf8","ui_kits/app/HomeScreen.jsx":"aa4c75c068d5","ui_kits/app/SettingsScreen.jsx":"ca3d6bba0ed7","ui_kits/app/app-bundle.jsx":"92416e33d6c6","ui_kits/app/icons.jsx":"4a7db344c130","ui_kits/app/phone.jsx":"b15cf1d3c701"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -1107,7 +1107,7 @@ function DetailScreen({
   }, /*#__PURE__*/React.createElement(Badge, {
     tone: "accent",
     variant: "solid"
-  }, "LIMITED \xB7 SUMMER"), /*#__PURE__*/React.createElement("h1", {
+  }, "\u590F\u9650\u5B9A"), /*#__PURE__*/React.createElement("h1", {
     style: {
       margin: '10px 0 4px',
       fontFamily: 'var(--font-display)',
@@ -1336,8 +1336,8 @@ function HomeScreen({
       position: 'absolute',
       top: 60,
       right: -60,
-      width: 220,
-      opacity: 0.55,
+      width: 205,
+      opacity: 0.34,
       pointerEvents: 'none'
     }
   }), /*#__PURE__*/React.createElement("img", {
@@ -1362,17 +1362,9 @@ function HomeScreen({
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: 'var(--font-mono)',
-      fontSize: 10,
-      letterSpacing: '0.24em',
-      color: 'rgba(255,255,255,0.85)',
-      textTransform: 'uppercase'
-    }
-  }, "\u590F \xB7 SUMMER 2026"), /*#__PURE__*/React.createElement("div", {
-    style: {
       fontFamily: 'var(--font-display)',
-      fontSize: 28,
-      fontWeight: 900,
+      fontSize: 26,
+      fontWeight: 800,
       letterSpacing: '-0.025em',
       color: '#fff',
       marginTop: 2
@@ -1392,8 +1384,16 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement(Card, {
     tier: "thick",
     tint: "clear",
-    padding: "lg",
+    padding: "md",
     radius: "2xl",
+    style: {
+      display: 'block',
+      width: '100%',
+      position: 'relative',
+      textAlign: 'left',
+      padding: '24px 22px',
+      overflow: 'hidden'
+    },
     onClick: () => onOpenDetail?.(flavors[0])
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1404,14 +1404,14 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Badge, {
     tone: "accent",
     variant: "solid"
-  }, "LIMITED"), /*#__PURE__*/React.createElement("div", {
+  }, "\u590F\u9650\u5B9A"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--font-display)',
-      fontSize: 44,
+      fontSize: 48,
+      marginTop: 10,
       fontWeight: 900,
       letterSpacing: '-0.035em',
       lineHeight: 1,
-      marginTop: 10,
       color: 'var(--aoz-kit-ink, var(--neutral-900))'
     }
   }, "SODA"), /*#__PURE__*/React.createElement("div", {
@@ -1448,8 +1448,12 @@ function HomeScreen({
     src: "../../assets/liquid-drop.svg",
     alt: "",
     style: {
-      width: 90,
-      marginTop: -10
+      position: 'absolute',
+      width: '43%',
+      right: '-1%',
+      top: '50%',
+      transform: 'translateY(-50%)',
+      pointerEvents: 'none'
     }
   })))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1483,11 +1487,15 @@ function HomeScreen({
     style: {
       overflow: 'hidden',
       padding: 0,
-      textAlign: 'left'
+      textAlign: 'left',
+      background: 'var(--aoz-kit-sheet-bg, #fff)',
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+      boxShadow: 'var(--shadow-sm)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      height: 110,
+      height: 104,
       background: f.hue,
       position: 'relative',
       display: 'flex',
@@ -1498,8 +1506,8 @@ function HomeScreen({
     src: "../../assets/liquid-drop.svg",
     alt: "",
     style: {
-      height: 80,
-      opacity: 0.9
+      height: 90,
+      opacity: 0.96
     }
   }), f.tag && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2051,7 +2059,7 @@ function TabBar({
       left: 12,
       right: 12,
       bottom: 14,
-      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.62))',
+      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.88))',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
       border: '1px solid var(--glass-stroke)',
@@ -2078,7 +2086,7 @@ function TabBar({
         background: on ? 'var(--aoz-kit-tab-on-bg, rgba(10,132,255,0.10))' : 'transparent',
         borderRadius: 18,
         cursor: 'pointer',
-        color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-muted)',
+        color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-secondary)',
         transition: 'all var(--dur-fast) var(--ease-out-quart)'
       }
     }, /*#__PURE__*/React.createElement(t.Icon, {
@@ -2086,7 +2094,7 @@ function TabBar({
     }), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: 'var(--font-sans)',
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 600,
         letterSpacing: '0.02em'
       }
@@ -2160,8 +2168,8 @@ function HomeScreen({
       position: 'absolute',
       top: 60,
       right: -60,
-      width: 220,
-      opacity: 0.55,
+      width: 205,
+      opacity: 0.34,
       pointerEvents: 'none'
     }
   }), /*#__PURE__*/React.createElement("img", {
@@ -2186,17 +2194,9 @@ function HomeScreen({
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: 'var(--font-mono)',
-      fontSize: 10,
-      letterSpacing: '0.24em',
-      color: 'rgba(255,255,255,0.85)',
-      textTransform: 'uppercase'
-    }
-  }, "\u590F \xB7 SUMMER 2026"), /*#__PURE__*/React.createElement("div", {
-    style: {
       fontFamily: 'var(--font-display)',
-      fontSize: 28,
-      fontWeight: 900,
+      fontSize: 26,
+      fontWeight: 800,
       letterSpacing: '-0.025em',
       color: '#fff',
       marginTop: 2
@@ -2216,8 +2216,16 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement(Card, {
     tier: "thick",
     tint: "clear",
-    padding: "lg",
+    padding: "md",
     radius: "2xl",
+    style: {
+      display: 'block',
+      width: '100%',
+      position: 'relative',
+      textAlign: 'left',
+      padding: '24px 22px',
+      overflow: 'hidden'
+    },
     onClick: () => onOpenDetail?.(flavors[0])
   }, /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2228,14 +2236,14 @@ function HomeScreen({
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Badge, {
     tone: "accent",
     variant: "solid"
-  }, "LIMITED"), /*#__PURE__*/React.createElement("div", {
+  }, "\u590F\u9650\u5B9A"), /*#__PURE__*/React.createElement("div", {
     style: {
       fontFamily: 'var(--font-display)',
-      fontSize: 44,
+      fontSize: 48,
+      marginTop: 10,
       fontWeight: 900,
       letterSpacing: '-0.035em',
       lineHeight: 1,
-      marginTop: 10,
       color: 'var(--aoz-kit-ink, var(--neutral-900))'
     }
   }, "SODA"), /*#__PURE__*/React.createElement("div", {
@@ -2272,8 +2280,12 @@ function HomeScreen({
     src: "../../assets/liquid-drop.svg",
     alt: "",
     style: {
-      width: 90,
-      marginTop: -10
+      position: 'absolute',
+      width: '43%',
+      right: '-1%',
+      top: '50%',
+      transform: 'translateY(-50%)',
+      pointerEvents: 'none'
     }
   })))), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2307,11 +2319,15 @@ function HomeScreen({
     style: {
       overflow: 'hidden',
       padding: 0,
-      textAlign: 'left'
+      textAlign: 'left',
+      background: 'var(--aoz-kit-sheet-bg, #fff)',
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+      boxShadow: 'var(--shadow-sm)'
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      height: 110,
+      height: 104,
       background: f.hue,
       position: 'relative',
       display: 'flex',
@@ -2322,8 +2338,8 @@ function HomeScreen({
     src: "../../assets/liquid-drop.svg",
     alt: "",
     style: {
-      height: 80,
-      opacity: 0.9
+      height: 90,
+      opacity: 0.96
     }
   }), f.tag && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -2508,7 +2524,7 @@ function DetailScreen({
   }, /*#__PURE__*/React.createElement(Badge, {
     tone: "accent",
     variant: "solid"
-  }, "LIMITED \xB7 SUMMER"), /*#__PURE__*/React.createElement("h1", {
+  }, "\u590F\u9650\u5B9A"), /*#__PURE__*/React.createElement("h1", {
     style: {
       margin: '10px 0 4px',
       fontFamily: 'var(--font-display)',
@@ -3170,7 +3186,7 @@ function TabBar({
       left: 12,
       right: 12,
       bottom: 14,
-      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.62))',
+      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.88))',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
       border: '1px solid var(--glass-stroke)',
@@ -3197,7 +3213,7 @@ function TabBar({
         background: on ? 'var(--aoz-kit-tab-on-bg, rgba(10,132,255,0.10))' : 'transparent',
         borderRadius: 18,
         cursor: 'pointer',
-        color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-muted)',
+        color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-secondary)',
         transition: 'all var(--dur-fast) var(--ease-out-quart)'
       }
     }, /*#__PURE__*/React.createElement(t.Icon, {
@@ -3205,7 +3221,7 @@ function TabBar({
     }), /*#__PURE__*/React.createElement("span", {
       style: {
         fontFamily: 'var(--font-sans)',
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 600,
         letterSpacing: '0.02em'
       }

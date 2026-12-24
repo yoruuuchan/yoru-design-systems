@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);font-family:var(--font-core);color:var(--ink)
 <script type="text/babel" src="StepFrameP.jsx"></script>
 <script type="text/babel">
 const {Chip,Numeral}=window.KIHONDesignSystem_bc9292;
-const FRAMES=()=>[['标题 Title',window.TitleFrameP],['数据 Data',window.DataFrameP],['前后 Compare',window.CompareFrameP],['步骤 Steps',window.StepFrameP]];
+const FRAMES=()=>[['标题',window.TitleFrameP],['数据',window.DataFrameP],['对比',window.CompareFrameP],['步骤',window.StepFrameP]];
 function App(){
   const [i,setI]=React.useState(0);
   const [theme,setTheme]=React.useState('gin');
@@ -45,7 +45,7 @@ function App(){
           <button className="kit-btn" onClick={()=>setTheme('kuro')}><Chip state={theme==='kuro'?'selected':'neutral'}>玄</Chip></button>
         </div>
         <button className="kit-btn" onClick={()=>setK(k+1)}><Chip state="active">⟳ 重播</Chip></button>
-        <div style={{marginTop:'8px'}}><Numeral tick value="u = w/1080" style={{'--u':.42}}/></div>
+        <div style={{marginTop:'8px'}}><Numeral tick value="9:16 · 30 fps" style={{'--u':.42}}/></div>
       </div>
     </div>
   );

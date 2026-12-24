@@ -3,6 +3,7 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>mostly_empty.com — core archive</title>
   <link rel="stylesheet" href="../../styles.css">
   <link rel="icon" href="../../assets/logo-mark.svg">
@@ -11,7 +12,7 @@
     body {
       margin: 0;
       background-color: var(--paper-grout);
-      background-image: url("../../assets/tile.svg");
+      background-image: linear-gradient(rgba(225,249,255,.22),rgba(225,249,255,.22)), url("../../assets/tile.svg");
       background-size: 32px 32px;
       image-rendering: pixelated;
       font-family: var(--font-ui-sans);
@@ -23,14 +24,22 @@
       min-height: 100vh;
       padding: 18px;
       display: grid;
-      grid-template-columns: 220px 1fr 400px;
+      grid-template-columns: 200px minmax(0, 1fr) minmax(340px, 30%);
       grid-template-rows: auto 1fr;
-      gap: 16px;
+      gap: 20px;
       box-sizing: border-box;
     }
     .marqwrap { grid-column: 1 / -1; }
-    .gridwin {
-      /* the file grid lives in its own window */
+    @media (max-width: 1000px) {
+      .desktop { grid-template-columns: 200px minmax(0, 1fr); }
+      .desktop > .detail { grid-column: 2 !important; grid-row: 3 !important; }
+    }
+    @media (max-width: 640px) {
+      .desktop { display: flex; flex-direction: column; padding: 12px; gap: 16px; }
+      .top-row { flex-wrap: wrap; }
+      .desktop .brand { font-size: clamp(22px, 7vw, 32px); }
+      .desktop .cds-win { width: 100% !important; }
+      .desktop .detail { order: 2; }
     }
     .top-row {
       display: flex; align-items: center; gap: 14px;
@@ -39,7 +48,7 @@
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-family: var(--font-pixel-display);
-      font-size: 32px;
+      font-size: 38px;
       color: var(--ink);
       text-shadow: 2px 2px 0 var(--paper-stained);
     }
@@ -52,12 +61,6 @@
       padding: 4px 8px;
       border: 1px solid var(--line);
       box-shadow: var(--bevel-in);
-    }
-    .floating-toast {
-      position: fixed; right: 18px; bottom: 52px; z-index: 50;
-    }
-    @media (max-height: 860px) {
-      .floating-toast { left: 18px; right: auto; }
     }
     /* nightpool: the wallpaper stays, lights off (approved --tile-opacity) */
     [data-theme="nightpool"] body { background-image: none; }
@@ -96,7 +99,7 @@
     return (
       <div>
         <Marquee>
-          welcome to mostly_empty.com ░░░ an archive of liminal places ░░░ last updated 06.23.2026 ░░░&nbsp;
+          an archive of liminal places ░░░ last updated 06.23.2026 ░░░&nbsp;
         </Marquee>
 
         <div className="desktop">
@@ -119,6 +122,14 @@
                 setSelectedId(window.archiveCatalog.find(item => category === 'all' || item.tag === category)?.id);
               }
             }} />
+            {/* Guestbook prompt */}
+            {showToast && (
+              <div style={{ marginTop: 20 }}>
+                <Toast title="hello!" style={{ width: "100%", minWidth: 0 }} tone="dream" onClose={() => setShowToast(false)}>
+                  you are visitor <strong>00,141,082</strong>. signing the guestbook is encouraged.
+                </Toast>
+              </div>
+            )}
           </div>
 
           {/* file grid window */}
@@ -126,6 +137,7 @@
             <Window
               title={`archive/${activeCat}/ — file_browser.exe`}
               size="lg"
+              style={{ width: "100%" }}
               status={`[ ${visible.length} ] items · click thumbnail to open`}
               onMinimize={()=>{}}
             >
@@ -138,10 +150,10 @@
           </div>
 
           {/* detail */}
-          <div style={{ gridColumn: '3', gridRow: '2', display:'flex', flexDirection:'column', gap:14 }}>
+          <div className="detail" style={{ gridColumn: '3', gridRow: '2', display:'flex', flexDirection:'column', gap:14 }}>
             <window.ArchiveDetail item={selected} onClose={()=>setSelectedId(null)} />
             <Window title="curator's note" bodyTone="dream" dense decorativeStripes={false}
-                    style={{ width: 380 }}>
+                    style={{ width: '100%' }}>
               <p style={{ fontFamily:'var(--font-body-serif)', fontSize:13, lineHeight:1.55, margin:0 }}>
                 I keep this archive by hand. items are added when I find them. there is no search.
                 if you are looking for something, you will have to wander.
@@ -152,15 +164,6 @@
             </Window>
           </div>
         </div>
-
-        {/* floating Y2K toast */}
-        {showToast && (
-          <div className="floating-toast">
-            <Toast title="hello!" tone="dream" onClose={() => setShowToast(false)}>
-              you are visitor <strong>00,141,082</strong>. signing the guestbook is encouraged.
-            </Toast>
-          </div>
-        )}
       </div>
     );
   }

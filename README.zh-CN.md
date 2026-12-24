@@ -36,7 +36,7 @@
 | [Aozora 青空](<Aozora 青空 Design System/SKILL.md>) | 夏日亮色的 iOS 26 液态玻璃，像日本晴空海报广告 | daylight / yozora 夜空（深色） | 手机 App 界面、清爽透气的产品页，任何想做出宝矿力广告感觉的东西 |
 | [GLASS](<GLASS Design System/SKILL.md>) | 零模糊清透光学玻璃（`dew` 水滴 / `prism` 棱镜 / `veil` 轻纱）配厚倒角折射、彩虹色散与苹果清脆物理弹簧 | nocturne（暗夜）/ daylight（日间） | Web React（`bilalgursen/liquid-glass` + `motion`）与原生 Android Compose（`Kyant0 Backdrop` + 陀螺仪反光）双端产品：取景 HUD、音乐歌词、状态监控、强手势工具 |
 | [KIHON 基本](<KIHON 基本 Design System/SKILL.md>) | 阳极氧化的机加工金属、相机机身般的克制、滚花纹样 | 银 gin（浅色）/ 玄 kuro（深色） | Remotion 程序化视频：产品讲解、数据卡片、操作演示；没有指定风格时的默认选择 |
-| [KUNLUN 昆仑](<KUNLUN Design System/SKILL.md>) | 工业科幻终端，带 HUD 装饰 | void（深色）/ snowline 雪线（浅色） | 仪表盘、运维监控面板、AI 聊天控制台、开发工具 |
+| [KUNLUN 昆仑](<KUNLUN Design System/SKILL.md>) | 工业科幻终端，切角面板与仪表读数 | void（深色）/ snowline 雪线（浅色） | 仪表盘、运维监控面板、AI 聊天控制台、开发工具 |
 | [Mayonaka 真夜中](<Mayonaka Design System/SKILL.md>) | 蒸汽波、city pop、像素、故障风 | 只有深色 | 作品集、音乐和创意页面，任何复古未来风的东西 |
 | [PAPER](<PAPER Design System/SKILL.md>) | 杂志编辑排版遇上胶片印刷，摄影优先 | editorial / analog × 浅色 / midnight 午夜蓝（深色） | 画册、摄影随笔、访谈、个人创作网站、幻灯片 |
 | [RIFT 裂隙](<RIFT Design System/SKILL.md>) | 蓝色系赛博故障风的操作控制台 | 深色 + 浅色 | 技术产品网站、控制室风格、登录页和控制台模板 |

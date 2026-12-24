@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"MayonakaDesignSystem_645233","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"GlitchText","sourcePath":"components/core/GlitchText.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"ScanlineOverlay","sourcePath":"components/core/ScanlineOverlay.jsx"},{"name":"Tabs","sourcePath":"components/core/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"190ccf5b2ecd","components/core/Button.jsx":"61bb4dffd8db","components/core/Card.jsx":"978de696e809","components/core/GlitchText.jsx":"711b64bc1c72","components/core/Input.jsx":"028f868c64c5","components/core/Progress.jsx":"f2d47f520de4","components/core/ScanlineOverlay.jsx":"7dca1ba0aab3","components/core/Tabs.jsx":"903abd5ffb16","ui_kits/mobile_app/Screens.jsx":"e3679f4e3c49","ui_kits/web_app/NowPlaying.jsx":"54c043d0618f","ui_kits/web_app/Sidebar.jsx":"147f8dd8818b"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"MayonakaDesignSystem_645233","components":[{"name":"Badge","sourcePath":"components/core/Badge.jsx"},{"name":"Button","sourcePath":"components/core/Button.jsx"},{"name":"Card","sourcePath":"components/core/Card.jsx"},{"name":"GlitchText","sourcePath":"components/core/GlitchText.jsx"},{"name":"Input","sourcePath":"components/core/Input.jsx"},{"name":"Progress","sourcePath":"components/core/Progress.jsx"},{"name":"ScanlineOverlay","sourcePath":"components/core/ScanlineOverlay.jsx"},{"name":"Tabs","sourcePath":"components/core/Tabs.jsx"}],"sourceHashes":{"components/core/Badge.jsx":"190ccf5b2ecd","components/core/Button.jsx":"61bb4dffd8db","components/core/Card.jsx":"978de696e809","components/core/GlitchText.jsx":"711b64bc1c72","components/core/Input.jsx":"028f868c64c5","components/core/Progress.jsx":"f2d47f520de4","components/core/ScanlineOverlay.jsx":"7dca1ba0aab3","components/core/Tabs.jsx":"903abd5ffb16","ui_kits/mobile_app/Screens.jsx":"010edc97e5f8","ui_kits/web_app/NowPlaying.jsx":"b762987461d5","ui_kits/web_app/Sidebar.jsx":"147f8dd8818b"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -720,13 +720,7 @@ function PlayerScreen({
       letterSpacing: ".2em",
       color: "var(--text-muted)"
     }
-  }, "// NOW PLAYING"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: "var(--font-jp)",
-      fontSize: 14,
-      color: "var(--text-primary)"
-    }
-  }, mix.jp)), /*#__PURE__*/React.createElement("button", {
+  }, "NOW PLAYING")), /*#__PURE__*/React.createElement("button", {
     style: {
       all: "unset",
       cursor: "pointer",
@@ -744,7 +738,7 @@ function PlayerScreen({
       aspectRatio: "1/1",
       flexShrink: 0,
       border: "2px solid var(--magenta)",
-      animation: "mnk-pulse-magenta 3.2s ease-in-out infinite",
+      boxShadow: "var(--glow-magenta-sm)",
       background: track ? mix.grad : "linear-gradient(180deg, #0a1654 0%, #2d6cff 35%, #ff2bd6 75%, #ff71ce 100%)",
       position: "relative",
       overflow: "hidden"
@@ -757,27 +751,6 @@ function PlayerScreen({
       pointerEvents: "none"
     }
   }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      left: 14,
-      top: 14,
-      fontFamily: "var(--font-display)",
-      fontSize: 9,
-      color: "#fff",
-      letterSpacing: ".2em",
-      textShadow: "0 0 6px rgba(0,0,0,.8)"
-    }
-  }, "SIDE A \xB7 0", track + 1), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      right: 14,
-      top: 14,
-      fontFamily: "var(--font-jp)",
-      fontSize: 26,
-      color: "#fff",
-      textShadow: "0 0 8px rgba(0,0,0,.6)"
-    }
-  }, "\u591C\u666F"), /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
       left: "50%",
@@ -952,18 +925,7 @@ function PlayerScreen({
       width: 18,
       height: 18
     }
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: "auto",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      fontFamily: "var(--font-display)",
-      fontSize: 8,
-      color: "var(--text-muted)",
-      letterSpacing: ".18em"
-    }
-  }, /*#__PURE__*/React.createElement("span", null, "\u25B8 AIRPODS PRO"), /*#__PURE__*/React.createElement("span", null, "// 88.3 FM"), /*#__PURE__*/React.createElement("span", null, "\u25A4 QUEUE")));
+  }))));
 }
 function tBtn() {
   return {
@@ -988,20 +950,13 @@ function BrowseScreen({
       padding: "60px 22px 22px",
       display: "flex",
       flexDirection: "column",
-      gap: 16,
+      gap: 24,
       overflowY: "auto"
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontFamily: "var(--font-display)",
-      fontSize: 9,
-      letterSpacing: ".2em",
-      color: "var(--text-muted)"
-    }
-  }, "// 03:42 JST"), /*#__PURE__*/React.createElement("div", {
-    style: {
       fontFamily: "var(--font-jp)",
-      fontSize: 30,
+      fontSize: 36,
       color: "var(--text-primary)",
       lineHeight: 1.1,
       marginTop: 4
@@ -1010,16 +965,16 @@ function BrowseScreen({
     style: {
       fontFamily: "var(--font-display)",
       fontSize: 14,
-      letterSpacing: ".16em",
+      letterSpacing: ".09em",
       color: "var(--magenta)",
       textShadow: "var(--text-glow-magenta)",
       marginTop: 8
     }
   }, "GOOD EVENING_")), /*#__PURE__*/React.createElement("div", {
     style: {
-      padding: 14,
-      border: "2px solid var(--cyan)",
-      boxShadow: "var(--glow-cyan-sm)",
+      padding: 16,
+      border: "1px solid var(--cyan)",
+      boxShadow: "var(--shadow-pixel-sm)",
       background: "var(--bg-card)",
       display: "flex",
       justifyContent: "space-between",
@@ -1031,7 +986,7 @@ function BrowseScreen({
       fontSize: 9,
       letterSpacing: ".18em",
       color: "var(--cyan)",
-      animation: "mnk-flicker 3.4s linear infinite"
+      fontWeight: 400
     }
   }, "\u25CF ON AIR \xB7 88.3"), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1041,9 +996,9 @@ function BrowseScreen({
     }
   }, "\u6DF1\u591C\u4FBF\u30E9\u30A4\u30D6"), /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: 13,
-      color: "var(--text-muted)",
-      marginTop: 2
+      fontSize: 18,
+      color: "var(--text-secondary)",
+      marginTop: 4
     }
   }, "2,049 listeners")), /*#__PURE__*/React.createElement("button", {
     onClick: () => onOpen(0),
@@ -1067,7 +1022,7 @@ function BrowseScreen({
       color: "var(--text-muted)",
       marginBottom: 10
     }
-  }, "// MIXTAPES_"), /*#__PURE__*/React.createElement("div", {
+  }, "MIXTAPES"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr",
@@ -1086,7 +1041,7 @@ function BrowseScreen({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      height: 120,
+      aspectRatio: "1 / 1",
       background: m.grad,
       position: "relative"
     }
@@ -1094,25 +1049,28 @@ function BrowseScreen({
     style: {
       position: "absolute",
       inset: 0,
-      background: "repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.25) 3px 4px)"
+      background: "linear-gradient(transparent 48%, rgba(4,0,20,.88)), var(--scanlines)"
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
-      left: 8,
-      bottom: 6,
+      left: 9,
+      right: 8,
+      bottom: 10,
       fontFamily: "var(--font-jp)",
-      fontSize: "clamp(14px, 4vw, 16px)",
+      fontSize: "clamp(13px, 3.85vw, 16px)",
+      lineHeight: 1.35,
       textWrap: "balance",
       color: "#fff",
       textShadow: "0 0 6px rgba(0,0,0,.7)"
     }
   }, m.jp)), /*#__PURE__*/React.createElement("div", {
     style: {
-      padding: "8px 10px",
+      padding: "11px 8px",
       fontFamily: "var(--font-display)",
       fontSize: 8,
-      letterSpacing: ".14em",
+      lineHeight: 1.55,
+      letterSpacing: ".06em",
       color: "var(--text-secondary)"
     }
   }, m.en))))));
@@ -1152,12 +1110,12 @@ function NowPlayingRail({
       letterSpacing: ".18em",
       color: "var(--text-muted)"
     }
-  }, "// NOW PLAYING_"), /*#__PURE__*/React.createElement("div", {
+  }, "NOW PLAYING"), /*#__PURE__*/React.createElement("div", {
     style: {
       width: "100%",
       aspectRatio: "1 / 1",
       border: "2px solid var(--magenta)",
-      animation: "mnk-pulse-magenta 3.2s ease-in-out infinite",
+      boxShadow: "var(--glow-magenta-sm)",
       background: "var(--grad-bipolar)",
       position: "relative",
       overflow: "hidden"
@@ -1170,27 +1128,6 @@ function NowPlayingRail({
       pointerEvents: "none"
     }
   }), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      left: 14,
-      top: 14,
-      color: "#fff",
-      fontFamily: "var(--font-display)",
-      fontSize: 9,
-      letterSpacing: ".2em",
-      textShadow: "0 0 6px rgba(0,0,0,.8)"
-    }
-  }, "MIXTAPE \u2014 A1"), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      right: 14,
-      top: 14,
-      fontFamily: "var(--font-jp)",
-      fontSize: 22,
-      color: "#fff",
-      textShadow: "0 0 8px rgba(0,0,0,.7)"
-    }
-  }, "\u591C\u666F"), /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
       left: "50%",
@@ -1238,7 +1175,7 @@ function NowPlayingRail({
   }, track.artist, "  \uFF0F  ", track.album)), /*#__PURE__*/React.createElement(Progress, {
     value: progress,
     variant: "cyan",
-    label: "TIME // " + fmt(progress * 2.4) + " / " + fmt(240)
+    label: fmt(progress * 2.4) + " / " + fmt(240)
   }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -1286,7 +1223,7 @@ function NowPlayingRail({
       color: "var(--text-muted)",
       marginBottom: 8
     }
-  }, "// UP NEXT_"), [{
+  }, "UP NEXT"), [{
     t: "雨と灯",
     a: "T. Sugiyama",
     d: "3:48"

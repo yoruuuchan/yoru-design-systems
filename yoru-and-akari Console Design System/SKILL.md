@@ -26,6 +26,7 @@ Read the **README.md** file within this skill first — it covers brand concept,
 - "You" to the operator, "I" inside companion replies, never "we" or "the assistant."
 - No emoji in UI chrome. Use Lucide icons or status dots.
 - Logs are collapsed by default. Error dot only when an error exists.
+- Recess the conversation and message field into the desktop. Raise the controls a user can press. Keep long messages on a quiet surface and preserve the lowercase voice.
 - Timeline is a real rail (vertical line + dotted events), not stacked cards.
 - Inputs use inset shadow; selected items use a 1.5px primary stroke (not a tinted bg).
 - When both are appropriate, prefer inset / sunken carriers over raised ones; raised / lifted is the secondary treatment for foreground or operable objects.

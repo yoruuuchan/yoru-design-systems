@@ -5,7 +5,7 @@
   color-scheme: light;
 
   --canvas: radial-gradient(125% 90% at 50% -10%, #FFFFFF 0%, #E8F0FD 46%, #D2E0F6 100%); /* @kind other */
-  --grid: rgba(34, 64, 128, 0.07);
+  --grid: rgba(34, 64, 128, 0.045);
 
   /* Surfaces */
   --bg-base:     #EAF1FC;
@@ -16,7 +16,7 @@
   /* Ink */
   --ink-1: #0A1430;
   --ink-2: #3E4F76;
-  --ink-3: #6B7896;
+  --ink-3: #50648A;
   --ink-4: #A6B6D4;
 
   /* Slight palette re-balance for legibility on light */

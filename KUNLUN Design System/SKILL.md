@@ -22,7 +22,8 @@ If working on **production code**, you can copy fonts/tokens and read the rules 
 - **All monospace.** Orbitron for display; JetBrains Mono for body; VT323 for CRT moments; Noto Sans SC for CJK.
 - **Chamfered corners** (cut corners via `clip-path`) are the brand. Avoid rounded rectangles except for Avatars and status dots.
 - UPPERCASE for labels, status, buttons. Sentence case for body.
-- No emoji. Use operator glyphs (`▸ ▣ ▮ ⨯ ⚠ ✓ ⌬ ⌕`) and ASCII frames.
+- Use operator glyphs for actions and status. Keep ASCII frames and CRT effects inside the terminal. No emoji.
+- Let cut corners and instrument scales define the dashboard. Keep routine readings crisp and put the degraded count next to the node title. Use amber for warnings.
 - Sharp, stepped motion. No bounces or springs.
 
 If the user invokes this skill without further guidance, ask them what they want to build or design, ask 2-3 questions about purpose / audience / vibe, then act as an expert designer and output HTML artifacts or production code as appropriate.

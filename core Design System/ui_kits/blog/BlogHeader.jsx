@@ -16,7 +16,7 @@ const BlogHeader = ({ activePostId, onPick }) => {
         <img src="../../assets/logo-mark.svg" alt="" style={{ width:56, height:56 }} />
         <div>
           <OverexposedText as="h1" size={56} color="paper" glow="bondi"
-                           style={{ margin: 0, display: 'inline-block' }}>
+                           style={{ margin: 0, color:'var(--ink)', textShadow:'2px 2px 0 var(--tile-300)', display: 'inline-block' }}>
             mostly empty
           </OverexposedText>
           <div style={{
@@ -26,7 +26,7 @@ const BlogHeader = ({ activePostId, onPick }) => {
               color:'var(--text-muted)',
               letterSpacing: '0.06em',
             }}>
-            est. 1999 · curated by hand · last touched 06.23.2026
+            curated by hand since 1999
           </div>
         </div>
         <div style={{ marginLeft:'auto', display:'flex', gap:6 }}>

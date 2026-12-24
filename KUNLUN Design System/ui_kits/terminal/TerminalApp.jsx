@@ -57,10 +57,6 @@ const termStyles = {
     background: "var(--bg-base)",
     position: "relative",
   },
-  scanlines: {
-    position: "absolute", inset: 0, pointerEvents: "none",
-    background: "var(--bg-scanlines)", opacity: 0.5,
-  },
   bigTerm: { gridRow: "1 / -1", minHeight: 0 },
   statusBar: {
     gridColumn: "2 / -1", borderTop: "1px solid var(--border)",
@@ -140,7 +136,7 @@ function TerminalApp() {
           <div style={termStyles.mark}>K</div>
           <span style={termStyles.brand}>KUNLUN · CLI</span>
         </div>
-        <div style={termStyles.sideTitle}>// SESSIONS</div>
+        <div style={termStyles.sideTitle}>SESSIONS</div>
         {SESSIONS.map(s => (
           <div key={s.id} onClick={() => setActive(s.id)}
                style={{...termStyles.sess, ...(active===s.id ? termStyles.sessActive : {})}}>
@@ -151,7 +147,7 @@ function TerminalApp() {
             <span style={termStyles.sessMeta}>{s.tty} · {s.node}</span>
           </div>
         ))}
-        <div style={termStyles.sideTitle}>// SHORTCUTS</div>
+        <div style={termStyles.sideTitle}>SHORTCUTS</div>
         <div style={{...termStyles.sess, cursor:"default"}}>
           <span>⌘ K  — palette</span>
         </div>
@@ -164,7 +160,7 @@ function TerminalApp() {
         <div style={{flex:1}}/>
         <div style={{padding:"10px 14px", borderTop:"1px solid var(--border)",
                      fontSize:9, color:"var(--text-tertiary)"}}>
-          // KUNLUN · 昆仑 · v0.1.0
+          KUNLUN · 昆仑
         </div>
       </aside>
 
@@ -185,7 +181,6 @@ function TerminalApp() {
 
       {/* WORKSPACE */}
       <main style={termStyles.workspace}>
-        <div style={termStyles.scanlines}/>
 
         <div style={termStyles.bigTerm}>
           <Terminal

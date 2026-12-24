@@ -237,8 +237,8 @@ input, textarea { font-family: inherit; }
 
 /* ---------- Settings rows ---------- */
 .settings-group {
-  background: var(--bg-surface); border-radius: 14px; overflow: hidden;
-  box-shadow: var(--shadow-raised); margin-bottom: 14px;
+  background: var(--bg-sunken); border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-inset); margin-bottom: 14px;
 }
 .settings-group .grp-h {
   font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
@@ -303,22 +303,34 @@ input, textarea { font-family: inherit; }
 .input:focus, .textarea:focus { box-shadow: var(--shadow-inset), var(--shadow-focus); }
 
 /* ---------- Chat ---------- */
-.chat-body { display: flex; flex-direction: column; padding-bottom: 8px; }
-.bubble-row { display: flex; margin-bottom: 8px; }
+.scroll-body.chat-body {
+  display: flex; flex-direction: column;
+  inset: 112px 12px 156px;
+  padding: 16px 12px;
+  background: var(--bg-sunken);
+  box-shadow: var(--shadow-inset-deep);
+  border-radius: var(--radius-lg);
+}
+.desktop .right-pane .chat-body { inset: 0 2px 80px; padding: 24px 28px; }
+.chat-body .section-h { padding: 0 2px 18px; }
+.chat-body .section-h .lbl { font-size: 14px; letter-spacing: 0; text-transform: lowercase; color: var(--ink-2); }
+.chat-body .section-h .meta { color: var(--ink-3); }
+
+.bubble-row { display: flex; margin-bottom: 13px; }
 .bubble-row.me { justify-content: flex-end; }
 .bubble {
-  max-width: 78%; padding: 9px 13px; border-radius: 18px;
-  font-size: 13px; line-height: 1.5;
+  max-width: min(86%, 54ch); padding: 11px 15px; border-radius: 18px;
+  font-size: 15px; line-height: 1.52; overflow-wrap: anywhere;
   transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out);
 }
 .bubble.them {
   background: var(--bg-surface); color: var(--ink-1);
-  box-shadow: var(--shadow-raised); border-bottom-left-radius: 6px;
+  box-shadow: 0 2px 5px var(--neo-lo-soft); border-bottom-left-radius: 6px;
 }
 .bubble.me {
   background: var(--primary-500); color: var(--ink-on-primary);
   border-bottom-right-radius: 6px;
-  box-shadow: 0 3px 10px rgba(79,108,232,0.25);
+  box-shadow: 0 2px 6px rgba(79,108,232,0.19);
 }
 [data-theme="yoru"] .bubble.me { box-shadow: 0 3px 12px rgba(122,149,250,0.25); }
 .bubble.streaming { box-shadow: var(--shadow-raised), 0 0 0 1px var(--primary-300); animation: breathe 1.6s ease-in-out infinite; }
@@ -340,17 +352,19 @@ input, textarea { font-family: inherit; }
           backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   border: 1px solid var(--glass-border);
   border-radius: 22px;
-  padding: 8px 8px 8px 14px;
+  padding: 8px;
   display: flex; align-items: flex-end; gap: 6px;
   box-shadow: var(--shadow-pop);
   z-index: 30;
 }
 .composer-input {
-  flex: 1; background: transparent; border: none; outline: none; resize: none;
-  font-size: 14px; line-height: 1.45; color: var(--ink-1); padding: 8px 4px;
+  flex: 1; min-width: 0; background: var(--bg-sunken); border: none; outline: none; resize: none;
+  box-shadow: var(--shadow-inset); border-radius: 14px;
+  font-size: 14px; line-height: 1.45; color: var(--ink-1); padding: 8px 12px;
   max-height: 100px; min-height: 24px;
 }
-.composer-input::placeholder { color: var(--ink-4); }
+.composer-input::placeholder { color: var(--ink-3); }
+.composer-input:focus-visible { box-shadow: var(--shadow-inset), var(--shadow-focus); }
 .composer .send {
   width: 36px; height: 36px; border-radius: 12px; border: none;
   background: var(--primary-500); color: var(--ink-on-primary);
@@ -362,7 +376,6 @@ input, textarea { font-family: inherit; }
 .composer .send:disabled { opacity: 0.4; cursor: not-allowed; }
 .composer .send svg { width: 16px; height: 16px; }
 
-.desktop .composer { right: 22px; left: calc(264px + 22px + 12px); bottom: 22px; }
 
 /* ---------- Timeline ---------- */
 .timeline { padding-left: 24px; position: relative; }
@@ -471,7 +484,7 @@ input, textarea { font-family: inherit; }
 .desktop .left-pane { display: flex; flex-direction: column; gap: 8px; height: 100%; overflow-y: auto; padding-right: 4px; }
 .desktop .right-pane { display: flex; flex-direction: column; overflow: hidden; height: 100%; position: relative; }
 .desktop .right-pane.with-composer { padding-bottom: 78px; }
-.desktop .composer { left: calc(96px + 264px + 16px); right: 16px; bottom: 16px; }
+.desktop .right-pane .composer { left: 6px; right: 6px; bottom: 6px; }
 
 /* ---------- Saved toast ---------- */
 .toast {

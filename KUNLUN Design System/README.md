@@ -16,7 +16,7 @@ KUNLUN is a general-purpose web design system for landing pages, dashboards, AI 
 - **Tense**: present, imperative. "Initiate purge." "Dispatch runbook." Not "You can initiate a purge."
 - **Person**: rarely uses "you" or "I" — addresses the **OPERATOR** by role or node ID.
 - **Numbers**: always tabular, always precise. `142.3 MW`, not "about 140". Pad with leading zeros: `08.4 ms`, `NODE-07`.
-- **Markers**: `//` prefixes section labels; `▸` prefixes prompts and actions; `▣` marks panels; `▮` is the caret.
+- **Markers.** Use `▸` for a prompt and `▮` for a caret. Keep repeated section names clear of prefixes.
 - **Bilingual**: CJK is welcome alongside English. Use it for brand moments (`KUNLUN · 昆仑`), section breaks (`运 维 计 算`), and operator names (`赵`). Wide letter-spacing (`0.3em+`).
 - **No emoji.** Only operator glyphs: `▣ ▸ ▮ ⨯ ⚠ ✓ ◰ ⌬ ⌕ ⌘ ⏏ ⫼ ⛶`.
 - **Vibe samples**:
@@ -42,7 +42,7 @@ KUNLUN is a general-purpose web design system for landing pages, dashboards, AI 
 - Display: **Orbitron** (geometric, weighted, slightly mil-spec) for hero + section titles.
 - Body / UI: **JetBrains Mono** for everything else. CJK falls through to **Noto Sans SC**.
 - CRT moments: **VT323** for terminal readouts, status displays, big countdown numerals.
-- HUD labels are UPPERCASE with `tracking-widest` (0.22em).
+- Use uppercase on compact instrument labels. Keep units, numbers and warnings legible at native scale.
 
 **Layout**
 - 4px base grid; dense by default. Terminal interfaces breathe less than marketing pages.
@@ -61,14 +61,11 @@ KUNLUN is a general-purpose web design system for landing pages, dashboards, AI 
 - Dashed for hints + soft separators; ASCII (`├───── ▣ ─────┤`) for chapter breaks.
 
 **Shadows & glow**
-- Drop shadows are minimal and deep-black (low opacity). The brand affordance is **neon glow** — a `box-shadow` or `text-shadow` in cyan, amber, or red, scaled `sm/md/lg`.
+- Reserve neon glow for active controls and alerts. Keep routine measurements sharp so the brightest signal marks a change in state.
 
 **Backgrounds**
-- Page bases are flat dark. Decoration is layered:
-  - `--bg-scanlines` (subtle horizontal CRT lines)
-  - `--bg-grid` (40px cyan grid, often radial-masked)
-  - `--bg-grain` (turbulence noise overlay)
-  - radial cyan halo at the top of marketing heros
+- Use the dark or snowline ground with a restrained grid or halo. Chamfered edges and instrument scales give the surface its shape.
+- Reserve `--bg-scanlines` for the terminal display. Keep tables, charts and input fields clear.
 - No gradient-heavy backgrounds. Especially **no purple gradients** — the brand explicitly avoids them.
 
 **Hover / press states**
@@ -83,7 +80,7 @@ KUNLUN is a general-purpose web design system for landing pages, dashboards, AI 
 - Durations: `60ms / 120ms / 180ms / 320ms / 640ms`.
 - Easings: `linear`, sharp `ease-out`, and `steps(2)`/`steps(8)` for CRT and typewriter feels.
 - Reusable keyframes: `kl-blink`, `kl-pulse`, `kl-pulse-glow`, `kl-flicker`, `kl-typewriter`, `kl-marquee`, `kl-spin`.
-- Decorative looping animations are reserved for status indicators and HUD ornaments — never on whole sections.
+- Use looping motion only for status changes that require attention.
 
 ---
 
@@ -91,8 +88,8 @@ KUNLUN is a general-purpose web design system for landing pages, dashboards, AI 
 
 KUNLUN intentionally **does not** ship a custom SVG icon set. The aesthetic relies on:
 - **Unicode operator glyphs** as line-art icons: `▸ ▣ ▮ ⨯ ⚠ ✓ ◰ ◴ ⌬ ⌕ ⌘ ⏏ ⫼ ⛶ ⊕ ↻ ↧ ⫷ ⫸ ▤ ▥ ▦ ⟁ ↑ ↓ ▲ ▼`.
-- **ASCII frames** for HUD breaks (`╔═══╗`, `┌── COORD ──┐`, `├──── ▣ ────┤`).
-- **Crosshair / corner-tick** decorations as inline `<span>`s, exposed via `.kl-corner-*` utility classes in `tokens/effects.css`.
+- **ASCII frames** belong in terminal output.
+- **Crosshairs and ticks** belong to measured axes or actual targeting controls. The `.kl-corner-*` utilities remain available for older specimens.
 
 **When you need a real icon set**, link **Lucide** from CDN — its line weight and rectilinear feel are the closest match. Tint with `currentColor`; the cyan glow comes from `text-shadow`, not from the SVG. Flag this substitution to the user when you use it.
 

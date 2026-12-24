@@ -6,8 +6,8 @@ const ArchiveFileGrid = ({ activeCat, selectedId, onSelect }) => {
     <div
       style={{
         display:'grid',
-        gridTemplateColumns:'repeat(4, 1fr)',
-        gap: 8,
+        gridTemplateColumns:'repeat(auto-fill, minmax(min(138px, 100%), 1fr))',
+        gap: 12,
       }}
     >
       {items.map(item => {
@@ -15,10 +15,11 @@ const ArchiveFileGrid = ({ activeCat, selectedId, onSelect }) => {
         return (
           <button
             key={item.id}
+            aria-pressed={isSel}
             onClick={() => onSelect(item.id)}
             style={{
-              padding: 0, cursor:'pointer', display:'block', textAlign:'left',
-              background:'var(--paper-stained)',
+              padding: 4, cursor:'pointer', display:'block', textAlign:'left',
+              background:isSel ? 'var(--paper-stained)' : 'var(--paper)',
               border:'1px solid var(--line)',
               boxShadow: isSel
                 ? 'var(--bevel-in), var(--glow-peach)'
@@ -28,7 +29,7 @@ const ArchiveFileGrid = ({ activeCat, selectedId, onSelect }) => {
             }}
           >
             <div style={{
-                position:'relative', width:'100%', aspectRatio:'4/3', overflow:'hidden',
+                position:'relative', width:'100%', aspectRatio:'5/4', overflow:'hidden',
                 background:'var(--tile-300)',
               }}>
               <img
@@ -37,10 +38,10 @@ const ArchiveFileGrid = ({ activeCat, selectedId, onSelect }) => {
                 style={{ width:'100%', height:'100%', objectFit:'cover',
                          filter:'var(--filter-overexposed)' }}
               />
-              <GrainOverlay opacity={0.22} />
+              <GrainOverlay opacity={0.12} />
             </div>
-            <div style={{ padding:'4px 6px', display:'flex', flexDirection:'column', gap:2 }}>
-              <div style={{ fontFamily:'var(--font-pixel-mono)', fontSize:13, color:'var(--ink)' }}>
+            <div style={{ padding:'6px 4px 3px', display:'flex', flexDirection:'column', gap:5 }}>
+              <div style={{ fontFamily:'var(--font-pixel-mono)', fontSize:15, alignSelf:'flex-start', padding:'1px 3px', color:isSel ? 'var(--paper)' : 'var(--ink)', background:isSel ? 'var(--ink)' : 'transparent' }}>
                 {item.title}.jpg
               </div>
               <div>

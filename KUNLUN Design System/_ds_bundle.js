@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"KUNLUNDesignSystem_29e6df","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Avatar","sourcePath":"components/data/Avatar.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"StatusPill","sourcePath":"components/data/StatusPill.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loading","sourcePath":"components/feedback/Loading.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"ToastStack","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Panel","sourcePath":"components/surfaces/Panel.jsx"},{"name":"CodeBlock","sourcePath":"components/terminal/CodeBlock.jsx"},{"name":"Terminal","sourcePath":"components/terminal/Terminal.jsx"},{"name":"ChartCard","sourcePath":"components/viz/ChartCard.jsx"},{"name":"DataTable","sourcePath":"components/viz/DataTable.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"a7eeca1af718","components/buttons/IconButton.jsx":"9f7d58d15683","components/data/Avatar.jsx":"35e45126554b","components/data/Badge.jsx":"035688f236b2","components/data/StatusPill.jsx":"f589019a93f7","components/data/Tag.jsx":"f2b6852f8fe8","components/feedback/Dialog.jsx":"39de82a18e43","components/feedback/Loading.jsx":"a30345f3537b","components/feedback/ProgressBar.jsx":"13eedf4b61a7","components/feedback/Toast.jsx":"43b13120e3d9","components/feedback/Tooltip.jsx":"b5ae5e663c2c","components/forms/Input.jsx":"e5043e050c6d","components/forms/Select.jsx":"4a7726e63dd5","components/forms/Textarea.jsx":"d5b1c6963de9","components/navigation/Tabs.jsx":"c3fb94771ab5","components/surfaces/Card.jsx":"51df0e9904c6","components/surfaces/Panel.jsx":"3604f8ea9cb9","components/terminal/CodeBlock.jsx":"64101db5c1f1","components/terminal/Terminal.jsx":"fe6890a27d53","components/viz/ChartCard.jsx":"568a7abcdca9","components/viz/DataTable.jsx":"76dbd27f4846","ui_kits/chat/Chat.jsx":"185c0318c86d","ui_kits/dashboard/Dashboard.jsx":"c938031506ef","ui_kits/landing/Landing.jsx":"6174d8bf7d58","ui_kits/login/Login.jsx":"b8e212890613","ui_kits/terminal/TerminalApp.jsx":"0685e81bbc47"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"KUNLUNDesignSystem_29e6df","components":[{"name":"Button","sourcePath":"components/buttons/Button.jsx"},{"name":"IconButton","sourcePath":"components/buttons/IconButton.jsx"},{"name":"Avatar","sourcePath":"components/data/Avatar.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"StatusPill","sourcePath":"components/data/StatusPill.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Loading","sourcePath":"components/feedback/Loading.jsx"},{"name":"ProgressBar","sourcePath":"components/feedback/ProgressBar.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"ToastStack","sourcePath":"components/feedback/Toast.jsx"},{"name":"Tooltip","sourcePath":"components/feedback/Tooltip.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"Select","sourcePath":"components/forms/Select.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"Card","sourcePath":"components/surfaces/Card.jsx"},{"name":"Panel","sourcePath":"components/surfaces/Panel.jsx"},{"name":"CodeBlock","sourcePath":"components/terminal/CodeBlock.jsx"},{"name":"Terminal","sourcePath":"components/terminal/Terminal.jsx"},{"name":"ChartCard","sourcePath":"components/viz/ChartCard.jsx"},{"name":"DataTable","sourcePath":"components/viz/DataTable.jsx"}],"sourceHashes":{"components/buttons/Button.jsx":"a7eeca1af718","components/buttons/IconButton.jsx":"9f7d58d15683","components/data/Avatar.jsx":"35e45126554b","components/data/Badge.jsx":"035688f236b2","components/data/StatusPill.jsx":"f589019a93f7","components/data/Tag.jsx":"f2b6852f8fe8","components/feedback/Dialog.jsx":"39de82a18e43","components/feedback/Loading.jsx":"a30345f3537b","components/feedback/ProgressBar.jsx":"13eedf4b61a7","components/feedback/Toast.jsx":"43b13120e3d9","components/feedback/Tooltip.jsx":"b5ae5e663c2c","components/forms/Input.jsx":"e5043e050c6d","components/forms/Select.jsx":"4a7726e63dd5","components/forms/Textarea.jsx":"d5b1c6963de9","components/navigation/Tabs.jsx":"c3fb94771ab5","components/surfaces/Card.jsx":"51df0e9904c6","components/surfaces/Panel.jsx":"3604f8ea9cb9","components/terminal/CodeBlock.jsx":"64101db5c1f1","components/terminal/Terminal.jsx":"fe6890a27d53","components/viz/ChartCard.jsx":"035c2b54dbec","components/viz/DataTable.jsx":"76dbd27f4846","ui_kits/chat/Chat.jsx":"6f01516892fa","ui_kits/dashboard/Dashboard.jsx":"f7982096c150","ui_kits/landing/Landing.jsx":"62b58ff50605","ui_kits/login/Login.jsx":"4d006ae18a89","ui_kits/terminal/TerminalApp.jsx":"d6c70fc682f1"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -718,7 +718,7 @@ function ChartCard({
     className: "kl-chart-card__unit"
   }, unit)), delta && /*#__PURE__*/React.createElement("div", {
     className: `kl-chart-card__delta kl-chart-card__delta--${deltaDirection}`
-  }, deltaDirection === "up" ? "▲ " : deltaDirection === "down" ? "▼ " : "— ", delta)), badge), series && series.length > 1 && /*#__PURE__*/React.createElement(Sparkline, {
+  }, deltaDirection === "up" ? "▲ " : deltaDirection === "down" ? "▼ " : "", delta)), badge), series && series.length > 1 && /*#__PURE__*/React.createElement(Sparkline, {
     data: series
   }));
 }
@@ -747,11 +747,11 @@ function Sparkline({
     y2: "1"
   }, /*#__PURE__*/React.createElement("stop", {
     offset: "0%",
-    stopColor: "var(--cyan-500)",
-    stopOpacity: "0.4"
+    stopColor: "var(--accent)",
+    stopOpacity: "0.24"
   }), /*#__PURE__*/React.createElement("stop", {
     offset: "100%",
-    stopColor: "var(--cyan-500)",
+    stopColor: "var(--accent)",
     stopOpacity: "0"
   }))), /*#__PURE__*/React.createElement("path", {
     d: area,
@@ -759,12 +759,9 @@ function Sparkline({
   }), /*#__PURE__*/React.createElement("path", {
     d: path,
     fill: "none",
-    stroke: "var(--cyan-400)",
+    stroke: "var(--accent)",
     strokeWidth: "1.5",
-    vectorEffect: "non-scaling-stroke",
-    style: {
-      filter: "drop-shadow(0 0 4px var(--accent-glow))"
-    }
+    vectorEffect: "non-scaling-stroke"
   })));
 }
 Object.assign(__ds_scope, { ChartCard });
@@ -1245,14 +1242,14 @@ function Chat() {
     style: chatStyles.convo
   }, /*#__PURE__*/React.createElement("div", {
     style: chatStyles.convoLabel
-  }, "// TODAY"), convos.slice(0, 3).map(c => /*#__PURE__*/React.createElement(ConvoItem, {
+  }, "TODAY"), convos.slice(0, 3).map(c => /*#__PURE__*/React.createElement(ConvoItem, {
     key: c.id,
     c: c,
     active: activeId === c.id,
     onClick: () => setActiveId(c.id)
   })), /*#__PURE__*/React.createElement("div", {
     style: chatStyles.convoLabel
-  }, "// EARLIER"), convos.slice(3).map(c => /*#__PURE__*/React.createElement(ConvoItem, {
+  }, "EARLIER"), convos.slice(3).map(c => /*#__PURE__*/React.createElement(ConvoItem, {
     key: c.id,
     c: c,
     active: activeId === c.id,
@@ -1276,7 +1273,7 @@ function Chat() {
     style: chatStyles.thread
   }, /*#__PURE__*/React.createElement("span", {
     style: chatStyles.threadTitle
-  }, "// Reactor anomaly \xB7 NODE-07 coolant"), /*#__PURE__*/React.createElement("span", {
+  }, "Reactor anomaly \xB7 NODE-07 coolant"), /*#__PURE__*/React.createElement("span", {
     style: chatStyles.threadMeta
   }, "MOSS-CLASS AGENT \xB7 v0.1.0 \xB7 24 MESSAGES \xB7 STARTED 19:54:01")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1319,7 +1316,7 @@ function Chat() {
       textShadow: "var(--text-glow-amber)"
     }
   }, "MOSS \xB7 v0.1.0"), /*#__PURE__*/React.createElement("span", null, "thinking...")), /*#__PURE__*/React.createElement(Loading, {
-    label: "// PROCESSING TELEMETRY"
+    label: "PROCESSING TELEMETRY"
   })))), /*#__PURE__*/React.createElement("form", {
     style: chatStyles.composer,
     onSubmit: send
@@ -1330,7 +1327,7 @@ function Chat() {
     onKeyDown: e => {
       if (e.key === "Enter" && !e.shiftKey) send(e);
     },
-    placeholder: "// MESSAGE MOSS \xB7 Enter to send \xB7 Shift+Enter for newline",
+    placeholder: "Message MOSS",
     rows: 2,
     autoFocus: true
   }), /*#__PURE__*/React.createElement("div", {
@@ -1438,8 +1435,8 @@ const dashStyles = {
     gap: 1
   },
   navLabel: {
-    fontSize: 9,
-    color: "var(--text-tertiary)",
+    fontSize: 11,
+    color: "var(--text-secondary)",
     letterSpacing: "var(--tracking-widest)",
     textTransform: "uppercase",
     padding: "12px 12px 6px"
@@ -1449,7 +1446,7 @@ const dashStyles = {
     alignItems: "center",
     gap: 10,
     padding: "8px 12px",
-    fontSize: 12,
+    fontSize: 13,
     color: "var(--text-secondary)",
     cursor: "pointer",
     clipPath: "var(--clip-chamfer-sm)",
@@ -1522,13 +1519,13 @@ const dashStyles = {
   pageTitle: {
     fontFamily: "var(--font-display)",
     fontWeight: 700,
-    fontSize: 24,
+    fontSize: 29,
     letterSpacing: "var(--tracking-wide)",
     margin: 0
   },
   pageMeta: {
-    fontSize: 11,
-    color: "var(--text-tertiary)",
+    fontSize: 12,
+    color: "var(--text-secondary)",
     letterSpacing: "var(--tracking-wider)",
     marginTop: 8,
     display: "flex",
@@ -1538,16 +1535,16 @@ const dashStyles = {
   kpiGrid: {
     display: "grid",
     gridTemplateColumns: "repeat(4, 1fr)",
-    gap: 14
+    gap: 18
   },
   twoCol: {
     display: "grid",
-    gridTemplateColumns: "2fr 1fr",
-    gap: 14
+    gridTemplateColumns: "minmax(0, 1.35fr) minmax(360px, 1fr)",
+    gap: 18
   }
 };
 const NAV = [{
-  sec: "// OPERATIONS",
+  sec: "OPERATIONS",
   items: [{
     id: "overview",
     label: "OVERVIEW",
@@ -1568,7 +1565,7 @@ const NAV = [{
     badge: 3
   }]
 }, {
-  sec: "// SECTORS",
+  sec: "SECTORS",
   items: [{
     id: "sectorA",
     label: "SECTOR-A · CORE",
@@ -1583,7 +1580,7 @@ const NAV = [{
     g: "▥"
   }]
 }, {
-  sec: "// SYSTEM",
+  sec: "SYSTEM",
   items: [{
     id: "agents",
     label: "AGENTS",
@@ -1732,8 +1729,8 @@ function Activity() {
     key: i,
     style: {
       display: "grid",
-      gridTemplateColumns: "68px 80px 1fr",
-      gap: 12,
+      gridTemplateColumns: "60px 62px 1fr",
+      gap: 10,
       padding: "10px 14px",
       borderBottom: i < activity.length - 1 ? "1px solid var(--border)" : "none",
       fontSize: 12,
@@ -1753,7 +1750,7 @@ function Activity() {
   }, a.src), /*#__PURE__*/React.createElement("span", {
     style: {
       color: tones[a.sev],
-      textShadow: a.sev === "error" ? "var(--text-glow-red)" : a.sev === "warn" ? "var(--text-glow-amber)" : "none"
+      fontWeight: a.sev === "error" || a.sev === "warn" ? 600 : 400
     }
   }, a.sev === "error" ? "⨯ " : a.sev === "warn" ? "⚠ " : a.sev === "ok" ? "✓ " : "› ", a.text)))));
 }
@@ -1842,11 +1839,11 @@ function Dashboard() {
     style: dashStyles.pageHead
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h1", {
     style: dashStyles.pageTitle
-  }, "// CORE-9 \xB7 OPERATIONS"), /*#__PURE__*/React.createElement("div", {
+  }, "CORE-9"), /*#__PURE__*/React.createElement("div", {
     style: dashStyles.pageMeta
-  }, /*#__PURE__*/React.createElement("span", null, "NODE-07 \xB7 SECTOR-A"), /*#__PURE__*/React.createElement("span", null, "UPTIME 12d 04h 18m"), /*#__PURE__*/React.createElement("span", null, "OP-07 ON DUTY"), /*#__PURE__*/React.createElement(StatusPill, {
-    status: "online"
-  }, "ALL SYSTEMS NOMINAL"))), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "NODE-07 \xB7 SECTOR-A"), /*#__PURE__*/React.createElement("span", null, "UPTIME 12d 04h 18m"), /*#__PURE__*/React.createElement(Badge, {
+    variant: "warn"
+  }, "6 DEGRADED"))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: 8
@@ -1857,7 +1854,7 @@ function Dashboard() {
   }, "SECTOR-A"))), /*#__PURE__*/React.createElement("section", {
     style: dashStyles.kpiGrid
   }, /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// CORE OUTPUT",
+    label: "CORE OUTPUT",
     value: "142.3",
     unit: "MW",
     delta: "+12.4% \xB7 24h",
@@ -1867,24 +1864,21 @@ function Dashboard() {
       status: "online"
     }, "LIVE")
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// EDGE LATENCY",
-    value: "08.4",
+    label: "EDGE LATENCY",
+    value: "8.4",
     unit: "ms",
     delta: "-1.2 \xB7 24h",
     deltaDirection: "down",
     series: [14, 12, 13, 11, 10, 9, 8.4]
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// NODES UP",
+    label: "NODES UP",
     value: "218",
     unit: "/ 224",
     delta: "97.3% online",
     deltaDirection: "flat",
-    series: [210, 215, 218, 219, 217, 220, 218],
-    badge: /*#__PURE__*/React.createElement(Badge, {
-      variant: "warn"
-    }, "6 DEGRADED")
+    series: [210, 215, 218, 219, 217, 220, 218]
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// THROUGHPUT",
+    label: "THROUGHPUT",
     value: "4.82",
     unit: "GB/s",
     delta: "+8.1% \xB7 24h",
@@ -1894,7 +1888,6 @@ function Dashboard() {
     style: dashStyles.twoCol
   }, /*#__PURE__*/React.createElement(Panel, {
     title: "TELEMETRY",
-    meta: "CORE-9 \xB7 ALL CHANNELS",
     flush: true,
     actions: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Tabs, {
       value: tab,
@@ -2085,7 +2078,7 @@ const landingStyles = {
   navLinks: {
     display: "flex",
     gap: 28,
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: 600,
     textTransform: "uppercase",
     letterSpacing: "var(--tracking-widest)",
@@ -2096,7 +2089,7 @@ const landingStyles = {
     zIndex: 1,
     maxWidth: 1280,
     margin: "0 auto",
-    padding: "72px 48px 56px",
+    padding: "64px 48px 60px",
     display: "grid",
     gridTemplateColumns: "1.05fr 1fr",
     gap: 56,
@@ -2107,28 +2100,20 @@ const landingStyles = {
     alignItems: "center",
     gap: 10,
     marginBottom: 24,
-    fontSize: 11,
+    fontSize: 13,
     fontWeight: 600,
     letterSpacing: "var(--tracking-widest)",
     textTransform: "uppercase",
-    color: "var(--text-signal)",
-    textShadow: "var(--text-glow-cyan)"
-  },
-  eyebrowTick: {
-    color: "var(--cyan-500)",
-    animation: "kl-blink 1.6s steps(2, end) infinite"
+    color: "var(--text-signal)"
   },
   title: {
     fontFamily: "var(--font-display)",
     fontWeight: 900,
-    fontSize: 80,
-    lineHeight: 0.95,
+    fontSize: "clamp(48px, 5.6vw, 80px)",
+    lineHeight: 1.01,
     letterSpacing: "-0.01em",
     margin: 0,
-    background: "linear-gradient(180deg, var(--text-primary) 30%, var(--accent) 110%)",
-    WebkitBackgroundClip: "text",
-    WebkitTextFillColor: "transparent",
-    textShadow: "var(--text-glow-cyan)"
+    color: "var(--text-primary)"
   },
   subtitle: {
     marginTop: 28,
@@ -2141,7 +2126,7 @@ const landingStyles = {
     fontFamily: '"Noto Sans SC", sans-serif',
     fontSize: 18,
     color: "var(--text-signal)",
-    letterSpacing: "0.5em",
+    letterSpacing: "0.16em",
     marginTop: 16
   },
   ctaRow: {
@@ -2149,11 +2134,6 @@ const landingStyles = {
     gap: 14,
     marginTop: 36,
     alignItems: "center"
-  },
-  ctaMeta: {
-    fontSize: 10,
-    color: "var(--text-tertiary)",
-    letterSpacing: "var(--tracking-wide)"
   },
   statStrip: {
     position: "relative",
@@ -2289,7 +2269,7 @@ function BootTerminal() {
     title: "kunlun://core-9",
     lines: lines,
     showInput: false,
-    height: 420
+    height: 344
   });
 }
 function Landing() {
@@ -2311,7 +2291,7 @@ function Landing() {
     style: landingStyles.navCjk
   }, "\u6606 \u4ED1")), /*#__PURE__*/React.createElement("div", {
     style: landingStyles.navLinks
-  }, /*#__PURE__*/React.createElement("span", null, "// PRODUCT"), /*#__PURE__*/React.createElement("span", null, "// SYSTEMS"), /*#__PURE__*/React.createElement("span", null, "// DOCS"), /*#__PURE__*/React.createElement("span", null, "// PRICING")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, "PRODUCT"), /*#__PURE__*/React.createElement("span", null, "SYSTEMS"), /*#__PURE__*/React.createElement("span", null, "DOCS"), /*#__PURE__*/React.createElement("span", null, "PRICING")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: 10
@@ -2326,15 +2306,17 @@ function Landing() {
     style: landingStyles.hero
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: landingStyles.eyebrow
-  }, /*#__PURE__*/React.createElement("span", {
-    style: landingStyles.eyebrowTick
-  }, "\u25AE"), "// CORE-9 ONLINE \xB7 v0.1.0 \xB7 BUILD 0xA7F3"), /*#__PURE__*/React.createElement("h1", {
+  }, "CORE-9 ONLINE"), /*#__PURE__*/React.createElement("h1", {
     style: landingStyles.title
-  }, "OPERATIONS", /*#__PURE__*/React.createElement("br", null), "COMPUTE,", /*#__PURE__*/React.createElement("br", null), "RECLAIMED."), /*#__PURE__*/React.createElement("div", {
+  }, "OPERATIONS", /*#__PURE__*/React.createElement("br", null), "COMPUTE,", /*#__PURE__*/React.createElement("br", null), /*#__PURE__*/React.createElement("span", {
+    style: {
+      color: "var(--text-signal)"
+    }
+  }, "RECLAIMED.")), /*#__PURE__*/React.createElement("div", {
     style: landingStyles.cjkTitle
-  }, "\u8FD0 \u7EF4 \u8BA1 \u7B97 \xB7 \u91CD \u65B0 \u63A5 \u7BA1"), /*#__PURE__*/React.createElement("p", {
+  }, "\u8FD0\u7EF4\u8BA1\u7B97\uFF0C\u91CD\u65B0\u63A5\u7BA1"), /*#__PURE__*/React.createElement("p", {
     style: landingStyles.subtitle
-  }, "KUNLUN is the industrial-grade ops layer for autonomous infrastructure. Run reactors, fleets, and data planes from one chamfered, glowing, uncompromising terminal."), /*#__PURE__*/React.createElement("div", {
+  }, "Track reactor output, inspect a network spike and isolate a failing node from one terminal."), /*#__PURE__*/React.createElement("div", {
     style: landingStyles.ctaRow
   }, /*#__PURE__*/React.createElement(Button, {
     size: "lg",
@@ -2342,12 +2324,10 @@ function Landing() {
   }, "BOOT THE CORE"), /*#__PURE__*/React.createElement(Button, {
     size: "lg",
     variant: "secondary"
-  }, "READ THE WHITEPAPER"), /*#__PURE__*/React.createElement("span", {
-    style: landingStyles.ctaMeta
-  }, "\xB7 no credit card \xB7 sector-A access"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(BootTerminal, null))), /*#__PURE__*/React.createElement("section", {
+  }, "READ THE WHITEPAPER"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(BootTerminal, null))), /*#__PURE__*/React.createElement("section", {
     style: landingStyles.statStrip
   }, /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// CORE OUTPUT",
+    label: "CORE OUTPUT",
     value: "142.3",
     unit: "MW",
     delta: "+12.4%",
@@ -2357,22 +2337,22 @@ function Landing() {
       status: "online"
     }, "LIVE")
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// EDGE LATENCY",
-    value: "08.4",
+    label: "EDGE LATENCY",
+    value: "8.4",
     unit: "ms",
     delta: "-1.2",
     deltaDirection: "down",
     series: [14, 12, 13, 11, 10, 9, 8.4]
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// NODES UP",
+    label: "NODES UP",
     value: "218",
     unit: "/ 224",
     delta: "97.3%",
     deltaDirection: "flat",
     series: [210, 215, 218, 219, 217, 220, 218]
   }), /*#__PURE__*/React.createElement(ChartCard, {
-    label: "// INCIDENTS \xB7 24H",
-    value: "03",
+    label: "INCIDENTS \xB7 24H",
+    value: "3",
     delta: "-2 from yesterday",
     deltaDirection: "down",
     badge: /*#__PURE__*/React.createElement(Badge, {
@@ -2384,13 +2364,7 @@ function Landing() {
     style: landingStyles.featuresHead
   }, /*#__PURE__*/React.createElement("h2", {
     style: landingStyles.featuresTitle
-  }, "// CAPABILITIES"), /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 11,
-      color: "var(--text-tertiary)",
-      letterSpacing: "var(--tracking-wide)"
-    }
-  }, "\u2500\u2500 04 of 12 surfaced")), /*#__PURE__*/React.createElement("div", {
+  }, "CAPABILITIES")), /*#__PURE__*/React.createElement("div", {
     style: landingStyles.featGrid
   }, [{
     idx: "01",
@@ -2427,17 +2401,13 @@ function Landing() {
     style: landingStyles.feat
   }, /*#__PURE__*/React.createElement("div", {
     style: landingStyles.featIdx
-  }, /*#__PURE__*/React.createElement("span", null, "// ", f.idx, " \xB7 ", f.id), /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--cyan-700)"
-    }
-  }, "[+]")), /*#__PURE__*/React.createElement("h3", {
+  }, /*#__PURE__*/React.createElement("span", null, f.id)), /*#__PURE__*/React.createElement("h3", {
     style: landingStyles.featTitle
   }, f.title), /*#__PURE__*/React.createElement("p", {
     style: landingStyles.featBody
   }, f.body))))), /*#__PURE__*/React.createElement("footer", {
     style: landingStyles.footer
-  }, /*#__PURE__*/React.createElement("span", null, "// KUNLUN \xB7 \u6606\u4ED1 \xB7 DESIGN SYSTEM v0.1.0"), /*#__PURE__*/React.createElement("span", null, "// 37.5414\xB0 N \xB7 112.9180\xB0 E \xB7 SECTOR-A"), /*#__PURE__*/React.createElement("span", null, "// \xA9 2026 \xB7 NODE-07")));
+  }, /*#__PURE__*/React.createElement("span", null, "KUNLUN \xB7 \u6606\u4ED1"), /*#__PURE__*/React.createElement("span", null, "\xA9 2026")));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(Landing, null));
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/landing/Landing.jsx", error: String((e && e.message) || e) }); }
@@ -2481,12 +2451,6 @@ const loginStyles = {
     maskImage: "radial-gradient(ellipse at center, black 20%, transparent 70%)",
     pointerEvents: "none"
   },
-  scanlines: {
-    position: "absolute",
-    inset: 0,
-    pointerEvents: "none",
-    background: "var(--bg-scanlines)"
-  },
   shell: {
     position: "relative",
     zIndex: 1,
@@ -2500,7 +2464,7 @@ const loginStyles = {
     flexDirection: "column",
     alignItems: "center",
     gap: 10,
-    marginBottom: 4
+    marginBottom: 16
   },
   brandMark: {
     width: 56,
@@ -2519,10 +2483,9 @@ const loginStyles = {
   brandWord: {
     fontFamily: "var(--font-display)",
     fontWeight: 900,
-    fontSize: 32,
+    fontSize: 38,
     letterSpacing: "var(--tracking-widest)",
-    color: "var(--text-primary)",
-    textShadow: "var(--text-glow-cyan)"
+    color: "var(--text-primary)"
   },
   brandCjk: {
     fontFamily: '"Noto Sans SC", sans-serif',
@@ -2530,36 +2493,14 @@ const loginStyles = {
     color: "var(--text-signal)",
     letterSpacing: "0.6em"
   },
-  brandMeta: {
-    fontSize: 10,
-    color: "var(--text-tertiary)",
-    letterSpacing: "var(--tracking-wider)"
-  },
-  footer: {
-    display: "flex",
-    justifyContent: "space-between",
-    fontSize: 10,
-    color: "var(--text-tertiary)",
-    letterSpacing: "var(--tracking-wide)",
-    textTransform: "uppercase",
-    padding: "0 4px"
-  },
-  asciiTop: {
-    fontFamily: "var(--font-mono)",
-    color: "var(--cyan-700)",
-    fontSize: 11,
-    letterSpacing: 4,
-    textAlign: "center",
-    marginBottom: -8
-  },
   field: {
     display: "flex",
     flexDirection: "column",
     gap: 4
   },
   caps: {
-    fontSize: 10,
-    color: "var(--text-tertiary)",
+    fontSize: 12,
+    color: "var(--text-secondary)",
     letterSpacing: "var(--tracking-widest)",
     textTransform: "uppercase",
     marginTop: 16
@@ -2597,8 +2538,6 @@ function Login() {
   }), /*#__PURE__*/React.createElement("div", {
     style: loginStyles.bgGrid
   }), /*#__PURE__*/React.createElement("div", {
-    style: loginStyles.scanlines
-  }), /*#__PURE__*/React.createElement("div", {
     style: loginStyles.shell
   }, /*#__PURE__*/React.createElement("div", {
     style: loginStyles.brand
@@ -2608,18 +2547,14 @@ function Login() {
     style: loginStyles.brandWord
   }, "KUNLUN"), /*#__PURE__*/React.createElement("div", {
     style: loginStyles.brandCjk
-  }, "\u6606 \u4ED1"), /*#__PURE__*/React.createElement("div", {
-    style: loginStyles.brandMeta
-  }, "// CORE-9 \xB7 OPERATIONS COMPUTE")), /*#__PURE__*/React.createElement("div", {
-    style: loginStyles.asciiTop
-  }, "\u250C\u2500\u2500\u2500\u2500\u2500\u2500\u2500 ACCESS CONTROL \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510"), /*#__PURE__*/React.createElement(Panel, {
+  }, "\u6606 \u4ED1")), /*#__PURE__*/React.createElement(Panel, {
     variant: stage === "failed" ? "danger" : "signal",
     title: stage === "ok" ? "ACCESS GRANTED" : "AUTHENTICATE",
     meta: stage === "ok" ? "WELCOME, OPERATOR" : "NODE-07 · SECTOR-A",
     actions: /*#__PURE__*/React.createElement(StatusPill, {
       status: stage === "ok" ? "online" : stage === "auth" ? "busy" : stage === "failed" ? "error" : "idle"
     }, stage === "ok" ? "ONLINE" : stage === "auth" ? "AUTHING" : stage === "failed" ? "DENIED" : "READY"),
-    footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, stage === "auth" ? "// HANDSHAKE IN PROGRESS" : stage === "ok" ? "// SESSION ESTABLISHED" : "// AWAITING INPUT"), /*#__PURE__*/React.createElement("span", null, new Date().toISOString().slice(0, 19).replace("T", " ")))
+    footer: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, stage === "auth" ? "CONNECTING" : stage === "ok" ? "CONNECTED" : "AWAITING INPUT"), /*#__PURE__*/React.createElement("span", null, new Date().toISOString().slice(0, 19).replace("T", " ")))
   }, stage === "ok" ? /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "12px 0",
@@ -2687,7 +2622,7 @@ function Login() {
     }, "\u25A2")
   }), /*#__PURE__*/React.createElement("div", {
     style: loginStyles.caps
-  }, "// HINT: try \"kunlun\""), stage === "auth" ? /*#__PURE__*/React.createElement("div", {
+  }, "Demo key: kunlun"), stage === "auth" ? /*#__PURE__*/React.createElement("div", {
     style: {
       padding: "4px 0"
     }
@@ -2713,9 +2648,7 @@ function Login() {
     type: "submit",
     iconRight: /*#__PURE__*/React.createElement("span", null, "\u25B8"),
     fullWidth: true
-  }, "AUTHENTICATE")))), /*#__PURE__*/React.createElement("div", {
-    style: loginStyles.footer
-  }, /*#__PURE__*/React.createElement("span", null, "// AES-256 \xB7 TLS 1.3"), /*#__PURE__*/React.createElement("span", null, "// 37.5414\xB0 N \xB7 112.9180\xB0 E"), /*#__PURE__*/React.createElement("span", null, "// v0.1.0"))));
+  }, "AUTHENTICATE"))))));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(Login, null));
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/login/Login.jsx", error: String((e && e.message) || e) }); }
@@ -2841,13 +2774,6 @@ const termStyles = {
     background: "var(--bg-base)",
     position: "relative"
   },
-  scanlines: {
-    position: "absolute",
-    inset: 0,
-    pointerEvents: "none",
-    background: "var(--bg-scanlines)",
-    opacity: 0.5
-  },
   bigTerm: {
     gridRow: "1 / -1",
     minHeight: 0
@@ -2966,7 +2892,7 @@ function TerminalApp() {
     style: termStyles.brand
   }, "KUNLUN \xB7 CLI")), /*#__PURE__*/React.createElement("div", {
     style: termStyles.sideTitle
-  }, "// SESSIONS"), SESSIONS.map(s => /*#__PURE__*/React.createElement("div", {
+  }, "SESSIONS"), SESSIONS.map(s => /*#__PURE__*/React.createElement("div", {
     key: s.id,
     onClick: () => setActive(s.id),
     style: {
@@ -2985,7 +2911,7 @@ function TerminalApp() {
     style: termStyles.sessMeta
   }, s.tty, " \xB7 ", s.node))), /*#__PURE__*/React.createElement("div", {
     style: termStyles.sideTitle
-  }, "// SHORTCUTS"), /*#__PURE__*/React.createElement("div", {
+  }, "SHORTCUTS"), /*#__PURE__*/React.createElement("div", {
     style: {
       ...termStyles.sess,
       cursor: "default"
@@ -3011,7 +2937,7 @@ function TerminalApp() {
       fontSize: 9,
       color: "var(--text-tertiary)"
     }
-  }, "// KUNLUN \xB7 \u6606\u4ED1 \xB7 v0.1.0")), /*#__PURE__*/React.createElement("header", {
+  }, "KUNLUN \xB7 \u6606\u4ED1")), /*#__PURE__*/React.createElement("header", {
     style: termStyles.topbar
   }, /*#__PURE__*/React.createElement("div", {
     style: termStyles.pathRow
@@ -3050,8 +2976,6 @@ function TerminalApp() {
   }, "\u2699")))), /*#__PURE__*/React.createElement("main", {
     style: termStyles.workspace
   }, /*#__PURE__*/React.createElement("div", {
-    style: termStyles.scanlines
-  }), /*#__PURE__*/React.createElement("div", {
     style: termStyles.bigTerm
   }, /*#__PURE__*/React.createElement(Terminal, {
     title: "tty-07 \xB7 OP-07@NODE-07",

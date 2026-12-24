@@ -27,7 +27,7 @@ The brand voice is **terse, slightly cinematic, slightly Japanese.** It treats t
 - **Tone.** Quiet authority. Never excited, never apologetic. The system is competent; the operator is competent. Avoid exclamation marks entirely. Avoid hype words ("amazing", "blazing-fast", "next-gen") — substitute concrete numbers.
 - **Casing.** Sentence case for paragraphs. `ALL CAPS · MONO` for status, labels, technical metadata (`CONNECTED`, `v2.4.1 STABLE`, `// CONSOLE / NODE-04`). Title-case headings sparingly — a section header is more often a single sentence in serif italic ("Listen — there is a *seam* in the signal.").
 - **Pronouns.** Second person ("Listen", "Filter by channel"). The system rarely says "we" or "our". Don't write "Welcome".
-- **Punctuation as motif.** The em-dash (—), the double-slash (`//`), the kanji 裂隙, and the angle-bracket arrow (`→`) are all part of the brand. Use them, but never more than two on a screen.
+- **Punctuation.** Use arrows to show direction and slashes to separate fields. Let the split wordmark identify the product.
 - **Emoji.** No. The Latin-extended punctuation, the kanji, the chromatic glitch, and the `▲/▼/—` mono indicators are the only iconography in copy.
 - **Examples.**
   - Hero: *"Listen — there is a seam in the signal."*
@@ -60,19 +60,19 @@ The brand voice is **terse, slightly cinematic, slightly Japanese.** It treats t
 
 **Borders.** Three line tokens — `--line-1` (whisper, table dividers), `--line-2` (default, card border), `--line-strong` (hover/focus, badge variants). No double borders, no insets — just the one hairline plus the `--glass-inner-hi` top highlight.
 
-**Transparency & blur.** Used everywhere; the system is *built* on glass. Never apply blur to text — text always sits *on* a blurred surface, never *behind* one. Don't reach for `opacity:0.5` for "disabled"; use `--ink-3` or `--ink-4`.
+**Transparency & blur.** Use the blue tint on the enclosing surface. Separate signal rows with spacing and a shared hairline. Keep text crisp and use theme ink tokens for secondary labels.
 
 **Color vibe of imagery.** Cool, mid-saturation, no warm cast. If a screen needs a photograph, it should look like 04:17 a.m. inside a server hall — not a sunset, not a product shot. Grain is acceptable; warm tones are not.
 
 **Cursor & click FX.** Optional pointer-follower glow (`#rift-cursor`) and chromatic click ripple (`.rift-ripple`) — `assets/cursor-fx.js`. Drop the script once, near the end of `<body>`. Use on console / dashboard / hero surfaces, not on forms.
 
-**Ambient FX — the distinctive layer.** Three composable utilities you stack on any glass surface:
+**Optional effects.** The blue chromatic edge, rounded surfaces and radial light carry the identity in working views. These older effects remain available for dedicated specimens.
 
-- `.rift-frame` — tactical L-bracket corners (no full border). Tune with `--frame-len`, `--frame-thickness`, `--frame-color`, `--frame-overhang`. Use to mark a focus region without enclosing it.
-- `.rift-scan` — 1px CRT scan lines at 3px pitch, ~4% alpha (auto-adapts to light/dark via `--scan-line`). Drop on hero panels, modals, log surfaces.
+- `.rift-frame` draws L-shaped corners for an explicit targeting region.
+- `.rift-scan` simulates a CRT in a display specimen.
 - `.rift-mark[data-mark="裂隙"]` — large faded JP glyph anchored to a corner of the element. Position via `data-mark-pos="tl|tr|bl|br"` (default `br`). The silent brand attribution; one per major surface, never more.
 
-These are the system's strongest non-color signature. Use sparingly — one of each per screen at most, layered on the surface that *deserves* attention.
+Keep scan lines, brackets and watermark glyphs off forms, product copy and the live feed.
 
 **Layout.** No fixed-position elements except the cursor follower. Headers and sidebars are part of the document flow with `position: sticky` if they need to persist. Max-content widths are unopinionated — the system fits 320 → 1920 the same way.
 

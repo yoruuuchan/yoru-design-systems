@@ -46,7 +46,7 @@ function Article({ post, variant }) {
     <footer style={{ display: "flex", flexDirection: "column", gap: "var(--sp-3)", borderTop: "1px solid var(--line-1)", paddingTop: "var(--sp-5)",
       fontFamily: "var(--font-sans-latin)", fontSize: "var(--fs-caption)", color: "var(--text-muted)" }}>
       <div style={{ fontFamily: "var(--font-title)", fontWeight: 700, fontSize: "var(--fs-h3)", color: "var(--text-title)" }}>{post.end.headline}</div>
-      {post.end.lines.map((l, i) => <div key={i} style={{ display: "flex", gap: "var(--sp-2)" }}><span style={{ color: "var(--accent)" }}>—</span><span>{l}</span></div>)}
+      {post.end.lines.map((l, i) => <div key={i}>{l}</div>)}
       <div style={{ marginTop: "var(--sp-3)", fontFamily: "var(--font-fangsong)", letterSpacing: ".14em" }}>
         <span>{post.issue} · 转载请注明出处</span>
       </div>

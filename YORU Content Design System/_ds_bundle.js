@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"YORUContentDesignSystem_a0b73e","components":[{"name":"Callout","sourcePath":"components/blocks/Callout.jsx"},{"name":"CodeBlock","sourcePath":"components/blocks/CodeBlock.jsx"},{"name":"CompareTable","sourcePath":"components/blocks/CompareTable.jsx"},{"name":"MarginNote","sourcePath":"components/blocks/MarginNote.jsx"},{"name":"PromptBlock","sourcePath":"components/blocks/PromptBlock.jsx"},{"name":"Quote","sourcePath":"components/blocks/Quote.jsx"},{"name":"ReferenceList","sourcePath":"components/blocks/ReferenceList.jsx"},{"name":"StepList","sourcePath":"components/blocks/StepList.jsx"},{"name":"CoverOverprint","sourcePath":"components/covers/CoverOverprint.jsx"},{"name":"CoverType","sourcePath":"components/covers/CoverType.jsx"},{"name":"EndCard","sourcePath":"components/covers/EndCard.jsx"},{"name":"Diagram","sourcePath":"components/diagram/Diagram.jsx"},{"name":"DiagramAnnotation","sourcePath":"components/diagram/DiagramAnnotation.jsx"},{"name":"DiagramEdge","sourcePath":"components/diagram/DiagramEdge.jsx"},{"name":"DiagramGroup","sourcePath":"components/diagram/DiagramGroup.jsx"},{"name":"DiagramLegend","sourcePath":"components/diagram/DiagramLegend.jsx"},{"name":"DiagramNode","sourcePath":"components/diagram/DiagramNode.jsx"},{"name":"GEO","sourcePath":"components/diagram/diagramLayout.js"},{"name":"GEO_COMPACT","sourcePath":"components/diagram/diagramLayout.js"},{"name":"SectionMark","sourcePath":"components/labels/SectionMark.jsx"},{"name":"StatusLabel","sourcePath":"components/labels/StatusLabel.jsx"},{"name":"Tag","sourcePath":"components/labels/Tag.jsx"},{"name":"Figure","sourcePath":"components/media/Figure.jsx"},{"name":"MoonPhases","sourcePath":"components/page/Masthead.jsx"},{"name":"Masthead","sourcePath":"components/page/Masthead.jsx"},{"name":"Page","sourcePath":"components/page/Page.jsx"},{"name":"PageFooter","sourcePath":"components/page/PageFooter.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Body","sourcePath":"components/typography/Body.jsx"},{"name":"Caption","sourcePath":"components/typography/Caption.jsx"},{"name":"Emphasis","sourcePath":"components/typography/Emphasis.jsx"},{"name":"Heading","sourcePath":"components/typography/Heading.jsx"},{"name":"Lede","sourcePath":"components/typography/Lede.jsx"},{"name":"Marker","sourcePath":"components/typography/Marker.jsx"}],"sourceHashes":{"components/blocks/Callout.jsx":"877408a9fdba","components/blocks/CodeBlock.jsx":"991d7bf56873","components/blocks/CompareTable.jsx":"2bfaf2e80d0b","components/blocks/MarginNote.jsx":"575736dd653a","components/blocks/PromptBlock.jsx":"1de407871afc","components/blocks/Quote.jsx":"7fbbb149f327","components/blocks/ReferenceList.jsx":"516569a11060","components/blocks/StepList.jsx":"af5451503125","components/covers/CoverOverprint.jsx":"ba4b692c0620","components/covers/CoverType.jsx":"babe3cea9591","components/covers/EndCard.jsx":"1fb07aa856ca","components/diagram/Diagram.jsx":"fc729584b718","components/diagram/DiagramAnnotation.jsx":"b1d65e4bfbd9","components/diagram/DiagramEdge.jsx":"cee0ecd7982a","components/diagram/DiagramGroup.jsx":"83ba8476cc86","components/diagram/DiagramLegend.jsx":"92aa5fbb69f9","components/diagram/DiagramNode.jsx":"324433eaea54","components/diagram/diagramLayout.js":"dab956bbdb2d","components/labels/SectionMark.jsx":"f5d04c380326","components/labels/StatusLabel.jsx":"c14a68468207","components/labels/Tag.jsx":"29941149869a","components/media/Figure.jsx":"70723bd2810a","components/page/Masthead.jsx":"b234a705d14d","components/page/Page.jsx":"663528140024","components/page/PageFooter.jsx":"3a8efc7c36a2","components/timeline/Timeline.jsx":"06d610e6f935","components/typography/Body.jsx":"06b6e0ecefbe","components/typography/Caption.jsx":"9c03531dd985","components/typography/Emphasis.jsx":"221fca9bd91a","components/typography/Heading.jsx":"276e63b78e0e","components/typography/Lede.jsx":"2155be167e3f","components/typography/Marker.jsx":"7414ec7cf404","ui_kits/diagrams/examples.js":"d7915d86c379","ui_kits/diagrams/gallery.jsx":"f7f044a156a5","ui_kits/wechat/article.jsx":"e1cd21e32963","ui_kits/xiaohongshu/blocks.jsx":"45cc018b623e","ui_kits/xiaohongshu/content.js":"9c4033c6c584","ui_kits/xiaohongshu/paginate.jsx":"3fe30e0686b0","ui_kits/xiaohongshu/workbench.jsx":"be0220208afd"},"inlinedExternals":[],"unexposedExports":[{"name":"arrowPath","sourcePath":"components/diagram/diagramLayout.js"},{"name":"boxes","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellX","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellY","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cnDate","sourcePath":"components/page/Masthead.jsx"},{"name":"cnIssue","sourcePath":"components/page/Masthead.jsx"},{"name":"cnPage","sourcePath":"components/page/Masthead.jsx"},{"name":"grid","sourcePath":"components/diagram/diagramLayout.js"},{"name":"labelPoint","sourcePath":"components/diagram/diagramLayout.js"},{"name":"layered","sourcePath":"components/diagram/diagramLayout.js"},{"name":"routeEdge","sourcePath":"components/diagram/diagramLayout.js"},{"name":"runLayout","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanH","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanW","sourcePath":"components/diagram/diagramLayout.js"},{"name":"stack","sourcePath":"components/diagram/diagramLayout.js"},{"name":"tree","sourcePath":"components/diagram/diagramLayout.js"}]} */
+/* @ds-bundle: {"format":4,"namespace":"YORUContentDesignSystem_a0b73e","components":[{"name":"Callout","sourcePath":"components/blocks/Callout.jsx"},{"name":"CodeBlock","sourcePath":"components/blocks/CodeBlock.jsx"},{"name":"CompareTable","sourcePath":"components/blocks/CompareTable.jsx"},{"name":"MarginNote","sourcePath":"components/blocks/MarginNote.jsx"},{"name":"PromptBlock","sourcePath":"components/blocks/PromptBlock.jsx"},{"name":"Quote","sourcePath":"components/blocks/Quote.jsx"},{"name":"ReferenceList","sourcePath":"components/blocks/ReferenceList.jsx"},{"name":"StepList","sourcePath":"components/blocks/StepList.jsx"},{"name":"CoverOverprint","sourcePath":"components/covers/CoverOverprint.jsx"},{"name":"CoverType","sourcePath":"components/covers/CoverType.jsx"},{"name":"EndCard","sourcePath":"components/covers/EndCard.jsx"},{"name":"Diagram","sourcePath":"components/diagram/Diagram.jsx"},{"name":"DiagramAnnotation","sourcePath":"components/diagram/DiagramAnnotation.jsx"},{"name":"DiagramEdge","sourcePath":"components/diagram/DiagramEdge.jsx"},{"name":"DiagramGroup","sourcePath":"components/diagram/DiagramGroup.jsx"},{"name":"DiagramLegend","sourcePath":"components/diagram/DiagramLegend.jsx"},{"name":"DiagramNode","sourcePath":"components/diagram/DiagramNode.jsx"},{"name":"GEO","sourcePath":"components/diagram/diagramLayout.js"},{"name":"GEO_COMPACT","sourcePath":"components/diagram/diagramLayout.js"},{"name":"SectionMark","sourcePath":"components/labels/SectionMark.jsx"},{"name":"StatusLabel","sourcePath":"components/labels/StatusLabel.jsx"},{"name":"Tag","sourcePath":"components/labels/Tag.jsx"},{"name":"Figure","sourcePath":"components/media/Figure.jsx"},{"name":"MoonPhases","sourcePath":"components/page/Masthead.jsx"},{"name":"Masthead","sourcePath":"components/page/Masthead.jsx"},{"name":"Page","sourcePath":"components/page/Page.jsx"},{"name":"PageFooter","sourcePath":"components/page/PageFooter.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Body","sourcePath":"components/typography/Body.jsx"},{"name":"Caption","sourcePath":"components/typography/Caption.jsx"},{"name":"Emphasis","sourcePath":"components/typography/Emphasis.jsx"},{"name":"Heading","sourcePath":"components/typography/Heading.jsx"},{"name":"Lede","sourcePath":"components/typography/Lede.jsx"},{"name":"Marker","sourcePath":"components/typography/Marker.jsx"}],"sourceHashes":{"components/blocks/Callout.jsx":"877408a9fdba","components/blocks/CodeBlock.jsx":"991d7bf56873","components/blocks/CompareTable.jsx":"2bfaf2e80d0b","components/blocks/MarginNote.jsx":"575736dd653a","components/blocks/PromptBlock.jsx":"1de407871afc","components/blocks/Quote.jsx":"7fbbb149f327","components/blocks/ReferenceList.jsx":"516569a11060","components/blocks/StepList.jsx":"af5451503125","components/covers/CoverOverprint.jsx":"b0ecdfd7fbf0","components/covers/CoverType.jsx":"d5b62321c027","components/covers/EndCard.jsx":"2d49659de351","components/diagram/Diagram.jsx":"fc729584b718","components/diagram/DiagramAnnotation.jsx":"b1d65e4bfbd9","components/diagram/DiagramEdge.jsx":"cee0ecd7982a","components/diagram/DiagramGroup.jsx":"83ba8476cc86","components/diagram/DiagramLegend.jsx":"92aa5fbb69f9","components/diagram/DiagramNode.jsx":"324433eaea54","components/diagram/diagramLayout.js":"dab956bbdb2d","components/labels/SectionMark.jsx":"f5d04c380326","components/labels/StatusLabel.jsx":"c14a68468207","components/labels/Tag.jsx":"29941149869a","components/media/Figure.jsx":"70723bd2810a","components/page/Masthead.jsx":"b234a705d14d","components/page/Page.jsx":"663528140024","components/page/PageFooter.jsx":"3a8efc7c36a2","components/timeline/Timeline.jsx":"06d610e6f935","components/typography/Body.jsx":"06b6e0ecefbe","components/typography/Caption.jsx":"9c03531dd985","components/typography/Emphasis.jsx":"221fca9bd91a","components/typography/Heading.jsx":"276e63b78e0e","components/typography/Lede.jsx":"2155be167e3f","components/typography/Marker.jsx":"7414ec7cf404","ui_kits/diagrams/examples.js":"d7915d86c379","ui_kits/diagrams/gallery.jsx":"f7f044a156a5","ui_kits/wechat/article.jsx":"45fe5654693d","ui_kits/xiaohongshu/blocks.jsx":"45cc018b623e","ui_kits/xiaohongshu/content.js":"9c4033c6c584","ui_kits/xiaohongshu/paginate.jsx":"3fe30e0686b0","ui_kits/xiaohongshu/workbench.jsx":"be0220208afd"},"inlinedExternals":[],"unexposedExports":[{"name":"arrowPath","sourcePath":"components/diagram/diagramLayout.js"},{"name":"boxes","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellX","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cellY","sourcePath":"components/diagram/diagramLayout.js"},{"name":"cnDate","sourcePath":"components/page/Masthead.jsx"},{"name":"cnIssue","sourcePath":"components/page/Masthead.jsx"},{"name":"cnPage","sourcePath":"components/page/Masthead.jsx"},{"name":"grid","sourcePath":"components/diagram/diagramLayout.js"},{"name":"labelPoint","sourcePath":"components/diagram/diagramLayout.js"},{"name":"layered","sourcePath":"components/diagram/diagramLayout.js"},{"name":"routeEdge","sourcePath":"components/diagram/diagramLayout.js"},{"name":"runLayout","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanH","sourcePath":"components/diagram/diagramLayout.js"},{"name":"spanW","sourcePath":"components/diagram/diagramLayout.js"},{"name":"stack","sourcePath":"components/diagram/diagramLayout.js"},{"name":"tree","sourcePath":"components/diagram/diagramLayout.js"}]} */
 
 (() => {
 
@@ -2300,9 +2300,6 @@ function CoverOverprint({
       fontFamily: "var(--font-body)",
       fontSize: "var(--fs-small)",
       lineHeight: 1.5,
-      transform: "rotate(-1.2deg)",
-      borderBottom: "var(--hair) solid var(--border-rule)",
-      paddingBottom: "var(--sp-1)",
       color: "var(--text-muted)"
     }
   }, aside))));
@@ -2399,9 +2396,6 @@ function CoverType({
       fontFamily: "var(--font-body)",
       fontSize: "var(--fs-small)",
       lineHeight: 1.5,
-      transform: "rotate(-1.2deg)",
-      borderBottom: "var(--hair) solid var(--border-rule)",
-      paddingBottom: "var(--sp-1)",
       color: ink ? "rgba(255,255,255,.72)" : "var(--text-muted)"
     }
   }, aside))), issue && /*#__PURE__*/React.createElement("span", {
@@ -2445,7 +2439,7 @@ function EndCard({
   const ink = tone === "ink";
   const ghost = ink ? "color-mix(in oklch, var(--accent) 55%, var(--ink-1))" : "color-mix(in oklch, var(--accent) 55%, #fff)";
   const bodyColor = ink ? "rgba(255,255,255,.78)" : "var(--ink-3)";
-  const dimColor = ink ? "rgba(255,255,255,.55)" : "var(--text-faint)";
+  const dimColor = ink ? "rgba(255,255,255,.55)" : "var(--text-muted)";
   const markColor = ink ? "#fff" : "var(--text-title)";
   return /*#__PURE__*/React.createElement(__ds_scope.Page, _extends({
     variant: variant,
@@ -2487,7 +2481,7 @@ function EndCard({
   }, mark)), /*#__PURE__*/React.createElement("div", {
     style: {
       position: "absolute",
-      top: "calc(var(--page-pad-y) + var(--sp-8))",
+      top: "calc(var(--page-pad-y) + var(--sp-9))",
       left: "var(--page-pad-x)",
       right: "calc(var(--page-pad-x) + var(--sp-9))",
       zIndex: 2,
@@ -2495,18 +2489,13 @@ function EndCard({
       flexDirection: "column",
       gap: "var(--sp-6)"
     }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: "var(--sp-8)",
-      height: "var(--rule)",
-      background: "var(--accent)"
-    }
-  }), /*#__PURE__*/React.createElement("h2", {
+  }, /*#__PURE__*/React.createElement("h2", {
     style: {
       margin: 0,
       fontFamily: "var(--font-title)",
       fontWeight: 900,
       fontSize: "var(--fs-h1)",
+      textWrap: "balance",
       lineHeight: "var(--lh-h1)",
       color: ink ? "#fff" : "var(--text-title)"
     }
@@ -2517,22 +2506,16 @@ function EndCard({
       listStyle: "none",
       display: "flex",
       flexDirection: "column",
-      gap: "var(--sp-3)"
+      gap: "var(--sp-1)"
     }
   }, lines.map((l, i) => /*#__PURE__*/React.createElement("li", {
     key: i,
     style: {
-      display: "flex",
-      gap: "var(--sp-3)",
       fontSize: "var(--fs-body)",
       lineHeight: "var(--lh-body)",
       color: bodyColor
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--accent)"
-    }
-  }, "\u2014"), /*#__PURE__*/React.createElement("span", null, l))))), /*#__PURE__*/React.createElement("div", {
+  }, l)))), /*#__PURE__*/React.createElement("div", {
     "aria-hidden": "true",
     style: {
       position: "absolute",
@@ -2561,7 +2544,7 @@ function EndCard({
     style: {
       fontFamily: "var(--font-fangsong)",
       fontSize: "var(--fs-label)",
-      letterSpacing: ".14em",
+      letterSpacing: ".08em",
       color: dimColor
     }
   }, note)));
@@ -3937,16 +3920,8 @@ function Article({
       color: "var(--text-title)"
     }
   }, post.end.headline), post.end.lines.map((l, i) => /*#__PURE__*/React.createElement("div", {
-    key: i,
-    style: {
-      display: "flex",
-      gap: "var(--sp-2)"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: "var(--accent)"
-    }
-  }, "\u2014"), /*#__PURE__*/React.createElement("span", null, l))), /*#__PURE__*/React.createElement("div", {
+    key: i
+  }, l)), /*#__PURE__*/React.createElement("div", {
     style: {
       marginTop: "var(--sp-3)",
       fontFamily: "var(--font-fangsong)",

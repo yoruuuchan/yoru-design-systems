@@ -34,23 +34,18 @@
   min-height: 32px;
 }
 .kl-panel__title {
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: var(--tracking-widest);
+  letter-spacing: var(--tracking-wide);
   color: var(--text-signal);
-  text-shadow: var(--text-glow-cyan);
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.kl-panel__title::before {
-  content: "▣";
-  color: var(--text-link);
-}
 .kl-panel__meta {
-  font-size: var(--text-3xs);
-  color: var(--text-tertiary);
+  font-size: var(--text-2xs);
+  color: var(--text-secondary);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
 }

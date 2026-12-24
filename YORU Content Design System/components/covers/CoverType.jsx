@@ -23,8 +23,7 @@ export function CoverType({variant="signal",size="1242x1656",column,date,kicker,
             letterSpacing:".06em",padding:"var(--sp-1) var(--sp-3)",borderRadius:"var(--radius-tag)",
             color:ink?"#fff":"var(--accent-ink)",border:"var(--hair) solid "+(ink?"rgba(255,255,255,.3)":"var(--accent-hair)")}}>{t}</span>)}
           {aside&&<span style={{fontFamily:"var(--font-body)",fontSize:"var(--fs-small)",lineHeight:1.5,
-            transform:"rotate(-1.2deg)",borderBottom:"var(--hair) solid var(--border-rule)",paddingBottom:"var(--sp-1)",
-            color:ink?"rgba(255,255,255,.72)":"var(--text-muted)"}}>{aside}</span>}
+              color:ink?"rgba(255,255,255,.72)":"var(--text-muted)"}}>{aside}</span>}
         </div>}
       </div>
       {issue&&<span className="yoru-num" style={{position:"absolute",right:"var(--page-pad-x)",bottom:"var(--page-pad-y)",

@@ -31,11 +31,11 @@ const dashStyles = {
   },
   brandSub: { fontSize: 9, color: "var(--text-signal)", letterSpacing: "0.4em" },
   nav: { flex: 1, padding: "12px 8px", display: "flex", flexDirection: "column", gap: 1 },
-  navLabel: { fontSize: 9, color: "var(--text-tertiary)", letterSpacing: "var(--tracking-widest)",
+  navLabel: { fontSize: 11, color: "var(--text-secondary)", letterSpacing: "var(--tracking-widest)",
               textTransform: "uppercase", padding: "12px 12px 6px" },
   navItem: {
     display: "flex", alignItems: "center", gap: 10,
-    padding: "8px 12px", fontSize: 12, color: "var(--text-secondary)",
+    padding: "8px 12px", fontSize: 13, color: "var(--text-secondary)",
     cursor: "pointer", clipPath: "var(--clip-chamfer-sm)",
     borderLeft: "2px solid transparent",
     transition: "var(--transition-base)",
@@ -69,29 +69,29 @@ const dashStyles = {
   },
   pageHead: { display: "flex", justifyContent: "space-between", alignItems: "flex-end",
               borderBottom: "1px solid var(--border)", paddingBottom: 16 },
-  pageTitle: { fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 24,
+  pageTitle: { fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 29,
                letterSpacing: "var(--tracking-wide)", margin: 0 },
-  pageMeta: { fontSize: 11, color: "var(--text-tertiary)", letterSpacing: "var(--tracking-wider)",
+  pageMeta: { fontSize: 12, color: "var(--text-secondary)", letterSpacing: "var(--tracking-wider)",
               marginTop: 8, display: "flex", gap: 16, textTransform: "uppercase" },
-  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 14 },
-  twoCol: { display: "grid", gridTemplateColumns: "2fr 1fr", gap: 14 },
+  kpiGrid: { display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18 },
+  twoCol: { display: "grid", gridTemplateColumns: "minmax(0, 1.35fr) minmax(360px, 1fr)", gap: 18 },
 };
 
 const NAV = [
-  { sec:"// OPERATIONS",
+  { sec:"OPERATIONS",
     items:[
       { id:"overview",  label:"OVERVIEW",    g:"◰", active:true },
       { id:"nodes",     label:"NODES",       g:"⟁" },
       { id:"telemetry", label:"TELEMETRY",   g:"◴" },
       { id:"incidents", label:"INCIDENTS",   g:"⚠", badge: 3 },
     ]},
-  { sec:"// SECTORS",
+  { sec:"SECTORS",
     items:[
       { id:"sectorA", label:"SECTOR-A · CORE",  g:"▣" },
       { id:"sectorB", label:"SECTOR-B · RELAY", g:"▤" },
       { id:"sectorC", label:"SECTOR-C · COLD",  g:"▥" },
     ]},
-  { sec:"// SYSTEM",
+  { sec:"SYSTEM",
     items:[
       { id:"agents",   label:"AGENTS",   g:"⌬" },
       { id:"settings", label:"SETTINGS", g:"⚙" },
@@ -136,13 +136,13 @@ function Activity() {
       <div style={{maxHeight: 300, overflowY: "auto"}}>
         {activity.map((a, i) => (
           <div key={i} style={{
-            display:"grid", gridTemplateColumns:"68px 80px 1fr", gap:12,
+            display:"grid", gridTemplateColumns:"60px 62px 1fr", gap:10,
             padding:"10px 14px", borderBottom: i < activity.length-1 ? "1px solid var(--border)" : "none",
             fontSize:12, alignItems:"center"
           }}>
             <span style={{color:"var(--text-tertiary)", fontVariantNumeric:"tabular-nums"}}>{a.t}</span>
             <span style={{color:"var(--text-link)", fontWeight:600, letterSpacing:"var(--tracking-wide)"}}>{a.src}</span>
-            <span style={{color:tones[a.sev], textShadow: a.sev==="error" ? "var(--text-glow-red)" : (a.sev==="warn" ? "var(--text-glow-amber)" : "none")}}>
+            <span style={{color:tones[a.sev], fontWeight: a.sev==="error" || a.sev==="warn" ? 600 : 400}}>
               {a.sev === "error" ? "⨯ " : a.sev === "warn" ? "⚠ " : a.sev === "ok" ? "✓ " : "› "}
               {a.text}
             </span>
@@ -205,12 +205,11 @@ function Dashboard() {
       <main style={dashStyles.main}>
         <div style={dashStyles.pageHead}>
           <div>
-            <h1 style={dashStyles.pageTitle}>// CORE-9 · OPERATIONS</h1>
+            <h1 style={dashStyles.pageTitle}>CORE-9</h1>
             <div style={dashStyles.pageMeta}>
               <span>NODE-07 · SECTOR-A</span>
               <span>UPTIME 12d 04h 18m</span>
-              <span>OP-07 ON DUTY</span>
-              <StatusPill status="online">ALL SYSTEMS NOMINAL</StatusPill>
+              <Badge variant="warn">6 DEGRADED</Badge>
             </div>
           </div>
           <div style={{display:"flex", gap:8}}>
@@ -220,20 +219,19 @@ function Dashboard() {
         </div>
 
         <section style={dashStyles.kpiGrid}>
-          <ChartCard label="// CORE OUTPUT" value="142.3" unit="MW" delta="+12.4% · 24h"
+          <ChartCard label="CORE OUTPUT" value="142.3" unit="MW" delta="+12.4% · 24h"
                      deltaDirection="up" series={[100,110,105,120,132,128,142]}
                      badge={<StatusPill status="online">LIVE</StatusPill>}/>
-          <ChartCard label="// EDGE LATENCY" value="08.4" unit="ms" delta="-1.2 · 24h"
+          <ChartCard label="EDGE LATENCY" value="8.4" unit="ms" delta="-1.2 · 24h"
                      deltaDirection="down" series={[14,12,13,11,10,9,8.4]}/>
-          <ChartCard label="// NODES UP" value="218" unit="/ 224" delta="97.3% online"
-                     deltaDirection="flat" series={[210,215,218,219,217,220,218]}
-                     badge={<Badge variant="warn">6 DEGRADED</Badge>}/>
-          <ChartCard label="// THROUGHPUT" value="4.82" unit="GB/s" delta="+8.1% · 24h"
+          <ChartCard label="NODES UP" value="218" unit="/ 224" delta="97.3% online"
+                     deltaDirection="flat" series={[210,215,218,219,217,220,218]}/>
+          <ChartCard label="THROUGHPUT" value="4.82" unit="GB/s" delta="+8.1% · 24h"
                      deltaDirection="up" series={[3.8,4.0,4.3,4.5,4.6,4.7,4.8]}/>
         </section>
 
         <section style={dashStyles.twoCol}>
-          <Panel title="TELEMETRY" meta="CORE-9 · ALL CHANNELS" flush
+          <Panel title="TELEMETRY" flush
                  actions={<>
                    <Tabs
                      value={tab} onChange={setTab}

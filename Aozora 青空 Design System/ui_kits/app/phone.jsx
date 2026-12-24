@@ -68,7 +68,7 @@ function TabBar({ active, onChange }) {
   return (
     <div style={{
       position:'absolute', left: 12, right: 12, bottom: 14,
-      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.62))',
+      background: 'var(--aoz-kit-bar-bg, rgba(255,255,255,0.88))',
       backdropFilter: 'blur(24px) saturate(180%)',
       WebkitBackdropFilter: 'blur(24px) saturate(180%)',
       border: '1px solid var(--glass-stroke)',
@@ -85,11 +85,11 @@ function TabBar({ active, onChange }) {
             display:'flex', flexDirection:'column', alignItems:'center',
             gap: 3, padding:'8px 4px', border:'none', background: on ? 'var(--aoz-kit-tab-on-bg, rgba(10,132,255,0.10))' : 'transparent',
             borderRadius: 18, cursor:'pointer',
-            color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-muted)',
+            color: on ? 'var(--aoz-kit-tab-on, var(--blue-600))' : 'var(--text-secondary)',
             transition: 'all var(--dur-fast) var(--ease-out-quart)',
           }}>
             <t.Icon size={20}/>
-            <span style={{ fontFamily:'var(--font-sans)', fontSize: 10, fontWeight: 600, letterSpacing:'0.02em' }}>{t.label}</span>
+            <span style={{ fontFamily:'var(--font-sans)', fontSize: 11, fontWeight: 600, letterSpacing:'0.02em' }}>{t.label}</span>
           </button>
         );
       })}

@@ -25,7 +25,7 @@ export function ChartCard({
           </div>
           {delta && (
             <div className={`kl-chart-card__delta kl-chart-card__delta--${deltaDirection}`}>
-              {deltaDirection === "up" ? "▲ " : deltaDirection === "down" ? "▼ " : "— "}
+              {deltaDirection === "up" ? "▲ " : deltaDirection === "down" ? "▼ " : ""}
               {delta}
             </div>
           )}
@@ -50,14 +50,14 @@ function Sparkline({ data }) {
       <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none">
         <defs>
           <linearGradient id="kl-spark-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%"  stopColor="var(--cyan-500)" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="var(--cyan-500)" stopOpacity="0" />
+            <stop offset="0%"  stopColor="var(--accent)" stopOpacity="0.24" />
+            <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={area} fill="url(#kl-spark-fill)" />
-        <path d={path} fill="none" stroke="var(--cyan-400)"
+        <path d={path} fill="none" stroke="var(--accent)"
               strokeWidth="1.5" vectorEffect="non-scaling-stroke"
-              style={{ filter: "drop-shadow(0 0 4px var(--accent-glow))" }} />
+              />
       </svg>
     </div>
   );

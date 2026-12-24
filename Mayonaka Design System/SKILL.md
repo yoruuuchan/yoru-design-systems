@@ -20,6 +20,7 @@ Core rules to honor:
 - **Two lighting systems** — pixel shadows for UI, neon glows for emphasis. Don't mix on the same element except buttons with `glow`.
 - **Mix EN + JP** on the same screen; never translate, *layer*.
 - **No emoji.** Use Lucide icons or pixel glyphs.
+- Lead with square sunset artwork and readable Japanese titles. Keep pixel shadows on controls and neon on the station or current track. The queue needs neither a second time display nor a decorative footer.
 - **Motion is restrained.** 120–240ms transitions; glitch effects stay static.
 
 If invoked without other guidance, ask what to build, ask a few focused questions, and act as an expert designer outputting HTML artifacts or production code depending on the need.

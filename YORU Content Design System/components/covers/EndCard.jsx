@@ -27,7 +27,7 @@ export function EndCard({
     ? "color-mix(in oklch, var(--accent) 55%, var(--ink-1))"
     : "color-mix(in oklch, var(--accent) 55%, #fff)";
   const bodyColor = ink ? "rgba(255,255,255,.78)" : "var(--ink-3)";
-  const dimColor  = ink ? "rgba(255,255,255,.55)" : "var(--text-faint)";
+  const dimColor  = ink ? "rgba(255,255,255,.55)" : "var(--text-muted)";
   const markColor = ink ? "#fff" : "var(--text-title)";
 
   return (
@@ -51,19 +51,18 @@ export function EndCard({
 
       {/* the content block sits in the upper-left, out of the mark's way */}
       <div style={{
-        position:"absolute",top:"calc(var(--page-pad-y) + var(--sp-8))",left:"var(--page-pad-x)",
+        position:"absolute",top:"calc(var(--page-pad-y) + var(--sp-9))",left:"var(--page-pad-x)",
         right:"calc(var(--page-pad-x) + var(--sp-9))",zIndex:2,
         display:"flex",flexDirection:"column",gap:"var(--sp-6)"
       }}>
-        <div style={{width:"var(--sp-8)",height:"var(--rule)",background:"var(--accent)"}}/>
-        <h2 style={{margin:0,fontFamily:"var(--font-title)",fontWeight:900,fontSize:"var(--fs-h1)",
+        <h2 style={{margin:0,fontFamily:"var(--font-title)",fontWeight:900,fontSize:"var(--fs-h1)",textWrap:"balance",
           lineHeight:"var(--lh-h1)",color:ink?"#fff":"var(--text-title)"}}>{headline}</h2>
         {lines.length>0 && (
-          <ul style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:"var(--sp-3)"}}>
+          <ul style={{margin:0,padding:0,listStyle:"none",display:"flex",flexDirection:"column",gap:"var(--sp-1)"}}>
             {lines.map((l,i)=>(
-              <li key={i} style={{display:"flex",gap:"var(--sp-3)",fontSize:"var(--fs-body)",
+              <li key={i} style={{fontSize:"var(--fs-body)",
                 lineHeight:"var(--lh-body)",color:bodyColor}}>
-                <span style={{color:"var(--accent)"}}>—</span><span>{l}</span>
+                {l}
               </li>
             ))}
           </ul>
@@ -81,7 +80,7 @@ export function EndCard({
       }}>
         {note && (
           <span style={{
-            fontFamily:"var(--font-fangsong)",fontSize:"var(--fs-label)",letterSpacing:".14em",color:dimColor
+            fontFamily:"var(--font-fangsong)",fontSize:"var(--fs-label)",letterSpacing:".08em",color:dimColor
           }}>{note}</span>
         )}
       </div>

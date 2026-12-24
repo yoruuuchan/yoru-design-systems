@@ -22,7 +22,7 @@ function ChatView({ channel, messages, onSend, onOpenChannelSheet }) {
 
   return (
     <>
-      <div className="scroll-body chat-body" ref={scrollRef} style={{ bottom: 156 }}>
+      <div className="scroll-body chat-body" ref={scrollRef}>
         <SectionHeader meta="today · 27 may">conversation</SectionHeader>
         {messages.map((m, i) => (
           <div key={i} className={`bubble-row ${m.from === "me" ? "me" : ""}`}>

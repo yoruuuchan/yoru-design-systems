@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":3,"namespace":"YoruAndAkariConsoleDesignSystem_d2501c","components":[],"sourceHashes":{"ui_kits/console/ChannelList.jsx":"a67ee1a55692","ui_kits/console/ChatView.jsx":"ae858f6d8296","ui_kits/console/ConsoleView.jsx":"4829d60f52e6","ui_kits/console/LogsDrawer.jsx":"7d3d5fa7de33","ui_kits/console/MemoryView.jsx":"afffceec1f56","ui_kits/console/ProviderSheet.jsx":"4445d1740152","ui_kits/console/Timeline.jsx":"a7be62ec3f6b","ui_kits/console/TopBar.jsx":"e85352e7a0d7","ui_kits/console/app.jsx":"aa9a1e78aea4","ui_kits/console/components.jsx":"a6ea2baaf880","ui_kits/console/icons.jsx":"751640a3aa4a","uploads/app.js":"48bdf827de0f"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":3,"namespace":"YoruAndAkariConsoleDesignSystem_d2501c","components":[],"sourceHashes":{"ui_kits/console/ChannelList.jsx":"a67ee1a55692","ui_kits/console/ChatView.jsx":"c7baec779045","ui_kits/console/ConsoleView.jsx":"4829d60f52e6","ui_kits/console/LogsDrawer.jsx":"7d3d5fa7de33","ui_kits/console/MemoryView.jsx":"afffceec1f56","ui_kits/console/ProviderSheet.jsx":"4445d1740152","ui_kits/console/Timeline.jsx":"a7be62ec3f6b","ui_kits/console/TopBar.jsx":"e85352e7a0d7","ui_kits/console/app.jsx":"aa9a1e78aea4","ui_kits/console/components.jsx":"a6ea2baaf880","ui_kits/console/icons.jsx":"751640a3aa4a","uploads/app.js":"48bdf827de0f"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -90,10 +90,7 @@ function ChatView({
   };
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
     className: "scroll-body chat-body",
-    ref: scrollRef,
-    style: {
-      bottom: 156
-    }
+    ref: scrollRef
   }, /*#__PURE__*/React.createElement(SectionHeader, {
     meta: "today \xB7 27 may"
   }, "conversation"), messages.map((m, i) => /*#__PURE__*/React.createElement("div", {

@@ -22,4 +22,4 @@ If the user invokes this skill without any other guidance, ask them what they wa
 
 1. **Structure first, texture second.** One or two analog details per spread. The grid must survive the warmth.
 2. **Radius is zero, rust is rare.** Square corners everywhere; the accent appears at most twice per page.
-3. **Captions carry facts.** Time, place, stock, what went wrong — never a restatement of the headline.
+3. **Captions carry facts.** In a photo essay, balance the opening photograph with a short serif headline and one rust section label. Set the italic phrase as a unit where space allows. Use the caption for time, place, stock or what went wrong.

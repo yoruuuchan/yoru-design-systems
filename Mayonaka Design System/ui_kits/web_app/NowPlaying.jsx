@@ -6,11 +6,11 @@ function NowPlayingRail({ track, playing, onToggle, progress, onSeek }) {
       padding: 20, display: "flex", flexDirection: "column", gap: 16, flexShrink: 0,
       fontFamily: "var(--font-body)", color: "var(--text-primary)",
     }}>
-      <div style={{ fontFamily: "var(--font-display)", fontSize: 9, letterSpacing: ".18em", color: "var(--text-muted)" }}>// NOW PLAYING_</div>
+      <div style={{ fontFamily: "var(--font-display)", fontSize: 9, letterSpacing: ".18em", color: "var(--text-muted)" }}>NOW PLAYING</div>
 
       <div style={{
         width: "100%", aspectRatio: "1 / 1", border: "2px solid var(--magenta)",
-        animation: "mnk-pulse-magenta 3.2s ease-in-out infinite",
+        boxShadow: "var(--glow-magenta-sm)",
         background: "var(--grad-bipolar)", position: "relative", overflow: "hidden",
       }}>
         <div style={{
@@ -18,8 +18,6 @@ function NowPlayingRail({ track, playing, onToggle, progress, onSeek }) {
           background: "repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.3) 3px 4px)",
           pointerEvents: "none",
         }}></div>
-        <div style={{ position: "absolute", left: 14, top: 14, color: "#fff", fontFamily: "var(--font-display)", fontSize: 9, letterSpacing: ".2em", textShadow: "0 0 6px rgba(0,0,0,.8)" }}>MIXTAPE — A1</div>
-        <div style={{ position: "absolute", right: 14, top: 14, fontFamily: "var(--font-jp)", fontSize: 22, color: "#fff", textShadow: "0 0 8px rgba(0,0,0,.7)" }}>夜景</div>
         <div style={{
           position: "absolute", left: "50%", top: "40%", transform: "translate(-50%,-50%)",
           width: 120, height: 120, borderRadius: "50%",
@@ -43,7 +41,7 @@ function NowPlayingRail({ track, playing, onToggle, progress, onSeek }) {
         <div style={{ fontSize: 15, color: "var(--text-secondary)", marginTop: 6 }}>{track.artist}  ／  {track.album}</div>
       </div>
 
-      <Progress value={progress} variant="cyan" label={"TIME // " + fmt(progress * 2.4) + " / " + fmt(240)} />
+      <Progress value={progress} variant="cyan" label={fmt(progress * 2.4) + " / " + fmt(240)} />
 
       <div style={{ display: "flex", gap: 10, justifyContent: "center", padding: "4px 0" }}>
         <IconBtn icon="shuffle" />
@@ -58,7 +56,7 @@ function NowPlayingRail({ track, playing, onToggle, progress, onSeek }) {
       </div>
 
       <div style={{ borderTop: "1px solid var(--border-default)", paddingTop: 12 }}>
-        <div style={{ fontFamily: "var(--font-display)", fontSize: 8, letterSpacing: ".2em", color: "var(--text-muted)", marginBottom: 8 }}>// UP NEXT_</div>
+        <div style={{ fontFamily: "var(--font-display)", fontSize: 8, letterSpacing: ".2em", color: "var(--text-muted)", marginBottom: 8 }}>UP NEXT</div>
         {[
           { t: "雨と灯", a: "T. Sugiyama", d: "3:48" },
           { t: "Plastic Love", a: "Mariya T.", d: "4:52" },

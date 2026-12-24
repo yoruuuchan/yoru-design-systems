@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);font-family:var(--font-core);color:var(--ink)
 <script type="text/babel" src="StepFrame.jsx"></script>
 <script type="text/babel">
 const {Chip,Knurl,Numeral}=window.KIHONDesignSystem_bc9292;
-const FRAMES=()=>[['标题 Title',window.TitleFrame],['数据 Data',window.DataFrame],['前后 Compare',window.CompareFrame],['步骤 Steps',window.StepFrame]];
+const FRAMES=()=>[['标题',window.TitleFrame],['数据',window.DataFrame],['对比',window.CompareFrame],['步骤',window.StepFrame]];
 function App(){
   const [i,setI]=React.useState(0);
   const [theme,setTheme]=React.useState('gin');
@@ -42,7 +42,7 @@ function App(){
         <div style={{width:'1px',alignSelf:'stretch',background:'var(--line)',margin:'0 6px'}}></div>
         <button className="kit-btn" onClick={()=>setK(k+1)}><Chip state="active">⟳ 重播</Chip></button>
         <div style={{flex:1}}></div>
-        <Numeral tick value="spring 150/14 · fade 8f · phase 18f"/>
+        <Numeral tick value="16:9 · 30 fps"/>
       </div>
     </div>
   );
