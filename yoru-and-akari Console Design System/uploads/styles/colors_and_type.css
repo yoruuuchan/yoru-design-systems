@@ -107,8 +107,8 @@
   /* Ink */
   --ink-1: #0E1525; /* primary */
   --ink-2: #394560; /* secondary */
-  --ink-3: #6B7793; /* tertiary, captions */
-  --ink-4: #A1ABBF; /* disabled, hairline labels */
+  --ink-3: #55617C; /* tertiary, captions (WCAG AA >= 4.5:1) */
+  --ink-4: #A1ABBF; /* disabled & placeholders only */
   --ink-on-primary: #FFFFFF;
 
   /* Hairlines */
@@ -137,11 +137,11 @@
   /* Semantic */
   --success-100: #DCF3E8;
   --success-500: #2BA672;
-  --success-700: #1F7E58;
+  --success-700: #186A49;
 
   --warning-100: #FBEAC9;
   --warning-500: #D89A3A;
-  --warning-700: #A57427;
+  --warning-700: #8A5C12;
 
   --error-100: #FADBDB;
   --error-500: #D45D5D;
@@ -189,8 +189,8 @@
 
   --ink-1: #E6EAF6;
   --ink-2: #A8B2CC;
-  --ink-3: #6B7691;
-  --ink-4: #434D67;
+  --ink-3: #838FA9; /* tertiary, captions (WCAG AA >= 4.5:1) */
+  --ink-4: #434D67; /* disabled & placeholders only */
   --ink-on-primary: #0B1020;
 
   --line-1: rgba(255, 255, 255, 0.06);

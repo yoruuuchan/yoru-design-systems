@@ -111,8 +111,8 @@ Two themes, one vocabulary. Both rotate around a **single calm blue family** —
 
 - `bg-base` < `bg-surface` < `bg-elevated` (raised cards, popovers)
 - `bg-sunken` for **inputs and any inset control** — this is core to the language
-- ink ramps to 4 stops (primary → tertiary → disabled)
-- semantic colors come in 100/500/700 pairs and **always pair a tinted bg with a deeper text**
+- ink ramps to 4 stops (primary → tertiary → disabled); `--ink-3` (`#55617C` akari / `#838FA9` yoru) meets WCAG AA ≥ 4.5:1 on all surfaces, while `--ink-4` is strictly for disabled controls and input placeholders (never readable captions, timestamps, or footer copy)
+- semantic colors come in 100/500/700 pairs and **always pair a tinted bg with a deeper text** (`-700` stops meet ≥ 4.5:1 on their `-100` tints and base surfaces)
 
 ### Type
 **Geist** for UI (self-hosted substitute, see CAVEATS). **Geist Mono** for logs, model ids, numbers, console output. **Zen Kaku Gothic New** for JP accents. **Noto Sans SC** for every Chinese character. Base size **13px** — compact, console-grade. Display sizes (28–44px) for empty-state headlines and the title row of a settings sheet. Nothing smaller than 11px on screen. Tracking is tight on display (`-0.012em`); body is neutral; eyebrow uses `+0.08em` caps.
