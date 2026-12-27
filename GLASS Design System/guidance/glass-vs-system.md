@@ -99,6 +99,30 @@ What replaced it is a legibility rule, not a material ban:
 - If a panel contains more than a few lines of text, or a form, use `veil`.
 - Never stack lenses without a rim between them; hierarchy comes from rim and elevation, not from
   turning everything opaque.
+- **Unbacked overlays over complex or mixed light/dark backdrops** (maps, video, bright/dark page
+  boundaries with no opaque backing layer):
+  - **Feathered dark scrim over clear glass:** Keep `dew`/`prism` at `0 px` blur underneath and
+    overlay a smooth, directional dark feathered gradient (adjustable anchor darkness tapering smoothly
+    to a subtle floor tint, e.g. ~`0.18` alpha) rather than replacing the clear lens with heavy frost.
+    White foreground ink stays legible across light/dark transitions while the optical rim remains live.
+  - **Filled-glyph weight compensation:** When glass floats directly over busy textures, thin monoline
+    strokes vanish into the backdrop. Step up label weight/size slightly and prefer **filled (solid)
+    icons** over thin outline strokes (same footprint, much stronger visual mass).
+
+## Layout flatness & concentric radii
+
+- **Flatten same-layer data; reserve elevated glass for interactive objects:** Do not wrap every peer
+  metric, chart, or readout into its own Bento glass card. Lay out same-level information flat on a
+  single shared plane using a clear spacing ladder (tight within a pair `8 px`, medium between related
+  groups `16–20 px`, wide between major sections `32 px`), typography, and alignment — adding at most
+  a single `0.5–1 px` hairline divider where density demands it. Reserve standalone lifted glass for
+  controls and interactive cards the user can press, drag, or open so elevation itself signals
+  interactivity. (Quick test: hide non-interactive card backgrounds, borders, and shadows; if grouping
+  still reads clearly via type and spacing, delete the shell.)
+- **Concentric corner radii:** Nested rounded containers must follow `R_inner = max(0, R_outer - inset)`
+  so corner gaps stay uniform around the arc. Prefer continuous curvature / superellipse geometry where
+  the host supports it (e.g. `corner-shape: squircle` on supporting browsers, continuous corners on
+  native toolkits).
 
 ## Accessibility
 

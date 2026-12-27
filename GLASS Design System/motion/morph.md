@@ -17,14 +17,23 @@ A control changes its role or size while staying the same object:
 The rule is **one container, one continuous surface**:
 
 1. The outer surface animates its size, position and corner radius as a single layout change.
-2. The content cross-fades inside it: the old content fades out over ~120 ms while the new content
-   fades in over ~160 ms, with at most a 2–4% scale difference.
+2. Match content timing to the size of the geometry shift:
+   - **Small / similar-proportion swaps:** cross-fade inside the container (~120 ms out, ~160 ms in,
+     at most a 2–4% scale difference).
+   - **Large geometry or aspect-ratio jumps** (e.g. compact pill/card ↔ full panel, notch ↔ floating
+     capsule): use a **three-phase sequence** so text never reflows or clips mid-stretch:
+     1. **Clear old content (~0–100 ms):** fast fade-out (optional subtle `0.985` scale) before the
+        shell moves far.
+     2. **Morph the shell (staggered ~40–60 ms):** the single continuous container animates position,
+        size, and concentric corner radius (any shared anchor element travels along the same layout path).
+     3. **Reveal new content (final ~30%):** fade in with a light `±3 px` settle drift once the shell
+        nears rest (never overshoot glyph shapes).
 3. The glass stays attached to the container for the whole morph. If the lens disappears mid-flight
    and reappears, the illusion dies — this is why the glass must not be remounted between states.
 
-Corner radius must stay **concentric** with the shape it belongs to (HIG rule: nested elements
-follow the curvature of their container). If the height doubles, the radius cannot stay at the
-smaller value or the shape looks bent.
+Corner radius must stay **concentric** with the shape it belongs to (`R_inner = max(0, R_outer - inset)`,
+HIG rule: nested elements follow the curvature of their container). If the height doubles, the radius
+cannot stay at the smaller value or the shape looks bent.
 
 ## Settle
 

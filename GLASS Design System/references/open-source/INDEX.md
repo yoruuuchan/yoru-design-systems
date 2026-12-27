@@ -18,6 +18,7 @@ Perf figures quoted by an author are labelled as author claims.
 | 3 | [tweeedlex/react-magic-ui](#3-tweeedlexreact-magic-ui) | React component architecture, portable SVG rim lens (`lens.ts`), glass-nesting policy |
 | 4 | [lemuayala/glass-ui](#4-lemuayalaglass-ui) | Playground product shape: one option schema → component + code + presets + agent handoff |
 | 5 | [jaydickinson/free-gsap-effects](#5-jaydickinsonfree-gsap-effects) | Interaction choreography and concise agent-brief format |
+| Ref | [Duoasa/Liquid-Glass-Design-Spec](#6-duoasaliquid-glass-design-spec) | Design-principles & macOS native reference (flatness/spacing hierarchy, concentric radii, feathered dark scrim, 3-phase morph) — not a Web/Android implementation source |
 
 ---
 
@@ -112,6 +113,15 @@ required on icon-only controls.
 | Apple pattern | Control feedback and transition choreography: switch drag-snap, sliding selection pill, fullscreen menu, disclosure, stepper, announcement bar — plus reduce-motion discipline. Nothing about materials, elevation or vibrancy |
 | Source entry | any `<slug>/index.html` → `assets/script.js` (commented source) → `assets/style.css`. Start with `ios-toggle-switch/`, `sliding-indicator-tabs/`, `hamburger-fullscreen-menu/`; repo `README.md`; `skills/gsap-vault/SKILL.md` |
 | Take / avoid | **Take** the agent-brief format and the interaction choreography. **Avoid** treating it as a glass or component-API reference: no material, no tokens, no component system, and per-folder duplication means you port patterns one at a time |
+
+## 6. Duoasa/Liquid-Glass-Design-Spec
+
+| Field | Value |
+|---|---|
+| Repository | https://github.com/Duoasa/Liquid-Glass-Design-Spec (verified 2026-12-27, 232★, MIT) |
+| Scope & Framework | macOS 26+ native SwiftUI (`.glassEffect`) + AppKit (`NSWindow` / `NSVisualEffectView`), distilled from QuotaView. Explicitly **not** a Web/Android implementation spec (its web appendix only links back to `bilalgursen/liquid-glass`, which GLASS already integrates) |
+| Worth studying | ① **Flatness & spacing hierarchy**: flatten peer readouts on one plane with a spacing ladder (`8 / 18 / 32 pt`) and hairline dividers instead of wrapping every metric in Bento glass cards; reserve lifted glass for interactive elements. ② **Concentric radius formula**: `R_inner = max(0, R_outer - inset)` with continuous curvature. ③ **Unbacked overlay legibility**: directional smoothstep feathered dark gradient (`floor ~0.18`) over `.clear` glass + filled-icon weight compensation over busy backgrounds. ④ **3-phase large morph choreography**: fade old content out → morph shell/liquid bridge → reveal new content on settle |
+| Take / avoid | **Take** the four platform-agnostic design/layout/motion principles above (already folded into `guidance/glass-vs-system.md`, `motion/morph.md`, and `app-craft`). **Avoid** copying macOS-only SwiftUI/AppKit APIs, QuotaView's dark aurora paywall skin/tokens, or treating it as a rival design system to GLASS |
 
 ---
 
