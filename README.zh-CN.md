@@ -62,6 +62,14 @@ node tools/check-previews.mjs
 
 检查时浏览器只能读取 Git 已跟踪的文件。脚本会报告白屏、脚本异常、图片加载失败和外部请求。`uploads/` 中的原始文件和 `explorations/` 中的字体实验保留原貌，跳过检查。新增素材要先加入 Git 暂存区。
 
+零依赖批量巡检十套设计系统（含浅/深双主题与半透明叠底合成）的 WCAG 2.1 对比度：
+
+```sh
+node tools/check-contrast.mjs            # 低于 WCAG AA（4.5:1）返回非零
+node tools/check-contrast.mjs --report   # 打印完整对比度表，退出码恒为 0
+node tools/check-contrast.mjs --system console
+```
+
 ## 每个文件夹里有什么
 
 - `SKILL.md`：agent 的入口，永远先读它。

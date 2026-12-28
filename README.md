@@ -62,6 +62,14 @@ node tools/check-previews.mjs
 
 The check only serves tracked files to the browser and reports empty previews, script failures, broken images and external requests. It skips the original `uploads/` and the font studies in `explorations/`. Stage any new assets before running it.
 
+To audit WCAG 2.1 color contrast (including alpha-composited translucent surfaces) across all ten design systems and themes with zero dependencies:
+
+```sh
+node tools/check-contrast.mjs            # fails on pairs below WCAG AA (4.5:1)
+node tools/check-contrast.mjs --report   # full table, always exits 0
+node tools/check-contrast.mjs --system console
+```
+
 ## What's in each folder
 
 - `SKILL.md`: the entry point for agents. Always read it first.
